@@ -1,0 +1,97 @@
+{
+  "about": "Kestrelmoor's estate of databases under the naming standard of 1 February 2026 (docs/adr/0003): every schema name is unique across all databases, so DATABASE.SCHEMA names one schema and a schema name alone names its database. 'canon' schemas are in the 2025 registry (canon/registry) under the same name; 'renamed' ones were there under renamed_from; 'planned' ones are built at the stage given (docs/research, build order).",
+  "effective": "2026-02-01",
+  "databases": [
+    {"database": "KMPAS01", "dialect": "Db2", "about": "Legacy policy administration, the system of record for motor until its migration to Larch in 2026",
+     "schemas": [
+       {"schema": "PAS", "status": "canon", "owner": "grp_underwriting", "about": "policies, customers, vehicles, premium transactions"},
+       {"schema": "RTE", "status": "canon", "owner": "grp_pricing", "about": "rating factors of the motor and household rating engine"}]},
+    {"database": "LARCH01", "dialect": "PostgreSQL", "about": "Project Larch, the Tessellate policy platform: household and commercial since 2025, motor from 2026",
+     "schemas": [
+       {"schema": "LCORE", "status": "renamed", "renamed_from": "core", "owner": "grp_underwriting", "about": "parties, policies, coverages, transactions"},
+       {"schema": "LBILL", "status": "renamed", "renamed_from": "billing", "owner": "grp_accounting", "about": "instalments, direct debits, receipts"},
+       {"schema": "LMIG", "status": "renamed", "renamed_from": "migration", "owner": "grp_larch_programme", "about": "migration batches and the legacy-to-Larch key map"}]},
+    {"database": "KMCLM01", "dialect": "Db2", "about": "Claims: notification to settlement, reserves, payments, recoveries, investigations, complaints",
+     "schemas": [
+       {"schema": "CLM", "status": "canon", "owner": "grp_claims", "about": "claims, reserves, payments, recoveries, SIU"}]},
+    {"database": "KMMAR01", "dialect": "Db2", "about": "The Netherlands branch's marine cargo system (Rotterdam), under Oracle compatibility",
+     "schemas": [
+       {"schema": "MAR", "status": "renamed", "renamed_from": "KESTREL.KM", "owner": "grp_marine_rotterdam", "about": "brokers, ports, assureds, open covers, certificates, claims and their ledger, exchange rates (branches/netherlands)"}]},
+    {"database": "KMFIN01", "dialect": "T-SQL", "about": "Finance: general ledger, IFRS 17, Solvency II, reinsurance, investments, and the close",
+     "schemas": [
+       {"schema": "gl", "status": "canon", "owner": "grp_accounting", "about": "chart of accounts, journals, trial balance"},
+       {"schema": "ifrs17", "status": "canon", "owner": "grp_finance", "about": "groups of contracts, LRC and LIC roll-forwards"},
+       {"schema": "sii", "status": "canon", "owner": "grp_finance", "about": "Solvency II balance sheet and templates"},
+       {"schema": "ri", "status": "canon", "owner": "grp_reinsurance", "about": "treaties, cessions, recoveries"},
+       {"schema": "inv", "status": "canon", "owner": "grp_finance", "about": "investment holdings and income"},
+       {"schema": "CLS", "status": "planned", "stage": 3, "owner": "grp_accounting", "about": "the monthly close calendar, its tasks and their evidence"},
+       {"schema": "EXP", "status": "planned", "stage": 3, "owner": "grp_finance", "about": "expense allocation to acquisition, claims handling and administration"},
+       {"schema": "FXR", "status": "planned", "stage": 3, "owner": "grp_accounting", "about": "official month-end exchange rates and revaluation"},
+       {"schema": "REC", "status": "planned", "stage": 2, "owner": "grp_accounting", "about": "reconciliation definitions, runs, breaks and sign-offs"},
+       {"schema": "SUB", "status": "planned", "stage": 3, "owner": "grp_finance", "about": "regulatory submissions and their files, restated without overwriting"}]},
+    {"database": "KMHR01", "dialect": "T-SQL", "about": "HR and payroll",
+     "schemas": [
+       {"schema": "hr", "status": "canon", "owner": "grp_people", "about": "employees, positions, payroll"}]},
+    {"database": "KMDST01", "dialect": "PostgreSQL", "about": "Distribution: quotes, partners, delegated-authority bordereaux, commission statements (channels from 2026)",
+     "schemas": [
+       {"schema": "DST", "status": "planned", "stage": 1, "owner": "grp_distribution", "about": "intermediaries, partners, quotes, bordereaux, commission statements"}]},
+    {"database": "KMACT01", "dialect": "PostgreSQL", "about": "The actuarial reserving workbench",
+     "schemas": [
+       {"schema": "ACT", "status": "planned", "stage": 3, "owner": "grp_actuarial", "about": "valuation runs, data cuts, selections, assumption sets"}]},
+    {"database": "KMBRZ01", "dialect": "Spark", "about": "Lakehouse bronze: raw, append-only copies of each source schema, named B_<source schema>",
+     "schemas": [
+       {"schema": "B_PAS", "status": "planned", "stage": 2, "owner": "grp_data_platform", "about": "bronze copy of KMPAS01.PAS"},
+       {"schema": "B_LCORE", "status": "planned", "stage": 2, "owner": "grp_data_platform", "about": "bronze copy of LARCH01.LCORE"},
+       {"schema": "B_CLM", "status": "planned", "stage": 2, "owner": "grp_data_platform", "about": "bronze copy of KMCLM01.CLM"},
+       {"schema": "B_GL", "status": "planned", "stage": 2, "owner": "grp_data_platform", "about": "bronze copy of KMFIN01.gl"},
+       {"schema": "B_MAR", "status": "planned", "stage": 2, "owner": "grp_data_platform", "about": "bronze copy of KMMAR01.MAR"}]},
+    {"database": "KMSLV01", "dialect": "Spark", "about": "Lakehouse silver: the Data Vault (raw and business vault) and reference codes; KMDW01's silver until 2026",
+     "schemas": [
+       {"schema": "S_RV", "status": "renamed", "renamed_from": "silver", "owner": "grp_data_platform", "about": "raw vault: hubs, links, satellites"},
+       {"schema": "S_BV", "status": "planned", "stage": 2, "owner": "grp_data_platform", "about": "business vault: derived links and satellites"},
+       {"schema": "S_REF", "status": "planned", "stage": 2, "owner": "grp_data_governance", "about": "reference codes shared by every layer"}]},
+    {"database": "KMGLD01", "dialect": "Spark", "about": "Lakehouse gold: conformed dimensions, departmental Kimball marts, regulatory and metric views; KMDW01's gold until 2026",
+     "schemas": [
+       {"schema": "G_CONF", "status": "renamed", "renamed_from": "gold", "owner": "grp_data_platform", "about": "conformed dimensions"},
+       {"schema": "G_DST", "status": "planned", "stage": 2, "owner": "grp_distribution", "about": "channel and broker performance"},
+       {"schema": "G_UW", "status": "planned", "stage": 2, "owner": "grp_underwriting", "about": "policy transactions, premium month snapshot"},
+       {"schema": "G_CLM", "status": "planned", "stage": 2, "owner": "grp_claims", "about": "claim transactions, claim lifecycle, claim month snapshot"},
+       {"schema": "G_ACT", "status": "planned", "stage": 2, "owner": "grp_actuarial", "about": "triangles and reserving"},
+       {"schema": "G_RI", "status": "planned", "stage": 2, "owner": "grp_reinsurance", "about": "cessions and recoveries"},
+       {"schema": "G_FIN", "status": "planned", "stage": 2, "owner": "grp_finance", "about": "GL lines, trial balance, IFRS 17"},
+       {"schema": "G_REG", "status": "planned", "stage": 3, "owner": "grp_finance", "about": "regulatory reporting marts (Solvency II, IFRS 17 disclosures)"},
+       {"schema": "G_HR", "status": "planned", "stage": 2, "owner": "grp_people", "about": "headcount and cost"},
+       {"schema": "G_GRC", "status": "planned", "stage": 2, "owner": "grp_data_governance", "about": "facts over the evidence layer: control tests, access reviews, reconciliations, issues, incidents"},
+       {"schema": "G_MET", "status": "planned", "stage": 4, "owner": "grp_data_governance", "about": "metric and semantic views"}]},
+    {"database": "KMMART01", "dialect": "PostgreSQL", "about": "The claims mart, a downstream consumer of the lakehouse silver",
+     "schemas": [
+       {"schema": "claims_mart", "status": "canon", "owner": "grp_claims", "about": "claims reporting tables"}]},
+    {"database": "KMGRC01", "dialect": "PostgreSQL", "about": "Governance, risk and compliance evidence (docs/research, the bookkeeping and audit report)",
+     "schemas": [
+       {"schema": "CTL", "status": "planned", "stage": 1, "owner": "grp_risk_compliance", "about": "controls inventory, risk-control matrix, tests, deficiencies, committee decisions"},
+       {"schema": "IAM", "status": "planned", "stage": 1, "owner": "grp_it_security", "about": "identities, accounts, roles, grants, access reviews, segregation of duties"},
+       {"schema": "CHG", "status": "planned", "stage": 1, "owner": "grp_it_change", "about": "change tickets, approvals, deployments, model changes, ledger corrections"},
+       {"schema": "DQM", "status": "planned", "stage": 2, "owner": "grp_data_governance", "about": "data directory, quality rules and results, issue register, valuation data cuts"},
+       {"schema": "ICT", "status": "planned", "stage": 1, "owner": "grp_it_risk", "about": "ICT assets, providers, arrangements, critical functions (the DORA register)"},
+       {"schema": "INC", "status": "planned", "stage": 3, "owner": "grp_it_risk", "about": "incidents, classifications, regulatory reports, drills"},
+       {"schema": "RET", "status": "planned", "stage": 0, "owner": "grp_data_governance", "about": "retention classes, legal holds, disposal runs"},
+       {"schema": "PRV", "status": "planned", "stage": 1, "owner": "grp_data_protection", "about": "processing activities, separated customers, pseudonymisation runs, subject requests"},
+       {"schema": "CMP", "status": "planned", "stage": 1, "owner": "grp_risk_compliance", "about": "sanctions screening and hits"}]},
+    {"database": "KMLOG01", "dialect": "PostgreSQL", "about": "Logs: access, operations and security",
+     "schemas": [
+       {"schema": "AUD", "status": "planned", "stage": 1, "owner": "grp_it_security", "about": "database access, privileged sessions, master-record access, exports"},
+       {"schema": "OPS", "status": "planned", "stage": 1, "owner": "grp_it_operations", "about": "job runs, backups, restore tests, log pipeline health, clock sync"},
+       {"schema": "SEC", "status": "planned", "stage": 1, "owner": "grp_it_security", "about": "security events and alerts"}]},
+    {"database": "KMAUD01", "dialect": "PostgreSQL", "about": "Internal audit and external-audit liaison",
+     "schemas": [
+       {"schema": "IAF", "status": "planned", "stage": 3, "owner": "grp_internal_audit", "about": "audit universe, plan, engagements, findings, follow-ups"},
+       {"schema": "EXA", "status": "planned", "stage": 6, "owner": "grp_audit_liaison", "about": "requests, information produced by the entity (IPE) and its tests, samples"}]},
+    {"database": "KMKEY01", "dialect": "PostgreSQL", "about": "Pseudonymisation keys, kept apart and never copied downstream",
+     "schemas": [
+       {"schema": "PSK", "status": "planned", "stage": 1, "owner": "grp_data_protection", "about": "pseudonym keys and re-identification requests"}]}
+  ],
+  "retired": [
+    {"database": "KMDW01", "replaced_by": ["KMBRZ01", "KMSLV01", "KMGLD01"], "why": "one database per lakehouse layer, so that grants alone keep analysts out of bronze"},
+    {"database": "KESTREL", "replaced_by": ["KMMAR01"], "why": "the branch's database took the company's name and a KM schema, off the KM<code>01 pattern"}
+  ]
+}

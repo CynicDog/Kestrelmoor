@@ -1,0 +1,29 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  nothing-real-and-estate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Nothing real in the files (docs/adr/0007)
+        env:
+          KESTRELMOOR_GUARD: ${{ secrets.KESTRELMOOR_GUARD }}
+        run: python3 tools/guard.py --tree --no-private-ok
+      - name: Nothing real in any commit's message or identity
+        env:
+          KESTRELMOOR_GUARD: ${{ secrets.KESTRELMOOR_GUARD }}
+        run: python3 tools/guard.py --history --no-private-ok
+      - name: Stage 0 - canon, naming standard, branch book
+        run: python3 tools/check_estate.py

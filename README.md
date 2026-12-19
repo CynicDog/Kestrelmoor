@@ -48,7 +48,7 @@ audit rules](docs/research/Insurer%20bookkeeping%20and%20audit%20rules.md)).
 
 | Path | What |
 |---|---|
-| [`canon/`](canon) | the 2025 world as imported, never edited here ([0001](docs/adr/0001-scale-factor-1-is-the-canon.md)): the charter `WORLD.md`, house rules for documents `STANDARDS.md` and `WRITING.md`, the 2025 figures `facts.json`, the registry of systems, tables, columns, relations and sensitive columns `registry/`, the business glossary `glossary/` |
+| [`canon/`](canon) | the 2025 world as imported, never edited here ([0001](docs/adr/0001-scale-factor-1-is-the-canon.md)): the charter `WORLD.md`, house rules for documents `STANDARDS.md` and `WRITING.md`, the 2025 figures `facts.json`, the registry of systems, tables, columns, relations and sensitive columns `registry/`, the business dictionary `glossary/` (838 terms in English and Korean, with definitions, formulas, sources and the Korean 공통표준 mapping; and the corpus's 18-term test glossary) |
 | [`estate/estate.json`](estate/estate.json) | the estate under the naming standard: 16 databases and 55 schemas, each kept, renamed or planned ([0003](docs/adr/0003-one-schema-name-one-database.md)) |
 | [`branches/netherlands/`](branches/netherlands) | the Rotterdam branch's marine cargo book, 2023–2025: brokers, ports, assureds, open covers, certificates, claims and their ledger, exchange rates; its generator and its output for Db2 and Spark ([0006](docs/adr/0006-the-marine-book-and-its-volume.md)) |
 | [`docs/adr/`](docs/adr) | the decisions |

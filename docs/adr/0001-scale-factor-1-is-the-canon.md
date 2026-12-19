@@ -11,8 +11,8 @@ Growing the world to enterprise size must not leave the documents quoting figure
 ## Decision
 
 - `canon/` is the world as imported: the charter (`WORLD.md`, `STANDARDS.md`, `WRITING.md`), the 2025 facts
-  (`facts.json`), the registry of systems and columns (`registry/`) and the business glossary
-  (`glossary/business-terms.json`). Its files are kept byte for byte; `canon/CHECKSUMS.sha256` and
+  (`facts.json`), the registry of systems and columns (`registry/`) and the business dictionary
+  (`glossary/`: the Enterprise Business Dictionary's 838 terms, and the corpus's test glossary). Its files are kept byte for byte; `canon/CHECKSUMS.sha256` and
   `tools/check_estate.py` fail any edit.
 - Scale factor 1 is the company those facts describe: €309,757,588 gross written premium in 2025, five portfolios,
   617 staff. Whatever generator Kestrelmoor gets reproduces them to the cent at SF 1. Other scale factors keep the

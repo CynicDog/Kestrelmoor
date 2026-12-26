@@ -12,6 +12,9 @@
 4. The Netherlands branch's book rebuilds byte for byte from its generator (docs/adr/0006).
 5. The life company's model holds together and life/out is what it writes (tools/life_model.py --check;
    docs/adr/0009, 0010).
+6. The business taxonomy (estate/business.json; docs/adr/0011): every schema of the estate is in exactly one domain
+   (중분류), whatever its database; codes are unique; every table the repository defines (the 2025 registry under its
+   estate name, the branch book, the life company) is in exactly one subject (소분류) of its schema's domain.
 """
 import hashlib
 import json
@@ -89,14 +92,63 @@ def life_rebuilds():
     return run.stdout.strip()
 
 
+def business_mapped(estate):
+    biz = json.loads((ROOT / "estate" / "business.json").read_text(encoding="utf-8"))
+    codes, domain_of, subject_of = set(), {}, {}
+    for div in biz["divisions"]:
+        for item in [div] + div["domains"] + [s for d in div["domains"] for s in d["subjects"]]:
+            if item["code"] in codes:
+                problems.append(f"business: code {item['code']} used twice")
+            codes.add(item["code"])
+        for dom in div["domains"]:
+            for schema in dom["schemas"]:
+                if schema.upper() in domain_of:
+                    problems.append(f"business: schema {schema} in both {domain_of[schema.upper()]} and {dom['code']}")
+                domain_of[schema.upper()] = dom["code"]
+            for sub in dom["subjects"]:
+                for table in sub["tables"]:
+                    schema = table.split(".")[0].upper()
+                    if domain_of.get(schema) != dom["code"] and schema not in {x.upper() for x in dom["schemas"]}:
+                        problems.append(f"business: {table} in {sub['code']}, but its schema is not in {dom['code']}")
+                    if table.upper() in subject_of:
+                        problems.append(f"business: {table} in both {subject_of[table.upper()]} and {sub['code']}")
+                    subject_of[table.upper()] = sub["code"]
+    schemas = {s["schema"].upper() for db in estate["databases"] for s in db["schemas"]}
+    for schema in sorted(schemas - set(domain_of)):
+        problems.append(f"business: schema {schema} is in no domain")
+    for schema in sorted(set(domain_of) - schemas):
+        problems.append(f"business: schema {schema} is not in the estate")
+    # every table defined here, named by its schema's estate name
+    renamed = {s["renamed_from"].upper(): s["schema"] for db in estate["databases"] for s in db["schemas"] if s.get("renamed_from")}
+    renamed["KM"] = "MAR"
+    tables = set()
+    for t in json.loads((ROOT / "canon" / "registry" / "schema.json").read_text()):
+        tables.add(f"{renamed.get(t['schema'].upper(), t['schema'])}.{t['table']}".upper())
+    for t in json.loads((ROOT / "life" / "out" / "tables.json").read_text()):
+        tables.add(f"{t['schema']}.{t['table']}".upper())
+    with open(ROOT / "branches" / "netherlands" / "out" / "schema.csv", encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            _, schema, table = line.split(",")[:3]
+            tables.add(f"{renamed.get(schema.upper(), schema)}.{table}".upper())
+    for table in sorted(tables - set(subject_of)):
+        problems.append(f"business: table {table} is in no subject")
+    for table in sorted(set(subject_of) - tables):
+        problems.append(f"business: table {table} is not defined in this repository")
+    return len(biz["divisions"]), len({d for d in domain_of.values()}), len(set(subject_of.values())), len(tables)
+
+
 canon_unchanged()
 estate, seen = estate_named()
+business = business_mapped(estate)
 pairs = registry_mapped(estate)
 branch_rebuilds()
 life = life_rebuilds()
 for p in problems:
     print("estate:", p, file=sys.stderr)
 print(f"estate: {len(estate['databases'])} databases, {len(seen)} schemas, each name unique; "
-      f"{pairs} registry schemas mapped; canon as imported; branch book rebuilt\n{life}"
+      f"{pairs} registry schemas mapped; canon as imported; branch book rebuilt\n"
+      f"business: {business[0]} divisions, {business[1]} domains holding every schema, {business[2]} subjects holding all "
+      f"{business[3]} tables\n{life}"
       if not problems else f"estate: {len(problems)} problem(s)")
 sys.exit(1 if problems else 0)

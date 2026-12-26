@@ -1,0 +1,982 @@
+{
+ "about": "Kestrelmoor's business taxonomy in three levels (docs/adr/0011): divisions (대분류), domains (중분류) and subjects (소분류). Every schema of estate/estate.json belongs to exactly one domain, whatever its database, so a domain is named by its schemas; a domain holds its source schemas and their bronze, silver and gold copies. Every table this repository defines belongs to exactly one subject of its schema's domain. Tables are SCHEMA.TABLE; a domain of one schema may list them by table name alone.",
+ "effective": "2026-12-26",
+ "divisions": [
+  {
+   "code": "NL",
+   "en": "Non-life insurance",
+   "ko": "손해보험",
+   "about": "Motor, household, commercial property, liability and the Rotterdam branch's marine cargo",
+   "domains": [
+    {
+     "code": "UW",
+     "en": "Underwriting and policies",
+     "ko": "인수·계약",
+     "schemas": [
+      "PAS",
+      "LCORE",
+      "LBILL",
+      "LMIG",
+      "B_PAS",
+      "B_LCORE",
+      "G_UW"
+     ],
+     "subjects": [
+      {
+       "code": "UW-PTY",
+       "en": "Customers",
+       "ko": "고객",
+       "tables": [
+        "PAS.CUSTOMER",
+        "LCORE.party",
+        "LCORE.party_contact"
+       ]
+      },
+      {
+       "code": "UW-POL",
+       "en": "Policies and cover",
+       "ko": "계약·담보",
+       "tables": [
+        "PAS.POLICY_HDR",
+        "PAS.COVER",
+        "LCORE.policy",
+        "LCORE.policy_version",
+        "LCORE.coverage"
+       ]
+      },
+      {
+       "code": "UW-RSK",
+       "en": "Risks",
+       "ko": "위험",
+       "tables": [
+        "PAS.MOTOR_RISK",
+        "PAS.MOTOR_DRIVER",
+        "PAS.PROPERTY_RISK",
+        "LCORE.insured_property"
+       ]
+      },
+      {
+       "code": "UW-PRM",
+       "en": "Premium and billing",
+       "ko": "보험료·수납",
+       "tables": [
+        "PAS.PREMIUM_TXN",
+        "LBILL.direct_debit_mandate"
+       ]
+      },
+      {
+       "code": "UW-MIG",
+       "en": "Migration to Larch",
+       "ko": "Larch 이관",
+       "tables": [
+        "LMIG.policy_xref"
+       ]
+      },
+      {
+       "code": "UW-BRK",
+       "en": "Brokers",
+       "ko": "중개",
+       "tables": [
+        "PAS.BROKER"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "RTE",
+     "en": "Pricing",
+     "ko": "요율",
+     "schemas": [
+      "RTE"
+     ],
+     "subjects": [
+      {
+       "code": "RTE-FAC",
+       "en": "Rating factors",
+       "ko": "요율 요소",
+       "tables": [
+        "RTE.RATE_FACTOR"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "CLM",
+     "en": "Claims",
+     "ko": "보상",
+     "schemas": [
+      "CLM",
+      "B_CLM",
+      "G_CLM",
+      "claims_mart"
+     ],
+     "subjects": [
+      {
+       "code": "CLM-CLM",
+       "en": "Claims and claimants",
+       "ko": "사고·청구인",
+       "tables": [
+        "CLM.CLAIM",
+        "CLM.CLAIMANT",
+        "CLM.INJURY",
+        "CLM.CLAIM_NOTE",
+        "CLM.ADJUSTER_APPT"
+       ]
+      },
+      {
+       "code": "CLM-FIN",
+       "en": "Reserves, payments, recoveries",
+       "ko": "준비금·지급·회수",
+       "tables": [
+        "CLM.RESERVE_MVMT",
+        "CLM.PAYMENT",
+        "CLM.RECOVERY"
+       ]
+      },
+      {
+       "code": "CLM-SIU",
+       "en": "Fraud",
+       "ko": "보험사기",
+       "tables": [
+        "CLM.SIU_CASE",
+        "CLM.SIU_LINK"
+       ]
+      },
+      {
+       "code": "CLM-CMP",
+       "en": "Complaints",
+       "ko": "민원",
+       "tables": [
+        "CLM.COMPLAINT"
+       ]
+      },
+      {
+       "code": "CLM-MRT",
+       "en": "Claims reporting",
+       "ko": "보상 보고",
+       "tables": [
+        "claims_mart.party",
+        "claims_mart.broker",
+        "claims_mart.policy",
+        "claims_mart.vehicle",
+        "claims_mart.property_risk",
+        "claims_mart.policy_coverage",
+        "claims_mart.claim",
+        "claims_mart.claim_reserve_movement",
+        "claims_mart.claim_payment",
+        "claims_mart.reinsurance_recovery"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "MAR",
+     "en": "Marine cargo (Rotterdam)",
+     "ko": "해상 적하 (로테르담)",
+     "schemas": [
+      "MAR",
+      "B_MAR"
+     ],
+     "subjects": [
+      {
+       "code": "MAR-CON",
+       "en": "Open covers and certificates",
+       "ko": "포괄계약·증명서",
+       "tables": [
+        "MAR.OPEN_COVER",
+        "MAR.CERTIFICATE"
+       ]
+      },
+      {
+       "code": "MAR-CLM",
+       "en": "Claims",
+       "ko": "사고",
+       "tables": [
+        "MAR.CLAIM",
+        "MAR.CLAIM_MOVEMENT"
+       ]
+      },
+      {
+       "code": "MAR-PTY",
+       "en": "Assureds and brokers",
+       "ko": "피보험자·중개",
+       "tables": [
+        "MAR.ASSURED",
+        "MAR.BROKER"
+       ]
+      },
+      {
+       "code": "MAR-REF",
+       "en": "Ports and rates",
+       "ko": "항구·환율",
+       "tables": [
+        "MAR.PORT",
+        "MAR.FX_RATE"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DST",
+     "en": "Distribution",
+     "ko": "판매",
+     "schemas": [
+      "DST",
+      "G_DST"
+     ],
+     "subjects": []
+    }
+   ]
+  },
+  {
+   "code": "LF",
+   "en": "Life insurance",
+   "ko": "생명보험",
+   "about": "Kestrelmoor Life DAC, acquired on 30 September 2026",
+   "domains": [
+    {
+     "code": "LFPTY",
+     "en": "Life customers",
+     "ko": "생명 고객",
+     "schemas": [
+      "LFPTY",
+      "B_LFPTY"
+     ],
+     "subjects": [
+      {
+       "code": "LFPTY-PTY",
+       "en": "Parties",
+       "ko": "고객",
+       "tables": [
+        "LFPTY.PARTY",
+        "LFPTY.PTY_ADDR",
+        "LFPTY.PTY_CONTACT",
+        "LFPTY.ORG_PARTY",
+        "LFPTY.PTY_RELATION",
+        "LFPTY.PTY_CHG_HIST"
+       ]
+      },
+      {
+       "code": "LFPTY-CNS",
+       "en": "Consents",
+       "ko": "동의",
+       "tables": [
+        "LFPTY.PTY_CONSENT"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "LFPRD",
+     "en": "Life products",
+     "ko": "생명 상품",
+     "schemas": [
+      "LFPRD",
+      "B_LFPRD"
+     ],
+     "subjects": [
+      {
+       "code": "LFPRD-PRD",
+       "en": "Products and benefits",
+       "ko": "상품·급부",
+       "tables": [
+        "LFPRD.PRODUCT",
+        "LFPRD.PROD_VER",
+        "LFPRD.BENEFIT",
+        "LFPRD.PROD_BEN",
+        "LFPRD.PROD_DOC"
+       ]
+      },
+      {
+       "code": "LFPRD-RTE",
+       "en": "Rates and risk tables",
+       "ko": "요율·위험률",
+       "tables": [
+        "LFPRD.PREM_RATE",
+        "LFPRD.RISK_TABLE",
+        "LFPRD.RISK_RATE",
+        "LFPRD.SV_FACTOR",
+        "LFPRD.BONUS_RATE"
+       ]
+      },
+      {
+       "code": "LFPRD-UW",
+       "en": "Underwriting rules",
+       "ko": "인수 기준",
+       "tables": [
+        "LFPRD.UW_RULE"
+       ]
+      },
+      {
+       "code": "LFPRD-FND",
+       "en": "Funds",
+       "ko": "펀드",
+       "tables": [
+        "LFPRD.FUND",
+        "LFPRD.FUND_PRICE"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "LFNB",
+     "en": "New business",
+     "ko": "신계약",
+     "schemas": [
+      "LFNB",
+      "B_LFNB"
+     ],
+     "subjects": [
+      {
+       "code": "LFNB-APP",
+       "en": "Applications",
+       "ko": "청약",
+       "tables": [
+        "LFNB.APPLICATION",
+        "LFNB.APP_BEN",
+        "LFNB.APP_PARTY"
+       ]
+      },
+      {
+       "code": "LFNB-UW",
+       "en": "Disclosure and underwriting",
+       "ko": "고지·심사",
+       "tables": [
+        "LFNB.DISCL_QUESTION",
+        "LFNB.DISCLOSURE",
+        "LFNB.MED_EVIDENCE",
+        "LFNB.UW_DECISION"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "LFPOL",
+     "en": "In-force policies",
+     "ko": "보유계약",
+     "schemas": [
+      "LFPOL",
+      "B_LFPOL"
+     ],
+     "subjects": [
+      {
+       "code": "LFPOL-POL",
+       "en": "Policies",
+       "ko": "계약",
+       "tables": [
+        "LFPOL.POLICY",
+        "LFPOL.POL_PARTY",
+        "LFPOL.POL_BEN",
+        "LFPOL.POL_STAT_HIST",
+        "LFPOL.POL_ALTERATION",
+        "LFPOL.REINSTATEMENT",
+        "LFPOL.DOC_ISSUE"
+       ]
+      },
+      {
+       "code": "LFPOL-FND",
+       "en": "Units and bonuses",
+       "ko": "적립금·배당",
+       "tables": [
+        "LFPOL.POL_FUND",
+        "LFPOL.UNIT_TXN",
+        "LFPOL.POL_BONUS"
+       ]
+      },
+      {
+       "code": "LFPOL-LON",
+       "en": "Loans and surrenders",
+       "ko": "대출·해약",
+       "tables": [
+        "LFPOL.POL_LOAN",
+        "LFPOL.LOAN_TXN",
+        "LFPOL.SURRENDER"
+       ]
+      },
+      {
+       "code": "LFPOL-ANN",
+       "en": "Annuities and pensions",
+       "ko": "연금",
+       "tables": [
+        "LFPOL.ANNUITY",
+        "LFPOL.ANNUITY_PMT",
+        "LFPOL.POL_PENSION",
+        "LFPOL.SCHEME_MEMBER"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "LFBIL",
+     "en": "Life collections",
+     "ko": "생명 수납",
+     "schemas": [
+      "LFBIL",
+      "B_LFBIL"
+     ],
+     "subjects": [
+      {
+       "code": "LFBIL-COL",
+       "en": "Collections",
+       "ko": "수납",
+       "tables": [
+        "LFBIL.PAY_METHOD",
+        "LFBIL.COLL_RUN",
+        "LFBIL.PREM_INST",
+        "LFBIL.ONLINE_PAYMENT"
+       ]
+      },
+      {
+       "code": "LFBIL-ARR",
+       "en": "Refunds and arrears",
+       "ko": "환급·연체",
+       "tables": [
+        "LFBIL.PREM_REFUND",
+        "LFBIL.ARREARS_NOTICE"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "LFCLM",
+     "en": "Life claims",
+     "ko": "생명 보험금",
+     "schemas": [
+      "LFCLM",
+      "B_LFCLM"
+     ],
+     "subjects": [
+      {
+       "code": "LFCLM-CLM",
+       "en": "Claims",
+       "ko": "청구",
+       "tables": [
+        "LFCLM.CLAIM",
+        "LFCLM.CLM_BEN",
+        "LFCLM.CLM_DOC",
+        "LFCLM.CLM_INCOME"
+       ]
+      },
+      {
+       "code": "LFCLM-ASM",
+       "en": "Assessment",
+       "ko": "심사·조사",
+       "tables": [
+        "LFCLM.CLM_ASMT",
+        "LFCLM.CLM_INVESTIGATION"
+       ]
+      },
+      {
+       "code": "LFCLM-PAY",
+       "en": "Payments",
+       "ko": "지급",
+       "tables": [
+        "LFCLM.CLM_PAYMENT"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "LFAGY",
+     "en": "Life distribution",
+     "ko": "생명 판매",
+     "schemas": [
+      "LFAGY",
+      "LFCOM",
+      "B_LFAGY",
+      "B_LFCOM"
+     ],
+     "subjects": [
+      {
+       "code": "LFAGY-ORG",
+       "en": "Sales organisation",
+       "ko": "판매 조직",
+       "tables": [
+        "LFAGY.ORG_UNIT",
+        "LFAGY.INTERMEDIARY",
+        "LFAGY.AGENT",
+        "LFAGY.AGT_ASSIGN_HIST",
+        "LFAGY.SALES_TARGET"
+       ]
+      },
+      {
+       "code": "LFAGY-COM",
+       "en": "Commission",
+       "ko": "수수료",
+       "tables": [
+        "LFCOM.COMM_SCALE",
+        "LFCOM.COMM_STMT",
+        "LFCOM.COMM_LEDGER"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "LFRI",
+     "en": "Life reinsurance",
+     "ko": "생명 재보험",
+     "schemas": [
+      "LFRI",
+      "B_LFRI"
+     ],
+     "subjects": [
+      {
+       "code": "LFRI-TRT",
+       "en": "Treaties and cessions",
+       "ko": "특약·출재",
+       "tables": [
+        "LFRI.REINSURER",
+        "LFRI.TREATY",
+        "LFRI.TREATY_SHARE",
+        "LFRI.CESSION",
+        "LFRI.CESS_SETTLEMENT"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "LFACC",
+     "en": "Life accounting",
+     "ko": "생명 회계",
+     "schemas": [
+      "LFACC",
+      "B_LFACC"
+     ],
+     "subjects": [
+      {
+       "code": "LFACC-GL",
+       "en": "Ledger and valuation",
+       "ko": "원장·평가",
+       "tables": [
+        "LFACC.GL_ACCOUNT",
+        "LFACC.IFRS17_GROUP",
+        "LFACC.JOURNAL",
+        "LFACC.VAL_SNAPSHOT"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "LFSVC",
+     "en": "Life service",
+     "ko": "생명 고객 서비스",
+     "schemas": [
+      "LFSVC",
+      "B_LFSVC"
+     ],
+     "subjects": [
+      {
+       "code": "LFSVC-SVC",
+       "en": "Contacts and complaints",
+       "ko": "상담·민원",
+       "tables": [
+        "LFSVC.CONTACT_LOG",
+        "LFSVC.COMPLAINT"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "LFDIG",
+     "en": "Life digital",
+     "ko": "생명 디지털",
+     "schemas": [
+      "LFDIG",
+      "B_LFDIG"
+     ],
+     "subjects": [
+      {
+       "code": "LFDIG-ACC",
+       "en": "Accounts and sign-ins",
+       "ko": "계정·로그인",
+       "tables": [
+        "LFDIG.online_account",
+        "LFDIG.login_event",
+        "LFDIG.web_session",
+        "LFDIG.id_check",
+        "LFDIG.cookie_consent"
+       ]
+      },
+      {
+       "code": "LFDIG-SAL",
+       "en": "Online sales",
+       "ko": "온라인 판매",
+       "tables": [
+        "LFDIG.quote",
+        "LFDIG.quote_benefit",
+        "LFDIG.app_draft",
+        "LFDIG.e_signature",
+        "LFDIG.product_listing"
+       ]
+      },
+      {
+       "code": "LFDIG-SVC",
+       "en": "Online service",
+       "ko": "온라인 서비스",
+       "tables": [
+        "LFDIG.inquiry",
+        "LFDIG.notification",
+        "LFDIG.notice",
+        "LFDIG.faq"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "LFREF",
+     "en": "Life reference data",
+     "ko": "생명 기준정보",
+     "schemas": [
+      "LFREF",
+      "LFAUD",
+      "B_LFREF",
+      "B_LFAUD"
+     ],
+     "subjects": [
+      {
+       "code": "LFREF-CODE",
+       "en": "Codes and calendar",
+       "ko": "코드·영업일",
+       "tables": [
+        "LFREF.CODE_GRP",
+        "LFREF.CODE",
+        "LFREF.COUNTY",
+        "LFREF.BUS_DAY",
+        "LFREF.BUS_PARM"
+       ]
+      },
+      {
+       "code": "LFREF-OPS",
+       "en": "Staff and batches",
+       "ko": "사용자·배치",
+       "tables": [
+        "LFREF.STAFF_USER",
+        "LFREF.USER_CRED",
+        "LFREF.BATCH_RUN"
+       ]
+      },
+      {
+       "code": "LFREF-AUD",
+       "en": "Audit logs",
+       "ko": "감사 기록",
+       "tables": [
+        "LFAUD.AUDIT_LOG",
+        "LFAUD.PII_ACCESS_LOG",
+        "LFAUD.DSR_REQUEST"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "FA",
+   "en": "Finance and actuarial",
+   "ko": "재무·계리",
+   "about": "The ledger, IFRS 17, Solvency II, reinsurance, investments and reserving",
+   "domains": [
+    {
+     "code": "ACT",
+     "en": "Actuarial",
+     "ko": "계리",
+     "schemas": [
+      "ACT",
+      "G_ACT"
+     ],
+     "subjects": []
+    },
+    {
+     "code": "GL",
+     "en": "Accounting",
+     "ko": "회계",
+     "schemas": [
+      "gl",
+      "CLS",
+      "FXR",
+      "REC",
+      "B_GL",
+      "G_FIN"
+     ],
+     "subjects": [
+      {
+       "code": "GL-LED",
+       "en": "General ledger",
+       "ko": "총계정원장",
+       "tables": [
+        "gl.account",
+        "gl.journal_header",
+        "gl.journal_line"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "IFRS17",
+     "en": "IFRS 17",
+     "ko": "IFRS 17",
+     "schemas": [
+      "ifrs17"
+     ],
+     "subjects": [
+      {
+       "code": "IFRS17-BAL",
+       "en": "Groups and balances",
+       "ko": "계약집합·잔액",
+       "tables": [
+        "ifrs17.contract_group",
+        "ifrs17.lic_balance",
+        "ifrs17.lrc_balance"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "SII",
+     "en": "Solvency and supervisory reporting",
+     "ko": "지급여력·감독보고",
+     "schemas": [
+      "sii",
+      "SUB",
+      "G_REG"
+     ],
+     "subjects": [
+      {
+       "code": "SII-QRT",
+       "en": "Quantitative templates",
+       "ko": "정량 보고서",
+       "tables": [
+        "sii.qrt_s0501",
+        "sii.qrt_s0201"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "RI",
+     "en": "Reinsurance",
+     "ko": "재보험",
+     "schemas": [
+      "ri",
+      "G_RI"
+     ],
+     "subjects": [
+      {
+       "code": "RI-TRT",
+       "en": "Treaties and recoveries",
+       "ko": "특약·회수",
+       "tables": [
+        "ri.reinsurer",
+        "ri.treaty",
+        "ri.treaty_share",
+        "ri.recovery"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "INV",
+     "en": "Investments",
+     "ko": "투자",
+     "schemas": [
+      "inv"
+     ],
+     "subjects": [
+      {
+       "code": "INV-HLD",
+       "en": "Holdings",
+       "ko": "보유 자산",
+       "tables": [
+        "inv.holding"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "EXP",
+     "en": "Expenses",
+     "ko": "사업비",
+     "schemas": [
+      "EXP"
+     ],
+     "subjects": []
+    }
+   ]
+  },
+  {
+   "code": "CS",
+   "en": "Corporate services",
+   "ko": "경영지원",
+   "about": "People and payroll",
+   "domains": [
+    {
+     "code": "HR",
+     "en": "People",
+     "ko": "인사",
+     "schemas": [
+      "hr",
+      "G_HR"
+     ],
+     "subjects": [
+      {
+       "code": "HR-EMP",
+       "en": "Employees and organisation",
+       "ko": "직원·조직",
+       "tables": [
+        "hr.EMPLOYEE",
+        "hr.POSITION",
+        "hr.ORG_UNIT"
+       ]
+      },
+      {
+       "code": "HR-PAY",
+       "en": "Absence and payroll",
+       "ko": "근태·급여",
+       "tables": [
+        "hr.ABSENCE",
+        "hr.PAYROLL_LINE"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DT",
+   "en": "Data and IT",
+   "ko": "데이터·IT",
+   "about": "The lakehouse's shared layers, governance and IT operations",
+   "domains": [
+    {
+     "code": "REF",
+     "en": "Reference data",
+     "ko": "기준정보",
+     "schemas": [
+      "S_REF"
+     ],
+     "subjects": []
+    },
+    {
+     "code": "DW",
+     "en": "Integrated data",
+     "ko": "통합 데이터",
+     "schemas": [
+      "S_RV",
+      "S_BV",
+      "G_CONF"
+     ],
+     "subjects": [
+      {
+       "code": "DW-RV",
+       "en": "Raw vault",
+       "ko": "원천 통합",
+       "tables": [
+        "S_RV.policy",
+        "S_RV.claim",
+        "S_RV.customer",
+        "S_RV.broker",
+        "S_RV.policy_coverage",
+        "S_RV.property_risk",
+        "S_RV.vehicle",
+        "S_RV.premium_transaction",
+        "S_RV.claim_payment",
+        "S_RV.claim_reserve_movement",
+        "S_RV.complaint",
+        "S_RV.ri_recovery",
+        "S_RV.employee",
+        "S_RV.claim_financial"
+       ]
+      },
+      {
+       "code": "DW-CONF",
+       "en": "Conformed views",
+       "ko": "공통 분석",
+       "tables": [
+        "G_CONF.claim_triangle",
+        "G_CONF.large_claims",
+        "G_CONF.storm_event_claims",
+        "G_CONF.complaints_sla",
+        "G_CONF.earned_exposure",
+        "G_CONF.broker_performance",
+        "G_CONF.customer_360",
+        "G_CONF.ifrs17_lic_input"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DG",
+     "en": "Data governance",
+     "ko": "데이터 거버넌스",
+     "schemas": [
+      "DQM",
+      "RET",
+      "G_GRC",
+      "G_MET"
+     ],
+     "subjects": []
+    },
+    {
+     "code": "ITO",
+     "en": "IT operations",
+     "ko": "IT 운영",
+     "schemas": [
+      "CHG",
+      "OPS",
+      "ICT",
+      "INC"
+     ],
+     "subjects": []
+    }
+   ]
+  },
+  {
+   "code": "RC",
+   "en": "Risk, security and audit",
+   "ko": "리스크·감사",
+   "about": "Controls, compliance, security, data protection and audit",
+   "domains": [
+    {
+     "code": "GRC",
+     "en": "Risk and compliance",
+     "ko": "리스크·컴플라이언스",
+     "schemas": [
+      "CTL",
+      "CMP"
+     ],
+     "subjects": []
+    },
+    {
+     "code": "SEC",
+     "en": "Information security",
+     "ko": "정보보호",
+     "schemas": [
+      "IAM",
+      "AUD",
+      "SEC"
+     ],
+     "subjects": []
+    },
+    {
+     "code": "PRV",
+     "en": "Data protection",
+     "ko": "개인정보보호",
+     "schemas": [
+      "PRV",
+      "PSK"
+     ],
+     "subjects": []
+    },
+    {
+     "code": "AUDIT",
+     "en": "Audit",
+     "ko": "감사",
+     "schemas": [
+      "IAF",
+      "EXA"
+     ],
+     "subjects": []
+    }
+   ]
+  }
+ ]
+}

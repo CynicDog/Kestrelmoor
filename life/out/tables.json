@@ -301,7 +301,7 @@
   "ko": "영업일",
   "about": "The calendar: Irish bank holidays, TARGET2 days (when SEPA collections settle) and the business day open in the system, only ever one",
   "kind": "reference",
-  "rows_sf1": 8036,
+  "rows_sf1": 8035,
   "scale": "fixed",
   "columns": [
    {
@@ -444,7 +444,7 @@
   "ko": "배치실행이력",
   "about": "Each run of the nightly and month-end jobs: collections, lapses, indexation, unit pricing, valuation",
   "kind": "log",
-  "rows_sf1": 31000,
+  "rows_sf1": 31216,
   "scale": "fixed",
   "columns": [
    {
@@ -742,7 +742,7 @@
   "ko": "고객주소",
   "about": "Home, work and correspondence addresses, with history",
   "kind": "master",
-  "rows_sf1": 690000,
+  "rows_sf1": 670000,
   "scale": "sf",
   "columns": [
    {
@@ -860,7 +860,7 @@
   "ko": "고객연락처",
   "about": "Mobile, phone and email contacts",
   "kind": "master",
-  "rows_sf1": 1080000,
+  "rows_sf1": 1110000,
   "scale": "sf",
   "columns": [
    {
@@ -940,7 +940,7 @@
   "ko": "고객동의",
   "about": "Consents given and withdrawn: health data, sharing, electronic documents, marketing",
   "kind": "master",
-  "rows_sf1": 1850000,
+  "rows_sf1": 2370000,
   "scale": "sf",
   "columns": [
    {
@@ -1015,7 +1015,7 @@
   "ko": "법인고객상세",
   "about": "Employers of group schemes and owners of key person cover",
   "kind": "master",
-  "rows_sf1": 9800,
+  "rows_sf1": 10000,
   "scale": "sf",
   "columns": [
    {
@@ -1398,7 +1398,7 @@
   "ko": "상품버전",
   "about": "Each revision of a product's rates and conditions; the versions from 21 December 2012 are unisex",
   "kind": "reference",
-  "rows_sf1": 96,
+  "rows_sf1": 95,
   "scale": "fixed",
   "columns": [
    {
@@ -1494,7 +1494,7 @@
   "ko": "담보",
   "about": "Basic benefits and riders: death, terminal illness, specified illness, income, hospital cash, waiver, maturity, annuity",
   "kind": "reference",
-  "rows_sf1": 58,
+  "rows_sf1": 22,
   "scale": "fixed",
   "columns": [
    {
@@ -1603,7 +1603,7 @@
   "ko": "상품담보구성",
   "about": "The benefits each version offers, with their limits",
   "kind": "reference",
-  "rows_sf1": 420,
+  "rows_sf1": 344,
   "scale": "fixed",
   "columns": [
    {
@@ -1693,7 +1693,7 @@
   "ko": "보험료율",
   "about": "Monthly premium per 1,000 EUR of sum assured (per 100 EUR of monthly benefit for income protection), by version, benefit, gender, smoker status, age, term and occupation class",
   "kind": "reference",
-  "rows_sf1": 262000,
+  "rows_sf1": 32418,
   "scale": "fixed",
   "columns": [
    {
@@ -1843,7 +1843,7 @@
   "ko": "위험률",
   "about": "Each table's rate by age, gender, smoker status and duration",
   "kind": "reference",
-  "rows_sf1": 9200,
+  "rows_sf1": 3840,
   "scale": "fixed",
   "columns": [
    {
@@ -2016,7 +2016,7 @@
   "ko": "해약환급금계수",
   "about": "Reserve and surrender value per 1,000 EUR of sum assured, by version, term and policy year: the with-profits and whole of life book",
   "kind": "reference",
-  "rows_sf1": 14000,
+  "rows_sf1": 1650,
   "scale": "fixed",
   "columns": [
    {
@@ -2078,7 +2078,7 @@
   "ko": "배당률",
   "about": "The reversionary and terminal bonus rates declared each year for the with-profits versions",
   "kind": "reference",
-  "rows_sf1": 120,
+  "rows_sf1": 60,
   "scale": "fixed",
   "columns": [
    {
@@ -2196,7 +2196,7 @@
   "ko": "펀드기준가",
   "about": "Each fund's unit price on each business day; a property fund can be suspended",
   "kind": "reference",
-  "rows_sf1": 120000,
+  "rows_sf1": 118964,
   "scale": "fixed",
   "columns": [
    {
@@ -2242,7 +2242,7 @@
   "ko": "상품공시문서",
   "about": "Policy conditions, key features, PRIIPs key information documents and projections of each version",
   "kind": "reference",
-  "rows_sf1": 380,
+  "rows_sf1": 340,
   "scale": "fixed",
   "columns": [
    {
@@ -2308,7 +2308,7 @@
   "ko": "영업조직",
   "about": "The sales organisation: head office, divisions by channel, regions, areas, branches and teams",
   "kind": "reference",
-  "rows_sf1": 180,
+  "rows_sf1": 135,
   "scale": "fixed",
   "columns": [
    {
@@ -2582,7 +2582,7 @@
   "ko": "판매인소속이력",
   "about": "Where each seller sat in the organisation, and when",
   "kind": "history",
-  "rows_sf1": 6900,
+  "rows_sf1": 6720,
   "scale": "sf",
   "columns": [
    {
@@ -2642,7 +2642,7 @@
   "ko": "영업목표",
   "about": "Monthly targets of each branch: new policies, annual premium equivalent and 13-month persistency",
   "kind": "transaction",
-  "rows_sf1": 11500,
+  "rows_sf1": 11200,
   "scale": "sf",
   "columns": [
    {
@@ -2702,7 +2702,7 @@
   "ko": "수수료율",
   "about": "Commission by product, channel, type and policy year, with the months over which an initial commission is clawed back",
   "kind": "reference",
-  "rows_sf1": 760,
+  "rows_sf1": 430,
   "scale": "fixed",
   "columns": [
    {
@@ -2791,7 +2791,7 @@
   "ko": "수수료명세서",
   "about": "The monthly statement of each intermediary and seller: gross commission, clawbacks and what was paid",
   "kind": "transaction",
-  "rows_sf1": 142000,
+  "rows_sf1": 78100,
   "scale": "sf",
   "columns": [
    {
@@ -2882,7 +2882,7 @@
   "ko": "수수료원장",
   "about": "Each commission line by seller, policy and month: calculated, confirmed, paid and clawed back",
   "kind": "history",
-  "rows_sf1": 3600000,
+  "rows_sf1": 605000,
   "scale": "sf",
   "partition": {
    "column": "SETL_MTH_DT",
@@ -3249,7 +3249,7 @@
   "ko": "청약담보",
   "about": "Each benefit applied for: whose life, the sum assured, the premium, and the terms offered",
   "kind": "transaction",
-  "rows_sf1": 2150000,
+  "rows_sf1": 1890000,
   "scale": "sf",
   "columns": [
    {
@@ -3349,7 +3349,7 @@
   "ko": "청약관계자",
   "about": "Beneficiaries, assignees, trustees and payers named on an application; they move to the policy when it is issued",
   "kind": "transaction",
-  "rows_sf1": 380000,
+  "rows_sf1": 327000,
   "scale": "sf",
   "columns": [
    {
@@ -3419,7 +3419,7 @@
   "ko": "고지질문",
   "about": "The application's questions, as the Consumer Insurance Contracts Act 2019 requires them asked: specific, in plain language",
   "kind": "reference",
-  "rows_sf1": 46,
+  "rows_sf1": 20,
   "scale": "fixed",
   "columns": [
    {
@@ -3500,7 +3500,7 @@
   "ko": "고지",
   "about": "Each answer a life assured gave, the condition coded in ICD-10",
   "kind": "transaction",
-  "rows_sf1": 5900000,
+  "rows_sf1": 12800000,
   "scale": "sf",
   "columns": [
    {
@@ -3595,7 +3595,7 @@
   "ko": "심사자료",
   "about": "GP reports, nurse screenings, blood profiles, ECGs, tele-interviews and financial questionnaires asked for and received",
   "kind": "transaction",
-  "rows_sf1": 210000,
+  "rows_sf1": 223000,
   "scale": "sf",
   "columns": [
    {
@@ -3735,7 +3735,7 @@
   "ko": "인수심사결정",
   "about": "Each decision on an application or one of its benefits, automatic or by an underwriter, the medical officer or a reinsurer",
   "kind": "transaction",
-  "rows_sf1": 1020000,
+  "rows_sf1": 1270000,
   "scale": "sf",
   "columns": [
    {
@@ -3860,7 +3860,7 @@
   "ko": "보험계약",
   "about": "Each policy issued: product, owner, dates, premium, status, and its IFRS 17 group",
   "kind": "master",
-  "rows_sf1": 780000,
+  "rows_sf1": 783000,
   "scale": "sf",
   "columns": [
    {
@@ -4116,7 +4116,7 @@
   "ko": "계약관계자",
   "about": "Policyholders, lives assured, payers, beneficiaries, trustees, assignees and attorneys of each policy, with dates",
   "kind": "master",
-  "rows_sf1": 2250000,
+  "rows_sf1": 2910000,
   "scale": "sf",
   "columns": [
    {
@@ -4183,7 +4183,7 @@
   "ko": "계약담보",
   "about": "Each benefit of a policy: whose life, the sum assured then and now (mortgage cover decreases), the premium, the terms",
   "kind": "master",
-  "rows_sf1": 1900000,
+  "rows_sf1": 1640000,
   "scale": "sf",
   "columns": [
    {
@@ -4305,7 +4305,7 @@
   "ko": "펀드배분",
   "about": "How a unit-linked policy's premiums are split across funds, over time",
   "kind": "master",
-  "rows_sf1": 260000,
+  "rows_sf1": 321000,
   "scale": "sf",
   "columns": [
    {
@@ -4359,7 +4359,7 @@
   "ko": "적립금거래",
   "about": "Units bought and sold in each fund: premium allocations, switches, charges, withdrawals, claims, loyalty bonuses",
   "kind": "history",
-  "rows_sf1": 11800000,
+  "rows_sf1": 11100000,
   "scale": "sf",
   "partition": {
    "column": "TXN_DT",
@@ -4442,7 +4442,7 @@
   "ko": "계약배당",
   "about": "Reversionary bonuses added to each with-profits policy year by year, and terminal bonuses at a claim",
   "kind": "history",
-  "rows_sf1": 520000,
+  "rows_sf1": 34700,
   "scale": "sf",
   "columns": [
    {
@@ -4508,7 +4508,7 @@
   "ko": "계약상태이력",
   "about": "Every change of a policy's status: issued, lapsed, reinstated, surrendered, claimed, matured",
   "kind": "history",
-  "rows_sf1": 1280000,
+  "rows_sf1": 619000,
   "scale": "sf",
   "partition": {
    "column": "CHG_TS",
@@ -4692,7 +4692,7 @@
   "ko": "약관대출",
   "about": "Loans against the surrender value of the closed with-profits whole of life and endowment book",
   "kind": "master",
-  "rows_sf1": 6400,
+  "rows_sf1": 670,
   "scale": "sf",
   "columns": [
    {
@@ -4788,7 +4788,7 @@
   "ko": "대출거래",
   "about": "Advances, repayments, interest charged and paid, and offsets of each loan",
   "kind": "history",
-  "rows_sf1": 74000,
+  "rows_sf1": 14300,
   "scale": "sf",
   "partition": {
    "column": "TXN_TS",
@@ -4879,7 +4879,7 @@
   "ko": "해지·인출",
   "about": "Full surrenders, partial withdrawals, cooling-off cancellations and pension transfers: the value, the charge, loans offset, exit tax, what was paid",
   "kind": "transaction",
-  "rows_sf1": 165000,
+  "rows_sf1": 49300,
   "scale": "sf",
   "columns": [
    {
@@ -5008,7 +5008,7 @@
   "ko": "부활",
   "about": "Lapsed policies brought back: the arrears and interest paid, underwriting asked again",
   "kind": "transaction",
-  "rows_sf1": 11500,
+  "rows_sf1": 18100,
   "scale": "sf",
   "columns": [
    {
@@ -5105,7 +5105,7 @@
   "ko": "문서발급이력",
   "about": "Schedules, annual benefit statements, tax relief and premium certificates, value quotations and pension statements sent",
   "kind": "history",
-  "rows_sf1": 2900000,
+  "rows_sf1": 3280000,
   "scale": "sf",
   "partition": {
    "column": "ISSUE_TS",
@@ -5183,7 +5183,7 @@
   "ko": "연금지급계약",
   "about": "The terms of each annuity in payment: basis, guarantee, escalation, spouse's share, and the last certificate of existence",
   "kind": "master",
-  "rows_sf1": 21000,
+  "rows_sf1": 25100,
   "scale": "sf",
   "columns": [
    {
@@ -5273,7 +5273,7 @@
   "ko": "연금지급",
   "about": "Each annuity paid: gross, income tax and Universal Social Charge deducted under PAYE, net",
   "kind": "history",
-  "rows_sf1": 760000,
+  "rows_sf1": 712000,
   "scale": "sf",
   "partition": {
    "column": "PAY_DT",
@@ -5371,7 +5371,7 @@
   "ko": "연금계약정보",
   "about": "Personal pensions, PRSAs, retirement bonds, executive pensions and ARFs: retirement age, employer, Revenue reference, imputed distribution",
   "kind": "master",
-  "rows_sf1": 96000,
+  "rows_sf1": 104000,
   "scale": "sf",
   "columns": [
    {
@@ -5440,7 +5440,7 @@
   "ko": "단체가입자",
   "about": "The members of each group life and group income protection scheme, with salary and cover",
   "kind": "master",
-  "rows_sf1": 64000,
+  "rows_sf1": 167000,
   "scale": "sf",
   "columns": [
    {
@@ -5507,7 +5507,7 @@
   "ko": "결제수단",
   "about": "SEPA direct debit mandates and card tokens: the mandate reference, creditor identifier, the account masked and hashed",
   "kind": "master",
-  "rows_sf1": 610000,
+  "rows_sf1": 296000,
   "scale": "sf",
   "columns": [
    {
@@ -5656,7 +5656,7 @@
   "ko": "출금파일",
   "about": "Each SEPA direct debit file sent to the bank (pain.008): its message identifier, count, control sum and what came back",
   "kind": "transaction",
-  "rows_sf1": 1480,
+  "rows_sf1": 727,
   "scale": "fixed",
   "columns": [
    {
@@ -5746,7 +5746,7 @@
   "ko": "보험료회차",
   "about": "Every instalment of every policy by due date: paid, unpaid, returned with its ISO 20022 reason, waived, on holiday; the largest table",
   "kind": "history",
-  "rows_sf1": 12600000,
+  "rows_sf1": 11500000,
   "scale": "sf",
   "partition": {
    "column": "DUE_DT",
@@ -5999,7 +5999,7 @@
   "ko": "보험료환급",
   "about": "Premiums given back: cooling-off, overpayment, after a death, duplicates",
   "kind": "transaction",
-  "rows_sf1": 38000,
+  "rows_sf1": 14400,
   "scale": "sf",
   "columns": [
    {
@@ -6081,7 +6081,7 @@
   "ko": "미납안내",
   "about": "Missed-payment notices, reminders, lapse warnings before the grace period ends, lapse confirmations and reinstatement offers",
   "kind": "transaction",
-  "rows_sf1": 520000,
+  "rows_sf1": 459000,
   "scale": "sf",
   "columns": [
    {
@@ -6165,7 +6165,7 @@
   "ko": "보험금청구",
   "about": "Each claim: death, terminal illness, specified illness, income, hospital cash, waiver, maturity; the cause in ICD-10, the decision, the remedy for non-disclosure",
   "kind": "transaction",
-  "rows_sf1": 96000,
+  "rows_sf1": 28000,
   "scale": "sf",
   "columns": [
    {
@@ -6346,7 +6346,7 @@
   "ko": "청구담보",
   "about": "Each benefit a claim is made under: claimed, assessed and admitted, and why not",
   "kind": "transaction",
-  "rows_sf1": 104000,
+  "rows_sf1": 28000,
   "scale": "sf",
   "columns": [
    {
@@ -6431,7 +6431,7 @@
   "ko": "청구서류",
   "about": "The documents a claim needs and got: death certificates, grants of probate, coroners' reports, medical reports, payslips",
   "kind": "transaction",
-  "rows_sf1": 430000,
+  "rows_sf1": 123000,
   "scale": "sf",
   "columns": [
    {
@@ -6512,7 +6512,7 @@
   "ko": "보험금심사",
   "about": "Each step of assessment: automated checks, assessors, the medical officer, the reinsurer",
   "kind": "transaction",
-  "rows_sf1": 150000,
+  "rows_sf1": 69800,
   "scale": "sf",
   "columns": [
    {
@@ -6595,7 +6595,7 @@
   "ko": "보험금조사",
   "about": "Medical records reviews, field and special investigations, independent medical examinations",
   "kind": "transaction",
-  "rows_sf1": 5200,
+  "rows_sf1": 1620,
   "scale": "sf",
   "columns": [
    {
@@ -6677,7 +6677,7 @@
   "ko": "소득보장 지급계획",
   "about": "Income protection claims in payment: the monthly benefit, when it started and ends, rehabilitation, the next review",
   "kind": "master",
-  "rows_sf1": 14000,
+  "rows_sf1": 4960,
   "scale": "sf",
   "columns": [
    {
@@ -6747,7 +6747,7 @@
   "ko": "보험금지급",
   "about": "Every payment of a claim: lump sums, monthly income instalments taxed under PAYE, interest for late settlement, reversals",
   "kind": "history",
-  "rows_sf1": 690000,
+  "rows_sf1": 115000,
   "scale": "sf",
   "partition": {
    "column": "PAID_TS",
@@ -7077,7 +7077,7 @@
   "ko": "출재",
   "about": "Each policy benefit ceded: under which treaty, what was kept and what ceded, facultative or not",
   "kind": "master",
-  "rows_sf1": 340000,
+  "rows_sf1": 804000,
   "scale": "sf",
   "columns": [
    {
@@ -7175,7 +7175,7 @@
   "ko": "출재정산",
   "about": "Each cession's quarterly account: reinsurance premium, commission, claim recoveries, balance",
   "kind": "history",
-  "rows_sf1": 3080000,
+  "rows_sf1": 5290000,
   "scale": "sf",
   "partition": {
    "column": "SETL_MTH_DT",
@@ -7266,7 +7266,7 @@
   "ko": "계정과목",
   "about": "The life company's chart of accounts and each account's IFRS 17 line",
   "kind": "reference",
-  "rows_sf1": 72,
+  "rows_sf1": 36,
   "scale": "fixed",
   "columns": [
    {
@@ -7328,7 +7328,7 @@
   "ko": "IFRS17 계약집합",
   "about": "Portfolio, annual cohort and profitability group (paragraphs 14 to 24), with the measurement model and the locked-in rate",
   "kind": "reference",
-  "rows_sf1": 790,
+  "rows_sf1": 702,
   "scale": "fixed",
   "columns": [
    {
@@ -7411,7 +7411,7 @@
   "ko": "회계분개",
   "about": "Every journal line the life systems post: collections, claims, commission, reinsurance, payouts, loans, unit funds, annuities, valuation",
   "kind": "history",
-  "rows_sf1": 5800000,
+  "rows_sf1": 476000,
   "scale": "sf",
   "partition": {
    "column": "ENTRY_DT",
@@ -7533,7 +7533,7 @@
   "ko": "책임준비금스냅샷",
   "about": "Each policy at each month end: unit fund, surrender value, best estimate liability, risk adjustment, contractual service margin, loss component",
   "kind": "history",
-  "rows_sf1": 5500000,
+  "rows_sf1": 5400000,
   "scale": "sf",
   "partition": {
    "column": "SNAP_DT",
@@ -8622,7 +8622,7 @@
   "ko": "보험료설계담보",
   "about": "Each benefit in a quote, its cover and premium",
   "kind": "transaction",
-  "rows_sf1": 1300000,
+  "rows_sf1": 1410000,
   "scale": "sf",
   "columns": [
    {

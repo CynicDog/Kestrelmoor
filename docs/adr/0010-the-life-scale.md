@@ -11,8 +11,8 @@ people ask of it are of the last few years.
 ## Decision
 
 - **Scale factor 1 is the company as it stands on its business date, 30 November 2026** (the next business day,
-  1 December 2026, is open): about 515,000 parties, 780,000 policies issued since 2005 of which about 455,000 in
-  force, and 89 million rows in all across 101 tables. `life/out/scale.md` gives every table's rows at SF 0.01, 0.1,
+  1 December 2026, is open): about 515,000 parties, 780,000 policies issued since 2005 of which about 465,000 in
+  force, and 87 million rows in all across 101 tables. `life/out/scale.md` gives every table's rows at SF 0.01, 0.1,
   1 and 10, and an estimate of its size.
 - A table is **fixed** or it **scales**. Reference data (products, versions, benefits, rates, risk tables, funds and
   prices, codes, the calendar, parameters, the organisation, reinsurers and treaties, the chart of accounts, IFRS 17
@@ -47,5 +47,11 @@ people ask of it are of the last few years.
 
 ## Consequences
 
-At SF 1 the life company is about 24 GB in the database, enough to make partition pruning, statistics and the
-choice of join show; SF 0.01 (1.3 million rows, under 300 MB) runs on a laptop and in CI.
+At SF 1 the life company is about 26 GB in the database, enough to make partition pruning, statistics and the
+choice of join show; SF 0.01 (1.1 million rows, 80 MB as CSV, made in about 20 seconds) runs on a laptop and in CI.
+
+The rows are made by `tools/life_generate.py`, a random stream a table from the seed and the table's name, every row
+checked against the model as it is written (types, not null, keys, codes, references); `tools/life_invariants.py`
+tests the ten invariants above on the files, as any reader of them would. The rows declared in the model are what the
+generator makes: exact for a fixed table, measured at SF 0.1 for the rest. The journal posts collections by run and
+product family, as a subledger sends them, so it grows more slowly than the scale factor.

@@ -171,6 +171,7 @@ complaint timelines, the non-medical limits by age, the retention.
 
 ## Scale
 
-At scale factor 1, about 515,000 parties, 780,000 policies (455,000 in force on the business date), 12.6 million
-instalments and 89 million rows in 101 tables; every table's rows at each scale are in [`out/scale.md`](out/scale.md),
-the rules that hold at every scale in [0010](../docs/adr/0010-the-life-scale.md).
+At scale factor 1, about 515,000 parties, 780,000 policies (465,000 in force on the business date), 11.5 million
+instalments and 87 million rows in 101 tables; every table's rows at each scale are in [`out/scale.md`](out/scale.md),
+the rules that hold at every scale in [0010](../docs/adr/0010-the-life-scale.md). `tools/life_generate.py` makes the rows,
+one CSV file a table, and `tools/life_invariants.py` checks them against those rules.

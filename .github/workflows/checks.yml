@@ -27,3 +27,5 @@ jobs:
         run: python3 tools/guard.py --history --no-private-ok
       - name: Stage 0 - canon, naming standard, branch book
         run: python3 tools/check_estate.py
+      - name: Stage 0c - the life company's rows and their invariants
+        run: python3 tools/life_generate.py && python3 tools/life_invariants.py --rerun

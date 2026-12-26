@@ -6,20 +6,20 @@ Written by `tools/life_model.py` from `life/model`. Every table of the administr
 
 | Database | Schema | What | 한글 | Tables | Rows at SF 1 |
 |---|---|---|---|---:|---:|
-| KMLIF01 | [`LFREF`](#lfref) | Reference and operations | 기준정보·운영 | 8 | 42,218 |
-| KMLIF01 | [`LFPTY`](#lfpty) | Parties | 고객 | 7 | 5,904,800 |
-| KMLIF01 | [`LFPRD`](#lfprd) | Products, rates and funds | 상품·요율·펀드 | 13 | 406,394 |
-| KMLIF01 | [`LFAGY`](#lfagy) | Distribution | 판매조직 | 5 | 24,680 |
-| KMLIF01 | [`LFCOM`](#lfcom) | Commission | 수수료 | 3 | 3,742,760 |
-| KMLIF01 | [`LFNB`](#lfnb) | New business and underwriting | 청약·인수심사 | 7 | 10,565,046 |
-| KMLIF01 | [`LFPOL`](#lfpol) | Policies and servicing | 계약·보전 | 17 | 23,577,900 |
-| KMLIF01 | [`LFBIL`](#lfbil) | Billing | 수납 | 6 | 14,079,480 |
-| KMLIF01 | [`LFCLM`](#lfclm) | Claims | 보험금 | 7 | 1,489,200 |
-| KMLIF01 | [`LFRI`](#lfri) | Reinsurance | 재보험 | 5 | 3,420,054 |
-| KMLIF01 | [`LFACC`](#lfacc) | Finance and valuation | 회계·계리 | 4 | 11,300,862 |
+| KMLIF01 | [`LFREF`](#lfref) | Reference and operations | 기준정보·운영 | 8 | 42,433 |
+| KMLIF01 | [`LFPTY`](#lfpty) | Parties | 고객 | 7 | 6,435,000 |
+| KMLIF01 | [`LFPRD`](#lfprd) | Products, rates and funds | 상품·요율·펀드 | 13 | 157,853 |
+| KMLIF01 | [`LFAGY`](#lfagy) | Distribution | 판매조직 | 5 | 24,155 |
+| KMLIF01 | [`LFCOM`](#lfcom) | Commission | 수수료 | 3 | 683,530 |
+| KMLIF01 | [`LFNB`](#lfnb) | New business and underwriting | 청약·인수심사 | 7 | 17,415,020 |
+| KMLIF01 | [`LFPOL`](#lfpol) | Policies and servicing | 계약·보전 | 17 | 22,468,170 |
+| KMLIF01 | [`LFBIL`](#lfbil) | Billing | 수납 | 6 | 12,580,127 |
+| KMLIF01 | [`LFCLM`](#lfclm) | Claims | 보험금 | 7 | 370,380 |
+| KMLIF01 | [`LFRI`](#lfri) | Reinsurance | 재보험 | 5 | 6,094,054 |
+| KMLIF01 | [`LFACC`](#lfacc) | Finance and valuation | 회계·계리 | 4 | 5,876,738 |
 | KMLIF01 | [`LFSVC`](#lfsvc) | Customer service | 고객서비스 | 2 | 2,109,400 |
 | KMLIF01 | [`LFAUD`](#lfaud) | Audit and data protection | 감사·개인정보 | 3 | 4,602,300 |
-| KMLDG01 | [`LFDIG`](#lfdig) | Portal and app | 디지털채널 | 14 | 7,835,114 |
+| KMLDG01 | [`LFDIG`](#lfdig) | Portal and app | 디지털채널 | 14 | 7,945,114 |
 
 ## LFREF
 
@@ -102,7 +102,7 @@ Master; 1,150 rows at SF 1.
 
 The calendar: Irish bank holidays, TARGET2 days (when SEPA collections settle) and the business day open in the system, only ever one.
 
-Reference; 8,036 rows at SF 1 (fixed).
+Reference; 8,035 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -135,7 +135,7 @@ Reference; 31 rows at SF 1 (fixed).
 
 Each run of the nightly and month-end jobs: collections, lapses, indexation, unit pricing, valuation.
 
-Log; 31,000 rows at SF 1 (fixed).
+Log; 31,216 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -191,7 +191,7 @@ Master; 515,000 rows at SF 1.
 
 Home, work and correspondence addresses, with history.
 
-Master; 690,000 rows at SF 1.
+Master; 670,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -213,7 +213,7 @@ Master; 690,000 rows at SF 1.
 
 Mobile, phone and email contacts.
 
-Master; 1,080,000 rows at SF 1.
+Master; 1,110,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -230,7 +230,7 @@ Master; 1,080,000 rows at SF 1.
 
 Consents given and withdrawn: health data, sharing, electronic documents, marketing.
 
-Master; 1,850,000 rows at SF 1.
+Master; 2,370,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -247,7 +247,7 @@ Master; 1,850,000 rows at SF 1.
 
 Employers of group schemes and owners of key person cover.
 
-Master; 9,800 rows at SF 1.
+Master; 10,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -329,7 +329,7 @@ Reference; 34 rows at SF 1 (fixed).
 
 Each revision of a product's rates and conditions; the versions from 21 December 2012 are unisex.
 
-Reference; 96 rows at SF 1 (fixed).
+Reference; 95 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -349,7 +349,7 @@ Reference; 96 rows at SF 1 (fixed).
 
 Basic benefits and riders: death, terminal illness, specified illness, income, hospital cash, waiver, maturity, annuity.
 
-Reference; 58 rows at SF 1 (fixed).
+Reference; 22 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -370,7 +370,7 @@ Reference; 58 rows at SF 1 (fixed).
 
 The benefits each version offers, with their limits.
 
-Reference; 420 rows at SF 1 (fixed).
+Reference; 344 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -389,7 +389,7 @@ Reference; 420 rows at SF 1 (fixed).
 
 Monthly premium per 1,000 EUR of sum assured (per 100 EUR of monthly benefit for income protection), by version, benefit, gender, smoker status, age, term and occupation class.
 
-Reference; 262,000 rows at SF 1 (fixed).
+Reference; 32,418 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -423,7 +423,7 @@ Reference; 14 rows at SF 1 (fixed).
 
 Each table's rate by age, gender, smoker status and duration.
 
-Reference; 9,200 rows at SF 1 (fixed).
+Reference; 3,840 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -459,7 +459,7 @@ Reference; 44 rows at SF 1 (fixed).
 
 Reserve and surrender value per 1,000 EUR of sum assured, by version, term and policy year: the with-profits and whole of life book.
 
-Reference; 14,000 rows at SF 1 (fixed).
+Reference; 1,650 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -474,7 +474,7 @@ Reference; 14,000 rows at SF 1 (fixed).
 
 The reversionary and terminal bonus rates declared each year for the with-profits versions.
 
-Reference; 120 rows at SF 1 (fixed).
+Reference; 60 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -504,7 +504,7 @@ Reference; 28 rows at SF 1 (fixed).
 
 Each fund's unit price on each business day; a property fund can be suspended.
 
-Reference; 120,000 rows at SF 1 (fixed).
+Reference; 118,964 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -517,7 +517,7 @@ Reference; 120,000 rows at SF 1 (fixed).
 
 Policy conditions, key features, PRIIPs key information documents and projections of each version.
 
-Reference; 380 rows at SF 1 (fixed).
+Reference; 340 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -538,7 +538,7 @@ Distribution (판매조직).
 
 The sales organisation: head office, divisions by channel, regions, areas, branches and teams.
 
-Reference; 180 rows at SF 1 (fixed).
+Reference; 135 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -595,7 +595,7 @@ Master; 4,200 rows at SF 1.
 
 Where each seller sat in the organisation, and when.
 
-History; 6,900 rows at SF 1.
+History; 6,720 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -610,7 +610,7 @@ History; 6,900 rows at SF 1.
 
 Monthly targets of each branch: new policies, annual premium equivalent and 13-month persistency.
 
-Transaction; 11,500 rows at SF 1.
+Transaction; 11,200 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -630,7 +630,7 @@ Commission (수수료).
 
 Commission by product, channel, type and policy year, with the months over which an initial commission is clawed back.
 
-Reference; 760 rows at SF 1 (fixed).
+Reference; 430 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -649,7 +649,7 @@ Reference; 760 rows at SF 1 (fixed).
 
 The monthly statement of each intermediary and seller: gross commission, clawbacks and what was paid.
 
-Transaction; 142,000 rows at SF 1.
+Transaction; 78,100 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -668,7 +668,7 @@ Transaction; 142,000 rows at SF 1.
 
 Each commission line by seller, policy and month: calculated, confirmed, paid and clawed back.
 
-History; 3,600,000 rows at SF 1; partitioned by month on `SETL_MTH_DT`, 2024-01 to 2026-12.
+History; 605,000 rows at SF 1; partitioned by month on `SETL_MTH_DT`, 2024-01 to 2026-12.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -733,7 +733,7 @@ Transaction; 905,000 rows at SF 1.
 
 Each benefit applied for: whose life, the sum assured, the premium, and the terms offered.
 
-Transaction; 2,150,000 rows at SF 1.
+Transaction; 1,890,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -753,7 +753,7 @@ Transaction; 2,150,000 rows at SF 1.
 
 Beneficiaries, assignees, trustees and payers named on an application; they move to the policy when it is issued.
 
-Transaction; 380,000 rows at SF 1.
+Transaction; 327,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -769,7 +769,7 @@ Transaction; 380,000 rows at SF 1.
 
 The application's questions, as the Consumer Insurance Contracts Act 2019 requires them asked: specific, in plain language.
 
-Reference; 46 rows at SF 1 (fixed).
+Reference; 20 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -787,7 +787,7 @@ Reference; 46 rows at SF 1 (fixed).
 
 Each answer a life assured gave, the condition coded in ICD-10.
 
-Transaction; 5,900,000 rows at SF 1.
+Transaction; 12,800,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -806,7 +806,7 @@ Transaction; 5,900,000 rows at SF 1.
 
 GP reports, nurse screenings, blood profiles, ECGs, tele-interviews and financial questionnaires asked for and received.
 
-Transaction; 210,000 rows at SF 1.
+Transaction; 223,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -831,7 +831,7 @@ Transaction; 210,000 rows at SF 1.
 
 Each decision on an application or one of its benefits, automatic or by an underwriter, the medical officer or a reinsurer.
 
-Transaction; 1,020,000 rows at SF 1.
+Transaction; 1,270,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -859,7 +859,7 @@ Policies and servicing (계약·보전).
 
 Each policy issued: product, owner, dates, premium, status, and its IFRS 17 group.
 
-Master; 780,000 rows at SF 1.
+Master; 783,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -899,7 +899,7 @@ Master; 780,000 rows at SF 1.
 
 Policyholders, lives assured, payers, beneficiaries, trustees, assignees and attorneys of each policy, with dates.
 
-Master; 2,250,000 rows at SF 1.
+Master; 2,910,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -915,7 +915,7 @@ Master; 2,250,000 rows at SF 1.
 
 Each benefit of a policy: whose life, the sum assured then and now (mortgage cover decreases), the premium, the terms.
 
-Master; 1,900,000 rows at SF 1.
+Master; 1,640,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -938,7 +938,7 @@ Master; 1,900,000 rows at SF 1.
 
 How a unit-linked policy's premiums are split across funds, over time.
 
-Master; 260,000 rows at SF 1.
+Master; 321,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -952,7 +952,7 @@ Master; 260,000 rows at SF 1.
 
 Units bought and sold in each fund: premium allocations, switches, charges, withdrawals, claims, loyalty bonuses.
 
-History; 11,800,000 rows at SF 1; partitioned by month on `TXN_DT`, 2023-01 to 2026-12.
+History; 11,100,000 rows at SF 1; partitioned by month on `TXN_DT`, 2023-01 to 2026-12.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -969,7 +969,7 @@ History; 11,800,000 rows at SF 1; partitioned by month on `TXN_DT`, 2023-01 to 2
 
 Reversionary bonuses added to each with-profits policy year by year, and terminal bonuses at a claim.
 
-History; 520,000 rows at SF 1.
+History; 34,700 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -985,7 +985,7 @@ History; 520,000 rows at SF 1.
 
 Every change of a policy's status: issued, lapsed, reinstated, surrendered, claimed, matured.
 
-History; 1,280,000 rows at SF 1; partitioned by month on `CHG_TS`, 2019-01 to 2026-12.
+History; 619,000 rows at SF 1; partitioned by month on `CHG_TS`, 2019-01 to 2026-12.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1021,7 +1021,7 @@ History; 690,000 rows at SF 1; partitioned by month on `REQ_TS`, 2019-01 to 2026
 
 Loans against the surrender value of the closed with-profits whole of life and endowment book.
 
-Master; 6,400 rows at SF 1.
+Master; 670 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1041,7 +1041,7 @@ Master; 6,400 rows at SF 1.
 
 Advances, repayments, interest charged and paid, and offsets of each loan.
 
-History; 74,000 rows at SF 1; partitioned by month on `TXN_TS`, 2019-01 to 2026-12.
+History; 14,300 rows at SF 1; partitioned by month on `TXN_TS`, 2019-01 to 2026-12.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1059,7 +1059,7 @@ History; 74,000 rows at SF 1; partitioned by month on `TXN_TS`, 2019-01 to 2026-
 
 Full surrenders, partial withdrawals, cooling-off cancellations and pension transfers: the value, the charge, loans offset, exit tax, what was paid.
 
-Transaction; 165,000 rows at SF 1.
+Transaction; 49,300 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1083,7 +1083,7 @@ Transaction; 165,000 rows at SF 1.
 
 Lapsed policies brought back: the arrears and interest paid, underwriting asked again.
 
-Transaction; 11,500 rows at SF 1.
+Transaction; 18,100 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1103,7 +1103,7 @@ Transaction; 11,500 rows at SF 1.
 
 Schedules, annual benefit statements, tax relief and premium certificates, value quotations and pension statements sent.
 
-History; 2,900,000 rows at SF 1; partitioned by month on `ISSUE_TS`, 2019-01 to 2026-12.
+History; 3,280,000 rows at SF 1; partitioned by month on `ISSUE_TS`, 2019-01 to 2026-12.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1119,7 +1119,7 @@ History; 2,900,000 rows at SF 1; partitioned by month on `ISSUE_TS`, 2019-01 to 
 
 The terms of each annuity in payment: basis, guarantee, escalation, spouse's share, and the last certificate of existence.
 
-Master; 21,000 rows at SF 1.
+Master; 25,100 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1138,7 +1138,7 @@ Master; 21,000 rows at SF 1.
 
 Each annuity paid: gross, income tax and Universal Social Charge deducted under PAYE, net.
 
-History; 760,000 rows at SF 1; partitioned by month on `PAY_DT`, 2024-01 to 2026-12.
+History; 712,000 rows at SF 1; partitioned by month on `PAY_DT`, 2024-01 to 2026-12.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1157,7 +1157,7 @@ History; 760,000 rows at SF 1; partitioned by month on `PAY_DT`, 2024-01 to 2026
 
 Personal pensions, PRSAs, retirement bonds, executive pensions and ARFs: retirement age, employer, Revenue reference, imputed distribution.
 
-Master; 96,000 rows at SF 1.
+Master; 104,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1173,7 +1173,7 @@ Master; 96,000 rows at SF 1.
 
 The members of each group life and group income protection scheme, with salary and cover.
 
-Master; 64,000 rows at SF 1.
+Master; 167,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1194,7 +1194,7 @@ Billing (수납).
 
 SEPA direct debit mandates and card tokens: the mandate reference, creditor identifier, the account masked and hashed.
 
-Master; 610,000 rows at SF 1.
+Master; 296,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1220,7 +1220,7 @@ Master; 610,000 rows at SF 1.
 
 Each SEPA direct debit file sent to the bank (pain.008): its message identifier, count, control sum and what came back.
 
-Transaction; 1,480 rows at SF 1 (fixed).
+Transaction; 727 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1239,7 +1239,7 @@ Transaction; 1,480 rows at SF 1 (fixed).
 
 Every instalment of every policy by due date: paid, unpaid, returned with its ISO 20022 reason, waived, on holiday; the largest table.
 
-History; 12,600,000 rows at SF 1; partitioned by month on `DUE_DT`, 2024-01 to 2026-12.
+History; 11,500,000 rows at SF 1; partitioned by month on `DUE_DT`, 2024-01 to 2026-12.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1285,7 +1285,7 @@ Transaction; 310,000 rows at SF 1.
 
 Premiums given back: cooling-off, overpayment, after a death, duplicates.
 
-Transaction; 38,000 rows at SF 1.
+Transaction; 14,400 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1303,7 +1303,7 @@ Transaction; 38,000 rows at SF 1.
 
 Missed-payment notices, reminders, lapse warnings before the grace period ends, lapse confirmations and reinstatement offers.
 
-Transaction; 520,000 rows at SF 1.
+Transaction; 459,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1326,7 +1326,7 @@ Claims (보험금).
 
 Each claim: death, terminal illness, specified illness, income, hospital cash, waiver, maturity; the cause in ICD-10, the decision, the remedy for non-disclosure.
 
-Transaction; 96,000 rows at SF 1.
+Transaction; 28,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1356,7 +1356,7 @@ Transaction; 96,000 rows at SF 1.
 
 Each benefit a claim is made under: claimed, assessed and admitted, and why not.
 
-Transaction; 104,000 rows at SF 1.
+Transaction; 28,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1374,7 +1374,7 @@ Transaction; 104,000 rows at SF 1.
 
 The documents a claim needs and got: death certificates, grants of probate, coroners' reports, medical reports, payslips.
 
-Transaction; 430,000 rows at SF 1.
+Transaction; 123,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1392,7 +1392,7 @@ Transaction; 430,000 rows at SF 1.
 
 Each step of assessment: automated checks, assessors, the medical officer, the reinsurer.
 
-Transaction; 150,000 rows at SF 1.
+Transaction; 69,800 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1410,7 +1410,7 @@ Transaction; 150,000 rows at SF 1.
 
 Medical records reviews, field and special investigations, independent medical examinations.
 
-Transaction; 5,200 rows at SF 1.
+Transaction; 1,620 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1428,7 +1428,7 @@ Transaction; 5,200 rows at SF 1.
 
 Income protection claims in payment: the monthly benefit, when it started and ends, rehabilitation, the next review.
 
-Master; 14,000 rows at SF 1.
+Master; 4,960 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1444,7 +1444,7 @@ Master; 14,000 rows at SF 1.
 
 Every payment of a claim: lump sums, monthly income instalments taxed under PAYE, interest for late settlement, reversals.
 
-History; 690,000 rows at SF 1; partitioned by month on `PAID_TS`, 2019-01 to 2026-12.
+History; 115,000 rows at SF 1; partitioned by month on `PAID_TS`, 2019-01 to 2026-12.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1519,7 +1519,7 @@ Reference; 30 rows at SF 1 (fixed).
 
 Each policy benefit ceded: under which treaty, what was kept and what ceded, facultative or not.
 
-Master; 340,000 rows at SF 1.
+Master; 804,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1539,7 +1539,7 @@ Master; 340,000 rows at SF 1.
 
 Each cession's quarterly account: reinsurance premium, commission, claim recoveries, balance.
 
-History; 3,080,000 rows at SF 1; partitioned by month on `SETL_MTH_DT`, 2024-01 to 2026-12.
+History; 5,290,000 rows at SF 1; partitioned by month on `SETL_MTH_DT`, 2024-01 to 2026-12.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1562,7 +1562,7 @@ Finance and valuation (회계·계리).
 
 The life company's chart of accounts and each account's IFRS 17 line.
 
-Reference; 72 rows at SF 1 (fixed).
+Reference; 36 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1577,7 +1577,7 @@ Reference; 72 rows at SF 1 (fixed).
 
 Portfolio, annual cohort and profitability group (paragraphs 14 to 24), with the measurement model and the locked-in rate.
 
-Reference; 790 rows at SF 1 (fixed).
+Reference; 702 rows at SF 1 (fixed).
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1595,7 +1595,7 @@ Reference; 790 rows at SF 1 (fixed).
 
 Every journal line the life systems post: collections, claims, commission, reinsurance, payouts, loans, unit funds, annuities, valuation.
 
-History; 5,800,000 rows at SF 1; partitioned by month on `ENTRY_DT`, 2024-01 to 2026-12.
+History; 476,000 rows at SF 1; partitioned by month on `ENTRY_DT`, 2024-01 to 2026-12.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1617,7 +1617,7 @@ History; 5,800,000 rows at SF 1; partitioned by month on `ENTRY_DT`, 2024-01 to 
 
 Each policy at each month end: unit fund, surrender value, best estimate liability, risk adjustment, contractual service margin, loss component.
 
-History; 5,500,000 rows at SF 1; partitioned by month on `SNAP_DT`, 2025-12 to 2026-12.
+History; 5,400,000 rows at SF 1; partitioned by month on `SNAP_DT`, 2025-12 to 2026-12.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -1846,7 +1846,7 @@ Transaction; 620,000 rows at SF 1.
 
 Each benefit in a quote, its cover and premium.
 
-Transaction; 1,300,000 rows at SF 1.
+Transaction; 1,410,000 rows at SF 1.
 
 | Column | 한글 | Type | Null | Key | Refers to | Codes | Personal | Note |
 |---|---|---|---|---|---|---|---|---|

@@ -74,7 +74,7 @@ TABLES = [
           ("expires_at", "timestamptz", "Expires At", "만료일시", "nn"),
       ]),
     T("LFDIG", "quote_benefit", "Quote Benefit", "보험료설계담보", "Each benefit in a quote, its cover and premium",
-      "transaction", 1_300_000, [
+      "transaction", 1_410_000, [
           ("quote_id", "bigint", "Quote Identifier", "설계ID", "pk ref=LFDIG.quote.quote_id"),
           ("benefit_code", "varchar(12)", "Benefit Code", "담보코드", "pk lref=LFPRD.BENEFIT.BEN_CD"),
           ("sum_assured", "numeric(13,2)", "Sum Assured", "가입금액", "nn"),

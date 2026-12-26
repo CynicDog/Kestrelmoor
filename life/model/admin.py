@@ -66,7 +66,7 @@ TABLES = [
           ("PWD_CHG_TS", "TIMESTAMP", "Password Changed Timestamp", "비밀번호변경일시", "nn"),
       ]),
     T("LFREF", "BUS_DAY", "Business Day", "영업일", "The calendar: Irish bank holidays, TARGET2 days (when SEPA "
-      "collections settle) and the business day open in the system, only ever one", "reference", 8_036, [
+      "collections settle) and the business day open in the system, only ever one", "reference", 8_035, [
           ("BUS_DT", "DATE", "Business Date", "영업일자", "pk"),
           ("BANK_HOL_IND", "CHAR(1)", "Bank Holiday Indicator", "공휴일여부", "nn code=IND"),
           ("HOL_NM", "VARCHAR(60)", "Holiday Name", "공휴일명", ""),
@@ -88,7 +88,7 @@ TABLES = [
           ("SRC_TXT", "VARCHAR(300)", "Source Text", "근거", "", "the law or the board decision it follows"),
       ], scale="fixed"),
     T("LFREF", "BATCH_RUN", "Batch Run", "배치실행이력", "Each run of the nightly and month-end jobs: collections, "
-      "lapses, indexation, unit pricing, valuation", "log", 31_000, [
+      "lapses, indexation, unit pricing, valuation", "log", 31_216, [
           ("RUN_ID", "BIGINT", "Run Identifier", "실행ID", "pk"),
           ("JOB_NM", "VARCHAR(60)", "Job Name", "작업명", "nn"),
           ("BUS_DT", "DATE", "Business Date", "기준일자", "nn ref=LFREF.BUS_DAY.BUS_DT"),
@@ -131,7 +131,7 @@ TABLES = [
           CRT, UPD,
       ]),
     T("LFPTY", "PTY_ADDR", "Party Address", "고객주소", "Home, work and correspondence addresses, with history",
-      "master", 690_000, [
+      "master", 670_000, [
           ("ADDR_ID", "BIGINT", "Address Identifier", "주소ID", "pk"),
           ("PTY_ID", "BIGINT", "Party Identifier", "고객ID", "nn ref=LFPTY.PARTY.PTY_ID"),
           ("ADDR_TYP_CD", "CHAR(2)", "Address Type Code", "주소구분", "nn code=ADDR_TYP"),
@@ -147,7 +147,7 @@ TABLES = [
           CRT,
       ]),
     T("LFPTY", "PTY_CONTACT", "Party Contact", "고객연락처", "Mobile, phone and email contacts", "master",
-      1_080_000, [
+      1_110_000, [
           ("CONTACT_ID", "BIGINT", "Contact Identifier", "연락처ID", "pk"),
           ("PTY_ID", "BIGINT", "Party Identifier", "고객ID", "nn ref=LFPTY.PARTY.PTY_ID"),
           ("CONTACT_TYP_CD", "CHAR(2)", "Contact Type Code", "연락처구분", "nn code=CONTACT_TYP"),
@@ -159,7 +159,7 @@ TABLES = [
           CRT,
       ]),
     T("LFPTY", "PTY_CONSENT", "Party Consent", "고객동의", "Consents given and withdrawn: health data, sharing, "
-      "electronic documents, marketing", "master", 1_850_000, [
+      "electronic documents, marketing", "master", 2_370_000, [
           ("CONSENT_ID", "BIGINT", "Consent Identifier", "동의ID", "pk"),
           ("PTY_ID", "BIGINT", "Party Identifier", "고객ID", "nn ref=LFPTY.PARTY.PTY_ID"),
           ("CONSENT_TYP_CD", "CHAR(2)", "Consent Type Code", "동의유형", "nn code=CONSENT_TYP"),
@@ -170,7 +170,7 @@ TABLES = [
           ("WITHDRAWN_TS", "TIMESTAMP", "Withdrawn Timestamp", "철회일시", ""),
       ]),
     T("LFPTY", "ORG_PARTY", "Organisation Party", "법인고객상세", "Employers of group schemes and owners of key "
-      "person cover", "master", 9_800, [
+      "person cover", "master", 10_000, [
           ("PTY_ID", "BIGINT", "Party Identifier", "고객ID", "pk ref=LFPTY.PARTY.PTY_ID"),
           ("CRO_NO", "VARCHAR(8)", "Company Registration Number", "법인등록번호", "", "invented, in the CRO's form"),
           ("VAT_NO", "VARCHAR(12)", "VAT Number", "부가세번호", ""),
@@ -226,7 +226,7 @@ TABLES = [
           CRT,
       ], scale="fixed"),
     T("LFPRD", "PROD_VER", "Product Version", "상품버전", "Each revision of a product's rates and conditions; the "
-      "versions from 21 December 2012 are unisex", "reference", 96, [
+      "versions from 21 December 2012 are unisex", "reference", 95, [
           ("VER_ID", "INTEGER", "Version Identifier", "상품버전ID", "pk"),
           ("PROD_ID", "INTEGER", "Product Identifier", "상품ID", "nn ref=LFPRD.PRODUCT.PROD_ID"),
           ("VER_NO", "SMALLINT", "Version Number", "버전번호", "nn"),
@@ -241,7 +241,7 @@ TABLES = [
           ("VER_STAT_CD", "CHAR(2)", "Version Status Code", "버전상태", "nn code=VER_STAT"),
       ], scale="fixed"),
     T("LFPRD", "BENEFIT", "Benefit", "담보", "Basic benefits and riders: death, terminal illness, specified illness, "
-      "income, hospital cash, waiver, maturity, annuity", "reference", 58, [
+      "income, hospital cash, waiver, maturity, annuity", "reference", 22, [
           ("BEN_ID", "INTEGER", "Benefit Identifier", "담보ID", "pk"),
           ("BEN_CD", "VARCHAR(12)", "Benefit Code", "담보코드", "nn uq"),
           ("BEN_NM", "VARCHAR(120)", "Benefit Name", "담보명", "nn"),
@@ -256,7 +256,7 @@ TABLES = [
           ("DESC_TXT", "VARCHAR(500)", "Description", "담보설명", ""),
       ], scale="fixed"),
     T("LFPRD", "PROD_BEN", "Product Benefit", "상품담보구성", "The benefits each version offers, with their limits",
-      "reference", 420, [
+      "reference", 344, [
           ("VER_ID", "INTEGER", "Version Identifier", "상품버전ID", "pk ref=LFPRD.PROD_VER.VER_ID"),
           ("BEN_ID", "INTEGER", "Benefit Identifier", "담보ID", "pk ref=LFPRD.BENEFIT.BEN_ID"),
           ("MAND_IND", "CHAR(1)", "Mandatory Indicator", "필수여부", "nn code=IND"),
@@ -271,7 +271,7 @@ TABLES = [
       ], scale="fixed"),
     T("LFPRD", "PREM_RATE", "Premium Rate", "보험료율", "Monthly premium per 1,000 EUR of sum assured (per 100 EUR "
       "of monthly benefit for income protection), by version, benefit, gender, smoker status, age, term and "
-      "occupation class", "reference", 262_000, [
+      "occupation class", "reference", 32_418, [
           ("RATE_ID", "BIGINT", "Rate Identifier", "요율ID", "pk"),
           ("VER_ID", "INTEGER", "Version Identifier", "상품버전ID", "nn ref=LFPRD.PROD_VER.VER_ID"),
           ("BEN_ID", "INTEGER", "Benefit Identifier", "담보ID", "nn ref=LFPRD.BENEFIT.BEN_ID"),
@@ -293,7 +293,7 @@ TABLES = [
           ("SRC_TXT", "VARCHAR(300)", "Source Text", "출처", ""),
       ], scale="fixed"),
     T("LFPRD", "RISK_RATE", "Risk Rate", "위험률", "Each table's rate by age, gender, smoker status and duration",
-      "reference", 9_200, [
+      "reference", 3_840, [
           ("TABLE_CD", "VARCHAR(12)", "Table Code", "위험률표코드", "pk ref=LFPRD.RISK_TABLE.TABLE_CD"),
           ("AGE", "SMALLINT", "Age", "연령", "pk"),
           ("RATE_GENDER_CD", "CHAR(1)", "Rating Gender Code", "요율성별", "pk code=RATE_GENDER"),
@@ -319,7 +319,7 @@ TABLES = [
       ], scale="fixed"),
     T("LFPRD", "SV_FACTOR", "Surrender Value Factor", "해약환급금계수", "Reserve and surrender value per 1,000 EUR "
       "of sum assured, by version, term and policy year: the with-profits and whole of life book", "reference",
-      14_000, [
+      1_650, [
           ("VER_ID", "INTEGER", "Version Identifier", "상품버전ID", "pk ref=LFPRD.PROD_VER.VER_ID"),
           ("TERM_YRS", "SMALLINT", "Term Years", "보험기간(년)", "pk", "99 for whole of life"),
           ("PAY_TERM_YRS", "SMALLINT", "Premium Term Years", "납입기간(년)", "pk"),
@@ -328,7 +328,7 @@ TABLES = [
           ("SV_FACTOR", "DECIMAL(9,4)", "Surrender Value Factor", "해약환급금계수", "nn"),
       ], scale="fixed"),
     T("LFPRD", "BONUS_RATE", "Bonus Rate", "배당률", "The reversionary and terminal bonus rates declared each year "
-      "for the with-profits versions", "reference", 120, [
+      "for the with-profits versions", "reference", 60, [
           ("VER_ID", "INTEGER", "Version Identifier", "상품버전ID", "pk ref=LFPRD.PROD_VER.VER_ID"),
           ("BONUS_YR", "SMALLINT", "Bonus Year", "배당연도", "pk"),
           ("RV_RT", "DECIMAL(6,4)", "Reversionary Bonus Rate", "연례배당률", "nn"),
@@ -346,14 +346,14 @@ TABLES = [
           ("CLOSE_DT", "DATE", "Close Date", "폐지일", ""),
       ], scale="fixed"),
     T("LFPRD", "FUND_PRICE", "Fund Price", "펀드기준가", "Each fund's unit price on each business day; a property "
-      "fund can be suspended", "reference", 120_000, [
+      "fund can be suspended", "reference", 118_964, [
           ("FUND_CD", "CHAR(4)", "Fund Code", "펀드코드", "pk ref=LFPRD.FUND.FUND_CD"),
           ("PRICE_DT", "DATE", "Price Date", "기준일", "pk"),
           ("UNIT_PRICE", "DECIMAL(12,6)", "Unit Price", "기준가", "nn"),
           ("PRICE_STAT_CD", "CHAR(2)", "Price Status Code", "기준가상태", "nn code=PRICE_STAT"),
       ], scale="fixed"),
     T("LFPRD", "PROD_DOC", "Product Document", "상품공시문서", "Policy conditions, key features, PRIIPs key "
-      "information documents and projections of each version", "reference", 380, [
+      "information documents and projections of each version", "reference", 340, [
           ("DOC_ID", "INTEGER", "Document Identifier", "문서ID", "pk"),
           ("VER_ID", "INTEGER", "Version Identifier", "상품버전ID", "nn ref=LFPRD.PROD_VER.VER_ID"),
           ("DOC_TYP_CD", "CHAR(2)", "Document Type Code", "문서유형", "nn code=PROD_DOC_TYP"),
@@ -365,7 +365,7 @@ TABLES = [
 
     # ================================================================ LFAGY: distribution
     T("LFAGY", "ORG_UNIT", "Organisation Unit", "영업조직", "The sales organisation: head office, divisions by "
-      "channel, regions, areas, branches and teams", "reference", 180, [
+      "channel, regions, areas, branches and teams", "reference", 135, [
           ("ORG_UNIT_ID", "INTEGER", "Organisation Unit Identifier", "조직ID", "pk"),
           ("ORG_UNIT_CD", "CHAR(6)", "Organisation Unit Code", "조직코드", "nn uq"),
           ("ORG_UNIT_NM", "VARCHAR(80)", "Organisation Unit Name", "조직명", "nn"),
@@ -405,7 +405,7 @@ TABLES = [
           ("PARTNER_STAT_CD", "CHAR(2)", "Status Code", "상태", "nn code=PARTNER_STAT"),
       ]),
     T("LFAGY", "AGT_ASSIGN_HIST", "Seller Assignment History", "판매인소속이력", "Where each seller sat in the "
-      "organisation, and when", "history", 6_900, [
+      "organisation, and when", "history", 6_720, [
           ("ASSIGN_ID", "BIGINT", "Assignment Identifier", "소속이력ID", "pk"),
           ("AGT_ID", "INTEGER", "Seller Identifier", "판매인ID", "nn ref=LFAGY.AGENT.AGT_ID"),
           ("ORG_UNIT_ID", "INTEGER", "Organisation Unit Identifier", "조직ID", "nn ref=LFAGY.ORG_UNIT.ORG_UNIT_ID"),
@@ -414,7 +414,7 @@ TABLES = [
           ("MOVE_RSN_CD", "CHAR(2)", "Move Reason Code", "변경사유", "nn code=MOVE_RSN"),
       ]),
     T("LFAGY", "SALES_TARGET", "Sales Target", "영업목표", "Monthly targets of each branch: new policies, annual "
-      "premium equivalent and 13-month persistency", "transaction", 11_500, [
+      "premium equivalent and 13-month persistency", "transaction", 11_200, [
           ("TARGET_ID", "BIGINT", "Target Identifier", "목표ID", "pk"),
           ("ORG_UNIT_ID", "INTEGER", "Organisation Unit Identifier", "조직ID", "nn ref=LFAGY.ORG_UNIT.ORG_UNIT_ID"),
           ("TARGET_MTH_DT", "DATE", "Target Month", "목표월", "nn", "the first day of the month"),
@@ -426,7 +426,7 @@ TABLES = [
 
     # ================================================================ LFCOM: commission
     T("LFCOM", "COMM_SCALE", "Commission Scale", "수수료율", "Commission by product, channel, type and policy year, "
-      "with the months over which an initial commission is clawed back", "reference", 760, [
+      "with the months over which an initial commission is clawed back", "reference", 430, [
           ("SCALE_ID", "INTEGER", "Scale Identifier", "수수료율ID", "pk"),
           ("PROD_ID", "INTEGER", "Product Identifier", "상품ID", "nn ref=LFPRD.PRODUCT.PROD_ID"),
           ("CHNL_CD", "CHAR(2)", "Channel Code", "채널", "nn code=CHNL"),
@@ -440,7 +440,7 @@ TABLES = [
           ("EFF_TO_DT", "DATE", "Effective To Date", "적용종료일", ""),
       ], scale="fixed"),
     T("LFCOM", "COMM_STMT", "Commission Statement", "수수료명세서", "The monthly statement of each intermediary and "
-      "seller: gross commission, clawbacks and what was paid", "transaction", 142_000, [
+      "seller: gross commission, clawbacks and what was paid", "transaction", 78_100, [
           ("STMT_NO", "CHAR(12)", "Statement Number", "명세서번호", "pk"),
           ("SETL_MTH_DT", "DATE", "Settlement Month", "정산월", "nn"),
           ("INTMED_ID", "INTEGER", "Intermediary Identifier", "중개기관ID", "ref=LFAGY.INTERMEDIARY.INTMED_ID"),
@@ -453,7 +453,7 @@ TABLES = [
           ("STMT_STAT_CD", "CHAR(2)", "Statement Status Code", "명세서상태", "nn code=STMT_STAT"),
       ]),
     T("LFCOM", "COMM_LEDGER", "Commission Ledger", "수수료원장", "Each commission line by seller, policy and month: "
-      "calculated, confirmed, paid and clawed back", "history", 3_600_000, [
+      "calculated, confirmed, paid and clawed back", "history", 605_000, [
           ("LEDGER_ID", "BIGINT", "Ledger Identifier", "원장ID", "pk"),
           ("SETL_MTH_DT", "DATE", "Settlement Month", "정산월", "pk"),
           ("AGT_ID", "INTEGER", "Seller Identifier", "판매인ID", "lref=LFAGY.AGENT.AGT_ID"),
@@ -503,7 +503,7 @@ TABLES = [
           CRT, UPD,
       ]),
     T("LFNB", "APP_BEN", "Applied Benefit", "청약담보", "Each benefit applied for: whose life, the sum assured, "
-      "the premium, and the terms offered", "transaction", 2_150_000, [
+      "the premium, and the terms offered", "transaction", 1_890_000, [
           ("APP_BEN_ID", "BIGINT", "Applied Benefit Identifier", "청약담보ID", "pk"),
           ("APP_ID", "BIGINT", "Application Identifier", "청약ID", "nn ref=LFNB.APPLICATION.APP_ID"),
           ("BEN_ID", "INTEGER", "Benefit Identifier", "담보ID", "nn ref=LFPRD.BENEFIT.BEN_ID"),
@@ -518,7 +518,7 @@ TABLES = [
           ("APP_BEN_STAT_CD", "CHAR(2)", "Applied Benefit Status Code", "청약담보상태", "nn code=APP_BEN_STAT"),
       ]),
     T("LFNB", "APP_PARTY", "Application Party", "청약관계자", "Beneficiaries, assignees, trustees and payers named "
-      "on an application; they move to the policy when it is issued", "transaction", 380_000, [
+      "on an application; they move to the policy when it is issued", "transaction", 327_000, [
           ("APP_PTY_ID", "BIGINT", "Application Party Identifier", "청약관계자ID", "pk"),
           ("APP_ID", "BIGINT", "Application Identifier", "청약ID", "nn ref=LFNB.APPLICATION.APP_ID"),
           ("PTY_ID", "BIGINT", "Party Identifier", "고객ID", "nn ref=LFPTY.PARTY.PTY_ID"),
@@ -528,7 +528,7 @@ TABLES = [
           CRT,
       ]),
     T("LFNB", "DISCL_QUESTION", "Disclosure Question", "고지질문", "The application's questions, as the Consumer "
-      "Insurance Contracts Act 2019 requires them asked: specific, in plain language", "reference", 46, [
+      "Insurance Contracts Act 2019 requires them asked: specific, in plain language", "reference", 20, [
           ("QUESTION_ID", "INTEGER", "Question Identifier", "질문ID", "pk"),
           ("QUESTION_CD", "VARCHAR(10)", "Question Code", "질문코드", "nn uq"),
           ("SECTION_CD", "CHAR(2)", "Section Code", "고지영역", "nn code=DISCL_SECTION"),
@@ -540,7 +540,7 @@ TABLES = [
           ("EFF_TO_DT", "DATE", "Effective To Date", "적용종료일", ""),
       ], scale="fixed"),
     T("LFNB", "DISCLOSURE", "Disclosure", "고지", "Each answer a life assured gave, the condition coded in ICD-10",
-      "transaction", 5_900_000, [
+      "transaction", 12_800_000, [
           ("DISCL_ID", "BIGINT", "Disclosure Identifier", "고지ID", "pk"),
           ("APP_ID", "BIGINT", "Application Identifier", "청약ID", "nn ref=LFNB.APPLICATION.APP_ID"),
           ("LIFE_PTY_ID", "BIGINT", "Life Assured Party Identifier", "피보험자ID", "nn ref=LFPTY.PARTY.PTY_ID"),
@@ -553,7 +553,7 @@ TABLES = [
           CRT,
       ]),
     T("LFNB", "MED_EVIDENCE", "Medical Evidence", "심사자료", "GP reports, nurse screenings, blood profiles, ECGs, "
-      "tele-interviews and financial questionnaires asked for and received", "transaction", 210_000, [
+      "tele-interviews and financial questionnaires asked for and received", "transaction", 223_000, [
           ("EVID_ID", "BIGINT", "Evidence Identifier", "심사자료ID", "pk"),
           ("APP_ID", "BIGINT", "Application Identifier", "청약ID", "nn ref=LFNB.APPLICATION.APP_ID"),
           ("LIFE_PTY_ID", "BIGINT", "Life Assured Party Identifier", "피보험자ID", "nn ref=LFPTY.PARTY.PTY_ID"),
@@ -574,7 +574,7 @@ TABLES = [
       ]),
     T("LFNB", "UW_DECISION", "Underwriting Decision", "인수심사결정", "Each decision on an application or one of "
       "its benefits, automatic or by an underwriter, the medical officer or a reinsurer", "transaction",
-      1_020_000, [
+      1_270_000, [
           ("DECISION_ID", "BIGINT", "Decision Identifier", "결정ID", "pk"),
           ("APP_ID", "BIGINT", "Application Identifier", "청약ID", "nn ref=LFNB.APPLICATION.APP_ID"),
           ("APP_BEN_ID", "BIGINT", "Applied Benefit Identifier", "청약담보ID", "ref=LFNB.APP_BEN.APP_BEN_ID",
@@ -594,7 +594,7 @@ TABLES = [
 
     # ================================================================ LFPOL: policies and servicing
     T("LFPOL", "POLICY", "Policy", "보험계약", "Each policy issued: product, owner, dates, premium, status, and its "
-      "IFRS 17 group", "master", 780_000, [
+      "IFRS 17 group", "master", 783_000, [
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "pk"),
           ("POL_NO", "CHAR(12)", "Policy Number", "증권번호", "nn uq", "KL, the year of issue and eight digits"),
           ("APP_ID", "BIGINT", "Application Identifier", "청약ID", "nn uq ref=LFNB.APPLICATION.APP_ID"),
@@ -627,7 +627,7 @@ TABLES = [
           CRT, UPD,
       ]),
     T("LFPOL", "POL_PARTY", "Policy Party", "계약관계자", "Policyholders, lives assured, payers, beneficiaries, "
-      "trustees, assignees and attorneys of each policy, with dates", "master", 2_250_000, [
+      "trustees, assignees and attorneys of each policy, with dates", "master", 2_910_000, [
           ("POL_PTY_ID", "BIGINT", "Policy Party Identifier", "계약관계자ID", "pk"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn ref=LFPOL.POLICY.POL_ID"),
           ("PTY_ID", "BIGINT", "Party Identifier", "고객ID", "nn ref=LFPTY.PARTY.PTY_ID"),
@@ -637,7 +637,7 @@ TABLES = [
           ("TO_DT", "DATE", "To Date", "종료일", ""),
       ]),
     T("LFPOL", "POL_BEN", "Policy Benefit", "계약담보", "Each benefit of a policy: whose life, the sum assured "
-      "then and now (mortgage cover decreases), the premium, the terms", "master", 1_900_000, [
+      "then and now (mortgage cover decreases), the premium, the terms", "master", 1_640_000, [
           ("POL_BEN_ID", "BIGINT", "Policy Benefit Identifier", "계약담보ID", "pk"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn ref=LFPOL.POLICY.POL_ID"),
           ("BEN_ID", "INTEGER", "Benefit Identifier", "담보ID", "nn ref=LFPRD.BENEFIT.BEN_ID"),
@@ -654,7 +654,7 @@ TABLES = [
           ("RI_IND", "CHAR(1)", "Reinsured Indicator", "출재여부", "nn code=IND def='N'"),
       ]),
     T("LFPOL", "POL_FUND", "Policy Fund Allocation", "펀드배분", "How a unit-linked policy's premiums are split "
-      "across funds, over time", "master", 260_000, [
+      "across funds, over time", "master", 321_000, [
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "pk ref=LFPOL.POLICY.POL_ID"),
           ("FUND_CD", "CHAR(4)", "Fund Code", "펀드코드", "pk ref=LFPRD.FUND.FUND_CD"),
           ("FROM_DT", "DATE", "From Date", "시작일", "pk"),
@@ -662,7 +662,7 @@ TABLES = [
           ("ALLOC_PCT", "DECIMAL(5,2)", "Allocation Percent", "배분율", "nn"),
       ]),
     T("LFPOL", "UNIT_TXN", "Unit Transaction", "적립금거래", "Units bought and sold in each fund: premium "
-      "allocations, switches, charges, withdrawals, claims, loyalty bonuses", "history", 11_800_000, [
+      "allocations, switches, charges, withdrawals, claims, loyalty bonuses", "history", 11_100_000, [
           ("TXN_ID", "BIGINT", "Transaction Identifier", "거래ID", "pk"),
           ("TXN_DT", "DATE", "Transaction Date", "거래일", "pk"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn lref=LFPOL.POLICY.POL_ID"),
@@ -673,7 +673,7 @@ TABLES = [
           ("TXN_AMT", "DECIMAL(13,2)", "Transaction Amount", "거래금액", "nn"),
       ], part=("TXN_DT", "2023-01", "2026-12")),
     T("LFPOL", "POL_BONUS", "Policy Bonus", "계약배당", "Reversionary bonuses added to each with-profits policy "
-      "year by year, and terminal bonuses at a claim", "history", 520_000, [
+      "year by year, and terminal bonuses at a claim", "history", 34_700, [
           ("BONUS_ID", "BIGINT", "Bonus Identifier", "배당ID", "pk"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn ref=LFPOL.POLICY.POL_ID"),
           ("BONUS_YR", "SMALLINT", "Bonus Year", "배당연도", "nn"),
@@ -683,7 +683,7 @@ TABLES = [
           ("DECLARED_DT", "DATE", "Declared Date", "공시일", "nn"),
       ]),
     T("LFPOL", "POL_STAT_HIST", "Policy Status History", "계약상태이력", "Every change of a policy's status: issued, "
-      "lapsed, reinstated, surrendered, claimed, matured", "history", 1_280_000, [
+      "lapsed, reinstated, surrendered, claimed, matured", "history", 619_000, [
           ("HIST_ID", "BIGINT", "History Identifier", "이력ID", "pk"),
           ("CHG_TS", "TIMESTAMP", "Change Timestamp", "변경일시", "pk"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn lref=LFPOL.POLICY.POL_ID"),
@@ -708,7 +708,7 @@ TABLES = [
           ("DONE_TS", "TIMESTAMP", "Done Timestamp", "처리완료일시", ""),
       ], part=("REQ_TS", "2019-01", "2026-12")),
     T("LFPOL", "POL_LOAN", "Policy Loan", "약관대출", "Loans against the surrender value of the closed with-profits "
-      "whole of life and endowment book", "master", 6_400, [
+      "whole of life and endowment book", "master", 670, [
           ("LOAN_ID", "BIGINT", "Loan Identifier", "대출ID", "pk"),
           ("LOAN_NO", "CHAR(10)", "Loan Number", "대출번호", "nn uq"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn ref=LFPOL.POLICY.POL_ID"),
@@ -722,7 +722,7 @@ TABLES = [
           ("CLOSE_DT", "DATE", "Closed Date", "종결일", ""),
       ]),
     T("LFPOL", "LOAN_TXN", "Loan Transaction", "대출거래", "Advances, repayments, interest charged and paid, and "
-      "offsets of each loan", "history", 74_000, [
+      "offsets of each loan", "history", 14_300, [
           ("TXN_ID", "BIGINT", "Transaction Identifier", "거래ID", "pk"),
           ("TXN_TS", "TIMESTAMP", "Transaction Timestamp", "거래일시", "pk"),
           ("LOAN_ID", "BIGINT", "Loan Identifier", "대출ID", "nn lref=LFPOL.POL_LOAN.LOAN_ID"),
@@ -735,7 +735,7 @@ TABLES = [
       ], part=("TXN_TS", "2019-01", "2026-12")),
     T("LFPOL", "SURRENDER", "Payout", "해지·인출", "Full surrenders, partial withdrawals, cooling-off "
       "cancellations and pension transfers: the value, the charge, loans offset, exit tax, what was paid",
-      "transaction", 165_000, [
+      "transaction", 49_300, [
           ("SURR_ID", "BIGINT", "Payout Identifier", "해지ID", "pk"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn ref=LFPOL.POLICY.POL_ID"),
           ("SURR_TYP_CD", "CHAR(2)", "Payout Type Code", "해지유형", "nn code=SURR_TYP"),
@@ -754,7 +754,7 @@ TABLES = [
           ("SURR_STAT_CD", "CHAR(2)", "Payout Status Code", "처리상태", "nn code=SURR_STAT"),
       ]),
     T("LFPOL", "REINSTATEMENT", "Reinstatement", "부활", "Lapsed policies brought back: the arrears and interest "
-      "paid, underwriting asked again", "transaction", 11_500, [
+      "paid, underwriting asked again", "transaction", 18_100, [
           ("REINST_ID", "BIGINT", "Reinstatement Identifier", "부활ID", "pk"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn ref=LFPOL.POLICY.POL_ID"),
           ("LAPSE_DT", "DATE", "Lapsed Date", "실효일", "nn"),
@@ -768,7 +768,7 @@ TABLES = [
           ("UW_USER_ID", "VARCHAR(10)", "Underwriter User Identifier", "심사자ID", "ref=LFREF.STAFF_USER.USER_ID"),
       ]),
     T("LFPOL", "DOC_ISSUE", "Document Issue", "문서발급이력", "Schedules, annual benefit statements, tax relief "
-      "and premium certificates, value quotations and pension statements sent", "history", 2_900_000, [
+      "and premium certificates, value quotations and pension statements sent", "history", 3_280_000, [
           ("ISSUE_ID", "BIGINT", "Issue Identifier", "발급ID", "pk"),
           ("ISSUE_TS", "TIMESTAMP", "Issued Timestamp", "발급일시", "pk"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn lref=LFPOL.POLICY.POL_ID"),
@@ -778,7 +778,7 @@ TABLES = [
           ("USER_ID", "VARCHAR(10)", "Issued By User", "발급자", "lref=LFREF.STAFF_USER.USER_ID"),
       ], part=("ISSUE_TS", "2019-01", "2026-12")),
     T("LFPOL", "ANNUITY", "Annuity", "연금지급계약", "The terms of each annuity in payment: basis, guarantee, "
-      "escalation, spouse's share, and the last certificate of existence", "master", 21_000, [
+      "escalation, spouse's share, and the last certificate of existence", "master", 25_100, [
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "pk ref=LFPOL.POLICY.POL_ID"),
           ("ANNUITY_TYP_CD", "CHAR(2)", "Annuity Type Code", "연금형태", "nn code=ANNUITY_TYP"),
           ("GUAR_YRS", "SMALLINT", "Guaranteed Years", "보증기간(년)", "nn def=0"),
@@ -791,7 +791,7 @@ TABLES = [
           ("EXIST_CERT_DT", "DATE", "Last Certificate of Existence Date", "최근 생존확인일", ""),
       ]),
     T("LFPOL", "ANNUITY_PMT", "Annuity Payment", "연금지급", "Each annuity paid: gross, income tax and Universal "
-      "Social Charge deducted under PAYE, net", "history", 760_000, [
+      "Social Charge deducted under PAYE, net", "history", 712_000, [
           ("PMT_ID", "BIGINT", "Payment Identifier", "지급ID", "pk"),
           ("PAY_DT", "DATE", "Payment Date", "지급일", "pk"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn lref=LFPOL.POLICY.POL_ID"),
@@ -805,7 +805,7 @@ TABLES = [
       ], part=("PAY_DT", "2024-01", "2026-12")),
     T("LFPOL", "POL_PENSION", "Pension Arrangement", "연금계약정보", "Personal pensions, PRSAs, retirement bonds, "
       "executive pensions and ARFs: retirement age, employer, Revenue reference, imputed distribution",
-      "master", 96_000, [
+      "master", 104_000, [
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "pk ref=LFPOL.POLICY.POL_ID"),
           ("SCHEME_TYP_CD", "CHAR(2)", "Arrangement Type Code", "연금유형", "nn code=SCHEME_TYP"),
           ("RETIRE_AGE", "SMALLINT", "Normal Retirement Age", "정상퇴직연령", "nn"),
@@ -816,7 +816,7 @@ TABLES = [
            "ARFs: 4% at 61 to 70, 5% from 71, 6% above 2 million EUR"),
       ]),
     T("LFPOL", "SCHEME_MEMBER", "Scheme Member", "단체가입자", "The members of each group life and group income "
-      "protection scheme, with salary and cover", "master", 64_000, [
+      "protection scheme, with salary and cover", "master", 167_000, [
           ("MEMBER_ID", "BIGINT", "Member Identifier", "가입자ID", "pk"),
           ("POL_ID", "BIGINT", "Scheme Policy Identifier", "단체계약ID", "nn ref=LFPOL.POLICY.POL_ID"),
           ("PTY_ID", "BIGINT", "Member Party Identifier", "가입자 고객ID", "nn ref=LFPTY.PARTY.PTY_ID"),
@@ -828,7 +828,7 @@ TABLES = [
 
     # ================================================================ LFBIL: billing
     T("LFBIL", "PAY_METHOD", "Payment Method", "결제수단", "SEPA direct debit mandates and card tokens: the mandate "
-      "reference, creditor identifier, the account masked and hashed", "master", 610_000, [
+      "reference, creditor identifier, the account masked and hashed", "master", 296_000, [
           ("METHOD_ID", "BIGINT", "Payment Method Identifier", "결제수단ID", "pk"),
           ("PTY_ID", "BIGINT", "Payer Party Identifier", "납입자ID", "nn ref=LFPTY.PARTY.PTY_ID"),
           ("METHOD_TYP_CD", "CHAR(2)", "Payment Method Type Code", "결제수단유형", "nn code=METHOD_TYP"),
@@ -850,7 +850,7 @@ TABLES = [
           CRT,
       ]),
     T("LFBIL", "COLL_RUN", "Collection Run", "출금파일", "Each SEPA direct debit file sent to the bank (pain.008): "
-      "its message identifier, count, control sum and what came back", "transaction", 1_480, [
+      "its message identifier, count, control sum and what came back", "transaction", 727, [
           ("COLL_RUN_ID", "BIGINT", "Collection Run Identifier", "출금파일ID", "pk"),
           ("SETTLE_DT", "DATE", "Settlement Date", "결제일", "nn ref=LFREF.BUS_DAY.BUS_DT"),
           ("SUBMIT_DT", "DATE", "Submitted Date", "전송일", "nn"),
@@ -864,7 +864,7 @@ TABLES = [
       ], scale="fixed"),
     T("LFBIL", "PREM_INST", "Premium Instalment", "보험료회차", "Every instalment of every policy by due date: paid, "
       "unpaid, returned with its ISO 20022 reason, waived, on holiday; the largest table", "history",
-      12_600_000, [
+      11_500_000, [
           ("INST_ID", "BIGINT", "Instalment Identifier", "회차ID", "pk"),
           ("DUE_DT", "DATE", "Due Date", "납입기일", "pk"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn lref=LFPOL.POLICY.POL_ID"),
@@ -899,7 +899,7 @@ TABLES = [
           ("DONE_TS", "TIMESTAMP", "Done Timestamp", "완료일시", ""),
       ]),
     T("LFBIL", "PREM_REFUND", "Premium Refund", "보험료환급", "Premiums given back: cooling-off, overpayment, "
-      "after a death, duplicates", "transaction", 38_000, [
+      "after a death, duplicates", "transaction", 14_400, [
           ("REFUND_ID", "BIGINT", "Refund Identifier", "환급ID", "pk"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn ref=LFPOL.POLICY.POL_ID"),
           ("REFUND_TYP_CD", "CHAR(2)", "Refund Type Code", "환급유형", "nn code=REFUND_TYP"),
@@ -911,7 +911,7 @@ TABLES = [
           ("REFUND_STAT_CD", "CHAR(2)", "Refund Status Code", "환급상태", "nn code=REFUND_STAT"),
       ]),
     T("LFBIL", "ARREARS_NOTICE", "Arrears Notice", "미납안내", "Missed-payment notices, reminders, lapse warnings "
-      "before the grace period ends, lapse confirmations and reinstatement offers", "transaction", 520_000, [
+      "before the grace period ends, lapse confirmations and reinstatement offers", "transaction", 459_000, [
           ("NOTICE_ID", "BIGINT", "Notice Identifier", "안내ID", "pk"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn ref=LFPOL.POLICY.POL_ID"),
           ("INST_ID", "BIGINT", "Instalment Identifier", "회차ID", "lref=LFBIL.PREM_INST.INST_ID"),
@@ -926,7 +926,7 @@ TABLES = [
     # ================================================================ LFCLM: claims
     T("LFCLM", "CLAIM", "Claim", "보험금청구", "Each claim: death, terminal illness, specified illness, income, "
       "hospital cash, waiver, maturity; the cause in ICD-10, the decision, the remedy for non-disclosure",
-      "transaction", 96_000, [
+      "transaction", 28_000, [
           ("CLM_ID", "BIGINT", "Claim Identifier", "청구ID", "pk"),
           ("CLM_NO", "CHAR(12)", "Claim Number", "청구번호", "nn uq", "KC, the year and eight digits"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn ref=LFPOL.POLICY.POL_ID"),
@@ -949,7 +949,7 @@ TABLES = [
           CRT, UPD,
       ]),
     T("LFCLM", "CLM_BEN", "Claim Benefit", "청구담보", "Each benefit a claim is made under: claimed, assessed and "
-      "admitted, and why not", "transaction", 104_000, [
+      "admitted, and why not", "transaction", 28_000, [
           ("CLM_BEN_ID", "BIGINT", "Claim Benefit Identifier", "청구담보ID", "pk"),
           ("CLM_ID", "BIGINT", "Claim Identifier", "청구ID", "nn ref=LFCLM.CLAIM.CLM_ID"),
           ("POL_BEN_ID", "BIGINT", "Policy Benefit Identifier", "계약담보ID", "nn ref=LFPOL.POL_BEN.POL_BEN_ID"),
@@ -961,7 +961,7 @@ TABLES = [
           ("DECLINE_RSN_CD", "CHAR(2)", "Decline Reason Code", "부지급사유", "code=DECLINE_RSN"),
       ]),
     T("LFCLM", "CLM_DOC", "Claim Document", "청구서류", "The documents a claim needs and got: death certificates, "
-      "grants of probate, coroners' reports, medical reports, payslips", "transaction", 430_000, [
+      "grants of probate, coroners' reports, medical reports, payslips", "transaction", 123_000, [
           ("DOC_ID", "BIGINT", "Document Identifier", "서류ID", "pk"),
           ("CLM_ID", "BIGINT", "Claim Identifier", "청구ID", "nn ref=LFCLM.CLAIM.CLM_ID"),
           ("DOC_TYP_CD", "CHAR(2)", "Document Type Code", "서류유형", "nn code=CLM_DOC_TYP"),
@@ -973,7 +973,7 @@ TABLES = [
           ("VERIFIED_TS", "TIMESTAMP", "Verified Timestamp", "확인일시", ""),
       ]),
     T("LFCLM", "CLM_ASMT", "Claim Assessment", "보험금심사", "Each step of assessment: automated checks, assessors, "
-      "the medical officer, the reinsurer", "transaction", 150_000, [
+      "the medical officer, the reinsurer", "transaction", 69_800, [
           ("ASMT_ID", "BIGINT", "Assessment Identifier", "심사ID", "pk"),
           ("CLM_ID", "BIGINT", "Claim Identifier", "청구ID", "nn ref=LFCLM.CLAIM.CLM_ID"),
           ("ASMT_SEQ", "SMALLINT", "Assessment Sequence", "심사순번", "nn"),
@@ -985,7 +985,7 @@ TABLES = [
           ("ASMT_TS", "TIMESTAMP", "Assessment Timestamp", "심사일시", "nn"),
       ]),
     T("LFCLM", "CLM_INVESTIGATION", "Claim Investigation", "보험금조사", "Medical records reviews, field and special "
-      "investigations, independent medical examinations", "transaction", 5_200, [
+      "investigations, independent medical examinations", "transaction", 1_620, [
           ("INV_ID", "BIGINT", "Investigation Identifier", "조사ID", "pk"),
           ("CLM_ID", "BIGINT", "Claim Identifier", "청구ID", "nn ref=LFCLM.CLAIM.CLM_ID"),
           ("INV_TYP_CD", "CHAR(2)", "Investigation Type Code", "조사유형", "nn code=INV_TYP"),
@@ -997,7 +997,7 @@ TABLES = [
           ("NOTE_TXT", "VARCHAR(1000)", "Note Text", "조사내용", "pii=special"),
       ]),
     T("LFCLM", "CLM_INCOME", "Income Claim", "소득보장 지급계획", "Income protection claims in payment: the monthly "
-      "benefit, when it started and ends, rehabilitation, the next review", "master", 14_000, [
+      "benefit, when it started and ends, rehabilitation, the next review", "master", 4_960, [
           ("CLM_ID", "BIGINT", "Claim Identifier", "청구ID", "pk ref=LFCLM.CLAIM.CLM_ID"),
           ("BEN_START_DT", "DATE", "Benefit Start Date", "지급개시일", "nn", "after the deferred period"),
           ("BEN_END_DT", "DATE", "Benefit End Date", "지급종료일", ""),
@@ -1007,7 +1007,7 @@ TABLES = [
           ("NEXT_REVIEW_DT", "DATE", "Next Review Date", "다음 재심사일", ""),
       ]),
     T("LFCLM", "CLM_PAYMENT", "Claim Payment", "보험금지급", "Every payment of a claim: lump sums, monthly income "
-      "instalments taxed under PAYE, interest for late settlement, reversals", "history", 690_000, [
+      "instalments taxed under PAYE, interest for late settlement, reversals", "history", 115_000, [
           ("PMT_ID", "BIGINT", "Payment Identifier", "지급ID", "pk"),
           ("PAID_TS", "TIMESTAMP", "Paid Timestamp", "지급일시", "pk"),
           ("CLM_ID", "BIGINT", "Claim Identifier", "청구ID", "nn lref=LFCLM.CLAIM.CLM_ID"),
@@ -1055,7 +1055,7 @@ TABLES = [
           ("LEAD_IND", "CHAR(1)", "Lead Reinsurer Indicator", "간사여부", "nn code=IND def='N'"),
       ], scale="fixed"),
     T("LFRI", "CESSION", "Cession", "출재", "Each policy benefit ceded: under which treaty, what was kept and what "
-      "ceded, facultative or not", "master", 340_000, [
+      "ceded, facultative or not", "master", 804_000, [
           ("CESS_ID", "BIGINT", "Cession Identifier", "출재ID", "pk"),
           ("POL_BEN_ID", "BIGINT", "Policy Benefit Identifier", "계약담보ID", "nn ref=LFPOL.POL_BEN.POL_BEN_ID"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn ref=LFPOL.POLICY.POL_ID"),
@@ -1069,7 +1069,7 @@ TABLES = [
           ("END_DT", "DATE", "End Date", "종료일", ""),
       ]),
     T("LFRI", "CESS_SETTLEMENT", "Cession Settlement", "출재정산", "Each cession's quarterly account: reinsurance "
-      "premium, commission, claim recoveries, balance", "history", 3_080_000, [
+      "premium, commission, claim recoveries, balance", "history", 5_290_000, [
           ("SETL_ID", "BIGINT", "Settlement Identifier", "정산ID", "pk"),
           ("SETL_MTH_DT", "DATE", "Settlement Month", "정산월", "pk", "the last month of the quarter"),
           ("CESS_ID", "BIGINT", "Cession Identifier", "출재ID", "nn lref=LFRI.CESSION.CESS_ID"),
@@ -1083,7 +1083,7 @@ TABLES = [
 
     # ================================================================ LFACC: finance and actuarial
     T("LFACC", "GL_ACCOUNT", "General Ledger Account", "계정과목", "The life company's chart of accounts and each "
-      "account's IFRS 17 line", "reference", 72, [
+      "account's IFRS 17 line", "reference", 36, [
           ("ACCT_CD", "CHAR(6)", "Account Code", "계정코드", "pk"),
           ("ACCT_NM", "VARCHAR(100)", "Account Name", "계정명", "nn"),
           ("ACCT_CLASS_CD", "CHAR(2)", "Account Class Code", "계정분류", "nn code=ACCT_CLASS"),
@@ -1093,7 +1093,7 @@ TABLES = [
       ], scale="fixed"),
     T("LFACC", "IFRS17_GROUP", "IFRS 17 Group of Contracts", "IFRS17 계약집합", "Portfolio, annual cohort and "
       "profitability group (paragraphs 14 to 24), with the measurement model and the locked-in rate",
-      "reference", 790, [
+      "reference", 702, [
           ("GRP_ID", "INTEGER", "Group Identifier", "계약집합ID", "pk"),
           ("GRP_CD", "VARCHAR(20)", "Group Code", "계약집합코드", "nn uq", "portfolio, cohort and profitability, e.g. TA-2024-NS"),
           ("PORTFOLIO_CD", "CHAR(2)", "Portfolio Code", "포트폴리오", "nn code=PROD_FAMILY"),
@@ -1106,7 +1106,7 @@ TABLES = [
       ], scale="fixed"),
     T("LFACC", "JOURNAL", "Journal Line", "회계분개", "Every journal line the life systems post: collections, "
       "claims, commission, reinsurance, payouts, loans, unit funds, annuities, valuation", "history",
-      5_800_000, [
+      476_000, [
           ("LINE_ID", "BIGINT", "Line Identifier", "분개라인ID", "pk"),
           ("ENTRY_DT", "DATE", "Entry Date", "전표일자", "pk"),
           ("JRNL_NO", "CHAR(14)", "Journal Number", "전표번호", "nn"),
@@ -1123,7 +1123,7 @@ TABLES = [
       ], part=("ENTRY_DT", "2024-01", "2026-12")),
     T("LFACC", "VAL_SNAPSHOT", "Valuation Snapshot", "책임준비금스냅샷", "Each policy at each month end: unit fund, "
       "surrender value, best estimate liability, risk adjustment, contractual service margin, loss component",
-      "history", 5_500_000, [
+      "history", 5_400_000, [
           ("SNAP_ID", "BIGINT", "Snapshot Identifier", "스냅샷ID", "pk"),
           ("SNAP_DT", "DATE", "Snapshot Date", "평가일", "pk", "the last day of the month"),
           ("POL_ID", "BIGINT", "Policy Identifier", "계약ID", "nn lref=LFPOL.POLICY.POL_ID"),

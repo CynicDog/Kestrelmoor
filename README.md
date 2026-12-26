@@ -44,7 +44,8 @@ audit rules](docs/research/Insurer%20bookkeeping%20and%20audit%20rules.md)).
 | Stage | What | Done when |
 |---|---|---|
 | **0. Canon and rules** | the canon imported unchanged, the estate under the naming standard, the decisions, the guard | every schema name unique; every 2025 schema mapped; canon as imported; branch book rebuilds |
-| **0b. The life company** (this commit) | the life company's charter, model, DDL for Db2, PostgreSQL and Spark, dictionary and scale table ([0009](docs/adr/0009-kestrelmoor-life.md), [0010](docs/adr/0010-the-life-scale.md)) | the model holds together; its outputs rebuild; the DDL loads in Db2 11.5, PostgreSQL 16 and Spark 4.2 |
+| **0b. The life company** | the life company's charter, model, DDL for Db2, PostgreSQL and Spark, dictionary and scale table ([0009](docs/adr/0009-kestrelmoor-life.md), [0010](docs/adr/0010-the-life-scale.md)) | the model holds together; its outputs rebuild; the DDL loads in Db2 11.5, PostgreSQL 16 and Spark 4.2 |
+| **0c. The life company's rows** (this commit) | the life company's generator, every table at any scale factor, one CSV file a table; the ten invariants of [0010](docs/adr/0010-the-life-scale.md) checked on its files | the invariants hold at SF 0.01 and a rerun gives the same files byte for byte |
 | 1. Generator core | keyed generation for every source system at any scale factor; the marine book grown to the canon | SF 1 reproduces the 2025 facts; reruns byte-identical; invariants at SF 0.01 and 10 |
 | 2. Lakehouse and Kimball | bronze, Data Vault silver, gold conformed dimensions and the first facts | gold totals equal the generator's |
 | 3. Clock and close | daily CDC batches, the monthly close by department, planted defects and control failures | twelve closes in a row reconcile |
@@ -62,7 +63,7 @@ audit rules](docs/research/Insurer%20bookkeeping%20and%20audit%20rules.md)).
 | [`branches/netherlands/`](branches/netherlands) | the Rotterdam branch's marine cargo book, 2023–2025: brokers, ports, assureds, open covers, certificates, claims and their ledger, exchange rates; its generator and its output for Db2 and Spark ([0006](docs/adr/0006-the-marine-book-and-its-volume.md)) |
 | [`docs/adr/`](docs/adr) | the decisions |
 | [`docs/research/`](docs/research) | the two research reports |
-| [`tools/`](tools) | `check_estate.py` (stage 0's tests), `life_model.py` (checks the life model and writes `life/out`) and `guard.py` (the rule that nothing real gets in) |
+| [`tools/`](tools) | `check_estate.py` (stage 0's tests), `life_model.py` (checks the life model and writes `life/out`), `life_generate.py` and `life_invariants.py` (the life company's rows, and the invariants they keep) and `guard.py` (the rule that nothing real gets in) |
 
 ## Running
 
@@ -70,6 +71,8 @@ audit rules](docs/research/Insurer%20bookkeeping%20and%20audit%20rules.md)).
 python3 branches/netherlands/generate/seed.py   # the branch book, into branches/netherlands/out
 python3 tools/life_model.py                     # the life model checked, then life/out written
 python3 tools/check_estate.py                   # canon unchanged, names unique, registry mapped, book and life rebuild
+python3 tools/life_generate.py                  # the life company's rows at SF 0.01, into life/data/sf0.01
+python3 tools/life_invariants.py --rerun        # 0010's ten invariants on them, and a rerun byte for byte
 ```
 
 The branch book loads into Db2 (`out/ddl-db2.sql`, `out/rows-db2.sql`; schema `KM` today, `KMMAR01.MAR` under the

@@ -24,3 +24,12 @@ commit: the branch's 229 certificates of 2025. Everything else in the branch boo
 ## docs/research/
 
 Two research reports written for this repository in December 2026; each claim carries its source.
+
+## life/
+
+Written for this repository. The breadth of the life company's domain (parties to reinsurance, audit and a digital
+channel), its scale (tens of millions of rows from a scale factor, monthly partitions) and its kind of invariants
+(persistency, reconciliations between tables) take inspiration from `jazzlian/lifeins_demo` (BSD-3-Clause), an open
+demo of a fictional Korean life insurer. Nothing is copied from it: no table, column, code, value or text. The
+company, its products, rules, codes and identifiers here are Irish and invented; the law cited is Ireland's and the
+EU's.

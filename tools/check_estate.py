@@ -10,6 +10,8 @@
 3. Every (server, schema) of the 2025 registry is in the estate: kept under its name, or renamed (renamed_from),
    on a database of the same name or one that replaced a retired one.
 4. The Netherlands branch's book rebuilds byte for byte from its generator (docs/adr/0006).
+5. The life company's model holds together and life/out is what it writes (tools/life_model.py --check;
+   docs/adr/0009, 0010).
 """
 import hashlib
 import json
@@ -44,7 +46,7 @@ def estate_named():
             if key in seen:
                 problems.append(f"schema {s['schema']} is in both {seen[key]} and {db['database']}")
             seen[key] = db["database"]
-            if s["status"] not in ("canon", "renamed", "planned"):
+            if s["status"] not in ("canon", "renamed", "acquired", "planned"):
                 problems.append(f"{db['database']}.{s['schema']}: unknown status {s['status']}")
     return estate, seen
 
@@ -79,13 +81,22 @@ def branch_rebuilds():
                 problems.append(f"branches/netherlands/out/{path.name}: differs from what the generator writes")
 
 
+def life_rebuilds():
+    run = subprocess.run([sys.executable, str(ROOT / "tools" / "life_model.py"), "--check"],
+                         capture_output=True, text=True)
+    if run.returncode:
+        problems.extend(line for line in run.stderr.splitlines() if line)
+    return run.stdout.strip()
+
+
 canon_unchanged()
 estate, seen = estate_named()
 pairs = registry_mapped(estate)
 branch_rebuilds()
+life = life_rebuilds()
 for p in problems:
     print("estate:", p, file=sys.stderr)
 print(f"estate: {len(estate['databases'])} databases, {len(seen)} schemas, each name unique; "
-      f"{pairs} registry schemas mapped; canon as imported; branch book rebuilt"
+      f"{pairs} registry schemas mapped; canon as imported; branch book rebuilt\n{life}"
       if not problems else f"estate: {len(problems)} problem(s)")
 sys.exit(1 if problems else 0)

@@ -11,6 +11,13 @@ about 400,000 policies, with 617 staff. Its legacy policy system is being replac
 its claims, finance and HR systems each have their own databases, and its books balance: IFRS 17, Solvency II and a
 general ledger whose trial balance nets to zero.
 
+Since 30 September 2026 it has a sister company: **Kestrelmoor Life DAC**, an Irish life assurer bought by the same
+holding company ([0009](docs/adr/0009-kestrelmoor-life.md)). It sells term, mortgage protection, whole of life,
+specified illness, income protection, savings, pensions, annuities and group schemes through its own advisers, tied
+agents, a bank partner, brokers and the web, and its systems keep history to 2005: about 780,000 policies and 89
+million rows at scale factor 1, in a Db2 administration system and a PostgreSQL portal, documented column by column
+in English and Korean ([`life/`](life/WORLD.md)).
+
 ## Where it is going
 
 The aim is a world big and honest enough for data warehousing, BI, AI and text-to-SQL work:
@@ -36,7 +43,8 @@ audit rules](docs/research/Insurer%20bookkeeping%20and%20audit%20rules.md)).
 
 | Stage | What | Done when |
 |---|---|---|
-| **0. Canon and rules** (this commit) | the canon imported unchanged, the estate under the naming standard, the decisions, the guard | every schema name unique; every 2025 schema mapped; canon as imported; branch book rebuilds |
+| **0. Canon and rules** | the canon imported unchanged, the estate under the naming standard, the decisions, the guard | every schema name unique; every 2025 schema mapped; canon as imported; branch book rebuilds |
+| **0b. The life company** (this commit) | the life company's charter, model, DDL for Db2, PostgreSQL and Spark, dictionary and scale table ([0009](docs/adr/0009-kestrelmoor-life.md), [0010](docs/adr/0010-the-life-scale.md)) | the model holds together; its outputs rebuild; the DDL loads in Db2 11.5, PostgreSQL 16 and Spark 4.2 |
 | 1. Generator core | keyed generation for every source system at any scale factor; the marine book grown to the canon | SF 1 reproduces the 2025 facts; reruns byte-identical; invariants at SF 0.01 and 10 |
 | 2. Lakehouse and Kimball | bronze, Data Vault silver, gold conformed dimensions and the first facts | gold totals equal the generator's |
 | 3. Clock and close | daily CDC batches, the monthly close by department, planted defects and control failures | twelve closes in a row reconcile |
@@ -49,22 +57,28 @@ audit rules](docs/research/Insurer%20bookkeeping%20and%20audit%20rules.md)).
 | Path | What |
 |---|---|
 | [`canon/`](canon) | the 2025 world as imported, never edited here ([0001](docs/adr/0001-scale-factor-1-is-the-canon.md)): the charter `WORLD.md`, house rules for documents `STANDARDS.md` and `WRITING.md`, the 2025 figures `facts.json`, the registry of systems, tables, columns, relations and sensitive columns `registry/`, the business dictionary `glossary/` (838 terms in English and Korean, with definitions, formulas, sources and the Korean 공통표준 mapping; and the corpus's 18-term test glossary) |
-| [`estate/estate.json`](estate/estate.json) | the estate under the naming standard: 16 databases and 55 schemas, each kept, renamed or planned ([0003](docs/adr/0003-one-schema-name-one-database.md)) |
+| [`estate/estate.json`](estate/estate.json) | the estate under the naming standard: 18 databases and 83 schemas, each kept, renamed, acquired or planned ([0003](docs/adr/0003-one-schema-name-one-database.md)) |
+| [`life/`](life) | Kestrelmoor Life DAC: its charter `WORLD.md`; its model `model/` (code lists, the Db2 administration system, the PostgreSQL portal, the words names are built from); and `out/`, written from it: DDL for Db2, PostgreSQL and the Spark bronze layer, the code rows, the catalogue and sensitive columns in the registry's layout, the data dictionary in English and Korean, and rows and size at each scale factor |
 | [`branches/netherlands/`](branches/netherlands) | the Rotterdam branch's marine cargo book, 2023–2025: brokers, ports, assureds, open covers, certificates, claims and their ledger, exchange rates; its generator and its output for Db2 and Spark ([0006](docs/adr/0006-the-marine-book-and-its-volume.md)) |
 | [`docs/adr/`](docs/adr) | the decisions |
 | [`docs/research/`](docs/research) | the two research reports |
-| [`tools/`](tools) | `check_estate.py` (stage 0's tests) and `guard.py` (the rule that nothing real gets in) |
+| [`tools/`](tools) | `check_estate.py` (stage 0's tests), `life_model.py` (checks the life model and writes `life/out`) and `guard.py` (the rule that nothing real gets in) |
 
 ## Running
 
 ```sh
 python3 branches/netherlands/generate/seed.py   # the branch book, into branches/netherlands/out
-python3 tools/check_estate.py                   # canon unchanged, names unique, registry mapped, book rebuilds
+python3 tools/life_model.py                     # the life model checked, then life/out written
+python3 tools/check_estate.py                   # canon unchanged, names unique, registry mapped, book and life rebuild
 ```
 
 The branch book loads into Db2 (`out/ddl-db2.sql`, `out/rows-db2.sql`; schema `KM` today, `KMMAR01.MAR` under the
 standard) and into Spark (`out/ddl-spark.sql`, `out/rows-spark.sql`). Its Db2 database is meant to be created under
 Oracle compatibility (`DB2_COMPATIBILITY_VECTOR=ORA`), where `''` is `NULL` and a `DATE` holds a time.
+
+The life company's DDL loads into Db2 (`life/out/ddl-db2-kmlif01.sql`, then `rows-db2-codes.sql`), PostgreSQL
+(`ddl-postgresql-kmldg01.sql`) and Spark with Delta (`ddl-spark-bronze.sql`, under a `KMBRZ01` catalog). Its rows
+come with the generator (stage 1).
 
 ## Contributing
 

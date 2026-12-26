@@ -1,0 +1,4265 @@
+{
+ "IND": {
+  "en": "Indicator",
+  "ko": "여부",
+  "codes": [
+   {
+    "code": "Y",
+    "en": "Yes",
+    "ko": "예"
+   },
+   {
+    "code": "N",
+    "en": "No",
+    "ko": "아니요"
+   }
+  ]
+ },
+ "ROLE": {
+  "en": "Staff Role",
+  "ko": "직무역할",
+  "codes": [
+   {
+    "code": "UW",
+    "en": "Underwriter",
+    "ko": "인수심사자"
+   },
+   {
+    "code": "CA",
+    "en": "Claims assessor",
+    "ko": "보험금심사자"
+   },
+   {
+    "code": "CS",
+    "en": "Customer service",
+    "ko": "고객상담"
+   },
+   {
+    "code": "PA",
+    "en": "Policy administration",
+    "ko": "계약관리"
+   },
+   {
+    "code": "FN",
+    "en": "Finance",
+    "ko": "재무"
+   },
+   {
+    "code": "AC",
+    "en": "Actuarial",
+    "ko": "계리"
+   },
+   {
+    "code": "CO",
+    "en": "Compliance",
+    "ko": "준법감시"
+   },
+   {
+    "code": "SS",
+    "en": "Sales support",
+    "ko": "영업지원"
+   },
+   {
+    "code": "AD",
+    "en": "System administrator",
+    "ko": "시스템관리자"
+   }
+  ]
+ },
+ "USER_STAT": {
+  "en": "Staff User Status",
+  "ko": "사용자상태",
+  "codes": [
+   {
+    "code": "AC",
+    "en": "Active",
+    "ko": "재직"
+   },
+   {
+    "code": "LV",
+    "en": "On leave",
+    "ko": "휴직"
+   },
+   {
+    "code": "LF",
+    "en": "Left",
+    "ko": "퇴직"
+   }
+  ]
+ },
+ "DAY_STAT": {
+  "en": "Business Day Status",
+  "ko": "영업일상태",
+  "codes": [
+   {
+    "code": "OP",
+    "en": "Open",
+    "ko": "영업중"
+   },
+   {
+    "code": "CL",
+    "en": "Closed",
+    "ko": "마감"
+   }
+  ]
+ },
+ "RUN_STAT": {
+  "en": "Batch Run Status",
+  "ko": "배치실행상태",
+  "codes": [
+   {
+    "code": "OK",
+    "en": "Succeeded",
+    "ko": "성공"
+   },
+   {
+    "code": "FL",
+    "en": "Failed",
+    "ko": "실패"
+   },
+   {
+    "code": "RN",
+    "en": "Running",
+    "ko": "실행중"
+   }
+  ]
+ },
+ "UNIT": {
+  "en": "Unit",
+  "ko": "단위",
+  "codes": [
+   {
+    "code": "PCT",
+    "en": "Percent",
+    "ko": "퍼센트"
+   },
+   {
+    "code": "DAY",
+    "en": "Days",
+    "ko": "일"
+   },
+   {
+    "code": "BDY",
+    "en": "Business days",
+    "ko": "영업일"
+   },
+   {
+    "code": "MTH",
+    "en": "Months",
+    "ko": "개월"
+   },
+   {
+    "code": "YR",
+    "en": "Years",
+    "ko": "년"
+   },
+   {
+    "code": "EUR",
+    "en": "Euro",
+    "ko": "유로"
+   },
+   {
+    "code": "CNT",
+    "en": "Count",
+    "ko": "건"
+   }
+  ]
+ },
+ "PROVINCE": {
+  "en": "Province",
+  "ko": "지방",
+  "codes": [
+   {
+    "code": "L",
+    "en": "Leinster",
+    "ko": "렌스터"
+   },
+   {
+    "code": "M",
+    "en": "Munster",
+    "ko": "먼스터"
+   },
+   {
+    "code": "C",
+    "en": "Connacht",
+    "ko": "코노트"
+   },
+   {
+    "code": "U",
+    "en": "Ulster (part of)",
+    "ko": "얼스터(일부)"
+   }
+  ]
+ },
+ "PTY_TYP": {
+  "en": "Party Type",
+  "ko": "고객구분",
+  "codes": [
+   {
+    "code": "P",
+    "en": "Person",
+    "ko": "개인"
+   },
+   {
+    "code": "O",
+    "en": "Organisation",
+    "ko": "법인"
+   }
+  ]
+ },
+ "TTL": {
+  "en": "Title",
+  "ko": "호칭",
+  "codes": [
+   {
+    "code": "MR",
+    "en": "Mr",
+    "ko": "Mr"
+   },
+   {
+    "code": "MRS",
+    "en": "Mrs",
+    "ko": "Mrs"
+   },
+   {
+    "code": "MS",
+    "en": "Ms",
+    "ko": "Ms"
+   },
+   {
+    "code": "MX",
+    "en": "Mx",
+    "ko": "Mx"
+   },
+   {
+    "code": "DR",
+    "en": "Dr",
+    "ko": "Dr"
+   }
+  ]
+ },
+ "GENDER": {
+  "en": "Gender",
+  "ko": "성별",
+  "codes": [
+   {
+    "code": "M",
+    "en": "Male",
+    "ko": "남"
+   },
+   {
+    "code": "F",
+    "en": "Female",
+    "ko": "여"
+   },
+   {
+    "code": "X",
+    "en": "Not specified",
+    "ko": "미지정"
+   }
+  ]
+ },
+ "RATE_GENDER": {
+  "en": "Rating Gender",
+  "ko": "요율성별",
+  "codes": [
+   {
+    "code": "M",
+    "en": "Male (policies before 21 December 2012)",
+    "ko": "남(2012-12-21 이전 계약)"
+   },
+   {
+    "code": "F",
+    "en": "Female (policies before 21 December 2012)",
+    "ko": "여(2012-12-21 이전 계약)"
+   },
+   {
+    "code": "U",
+    "en": "Unisex",
+    "ko": "남녀공통"
+   }
+  ]
+ },
+ "MARITAL": {
+  "en": "Marital Status",
+  "ko": "혼인상태",
+  "codes": [
+   {
+    "code": "SG",
+    "en": "Single",
+    "ko": "미혼"
+   },
+   {
+    "code": "MR",
+    "en": "Married",
+    "ko": "기혼"
+   },
+   {
+    "code": "CP",
+    "en": "Civil partnership",
+    "ko": "시민동반자"
+   },
+   {
+    "code": "SP",
+    "en": "Separated",
+    "ko": "별거"
+   },
+   {
+    "code": "DV",
+    "en": "Divorced",
+    "ko": "이혼"
+   },
+   {
+    "code": "WD",
+    "en": "Widowed",
+    "ko": "사별"
+   }
+  ]
+ },
+ "INCOME_BAND": {
+  "en": "Income Band",
+  "ko": "소득구간",
+  "codes": [
+   {
+    "code": "1",
+    "en": "Under 30,000 EUR",
+    "ko": "3만 유로 미만"
+   },
+   {
+    "code": "2",
+    "en": "30,000 to 50,000 EUR",
+    "ko": "3만~5만 유로"
+   },
+   {
+    "code": "3",
+    "en": "50,000 to 80,000 EUR",
+    "ko": "5만~8만 유로"
+   },
+   {
+    "code": "4",
+    "en": "80,000 to 120,000 EUR",
+    "ko": "8만~12만 유로"
+   },
+   {
+    "code": "5",
+    "en": "Over 120,000 EUR",
+    "ko": "12만 유로 초과"
+   }
+  ]
+ },
+ "OCC_CLASS": {
+  "en": "Occupation Class",
+  "ko": "직업등급",
+  "codes": [
+   {
+    "code": "1",
+    "en": "Professional and office",
+    "ko": "사무·전문직"
+   },
+   {
+    "code": "2",
+    "en": "Light manual",
+    "ko": "경작업"
+   },
+   {
+    "code": "3",
+    "en": "Skilled manual",
+    "ko": "숙련 현장직"
+   },
+   {
+    "code": "4",
+    "en": "Heavy manual or hazardous",
+    "ko": "중작업·위험직"
+   }
+  ]
+ },
+ "PTY_STAT": {
+  "en": "Party Status",
+  "ko": "고객상태",
+  "codes": [
+   {
+    "code": "AC",
+    "en": "Active",
+    "ko": "정상"
+   },
+   {
+    "code": "DM",
+    "en": "Dormant",
+    "ko": "휴면"
+   },
+   {
+    "code": "DC",
+    "en": "Deceased",
+    "ko": "사망"
+   },
+   {
+    "code": "CL",
+    "en": "Closed",
+    "ko": "거래종료"
+   }
+  ]
+ },
+ "CHNL": {
+  "en": "Sales Channel",
+  "ko": "판매채널",
+  "codes": [
+   {
+    "code": "DS",
+    "en": "Direct sales force",
+    "ko": "전속영업"
+   },
+   {
+    "code": "TA",
+    "en": "Tied agent",
+    "ko": "전속대리점"
+   },
+   {
+    "code": "BA",
+    "en": "Bancassurance",
+    "ko": "방카슈랑스"
+   },
+   {
+    "code": "BK",
+    "en": "Broker",
+    "ko": "중개사"
+   },
+   {
+    "code": "DR",
+    "en": "Direct (phone and web)",
+    "ko": "다이렉트"
+   },
+   {
+    "code": "CS",
+    "en": "Corporate schemes",
+    "ko": "단체"
+   }
+  ]
+ },
+ "ADDR_TYP": {
+  "en": "Address Type",
+  "ko": "주소구분",
+  "codes": [
+   {
+    "code": "HM",
+    "en": "Home",
+    "ko": "자택"
+   },
+   {
+    "code": "WK",
+    "en": "Work",
+    "ko": "직장"
+   },
+   {
+    "code": "CR",
+    "en": "Correspondence",
+    "ko": "우편물수령지"
+   }
+  ]
+ },
+ "CONTACT_TYP": {
+  "en": "Contact Type",
+  "ko": "연락처구분",
+  "codes": [
+   {
+    "code": "MB",
+    "en": "Mobile",
+    "ko": "휴대전화"
+   },
+   {
+    "code": "HP",
+    "en": "Home phone",
+    "ko": "자택전화"
+   },
+   {
+    "code": "WP",
+    "en": "Work phone",
+    "ko": "직장전화"
+   },
+   {
+    "code": "EM",
+    "en": "Email",
+    "ko": "이메일"
+   }
+  ]
+ },
+ "CONSENT_TYP": {
+  "en": "Consent Type",
+  "ko": "동의유형",
+  "codes": [
+   {
+    "code": "HD",
+    "en": "Processing of health data (GDPR Article 9)",
+    "ko": "건강정보 처리(GDPR 제9조)"
+   },
+   {
+    "code": "TP",
+    "en": "Sharing with reinsurers and medical providers",
+    "ko": "재보험사·의료기관 제공"
+   },
+   {
+    "code": "ED",
+    "en": "Documents by electronic means",
+    "ko": "전자문서 수신"
+   },
+   {
+    "code": "MK",
+    "en": "Marketing",
+    "ko": "마케팅 활용"
+   },
+   {
+    "code": "RS",
+    "en": "Research and analytics",
+    "ko": "통계·분석 활용"
+   }
+  ]
+ },
+ "CAPTURE_CHNL": {
+  "en": "Capture Channel",
+  "ko": "수집채널",
+  "codes": [
+   {
+    "code": "PA",
+    "en": "Paper form",
+    "ko": "서면"
+   },
+   {
+    "code": "ES",
+    "en": "Electronic signature",
+    "ko": "전자서명"
+   },
+   {
+    "code": "PH",
+    "en": "Recorded call",
+    "ko": "녹취"
+   },
+   {
+    "code": "PT",
+    "en": "Customer portal",
+    "ko": "고객포털"
+   },
+   {
+    "code": "AP",
+    "en": "Mobile app",
+    "ko": "모바일앱"
+   }
+  ]
+ },
+ "REL_TYP": {
+  "en": "Relationship Type",
+  "ko": "관계유형",
+  "codes": [
+   {
+    "code": "SP",
+    "en": "Spouse or civil partner",
+    "ko": "배우자"
+   },
+   {
+    "code": "CH",
+    "en": "Child",
+    "ko": "자녀"
+   },
+   {
+    "code": "PA",
+    "en": "Parent",
+    "ko": "부모"
+   },
+   {
+    "code": "SB",
+    "en": "Sibling",
+    "ko": "형제자매"
+   },
+   {
+    "code": "GD",
+    "en": "Guardian",
+    "ko": "후견인"
+   },
+   {
+    "code": "EM",
+    "en": "Employer",
+    "ko": "고용주"
+   },
+   {
+    "code": "KP",
+    "en": "Key person",
+    "ko": "핵심인력"
+   }
+  ]
+ },
+ "CHG_TYP": {
+  "en": "Party Change Type",
+  "ko": "고객정보변경유형",
+  "codes": [
+   {
+    "code": "NM",
+    "en": "Name",
+    "ko": "성명"
+   },
+   {
+    "code": "AD",
+    "en": "Address",
+    "ko": "주소"
+   },
+   {
+    "code": "CT",
+    "en": "Contact",
+    "ko": "연락처"
+   },
+   {
+    "code": "OC",
+    "en": "Occupation",
+    "ko": "직업"
+   },
+   {
+    "code": "ST",
+    "en": "Status",
+    "ko": "상태"
+   },
+   {
+    "code": "CN",
+    "en": "Consent",
+    "ko": "동의"
+   },
+   {
+    "code": "SM",
+    "en": "Smoker status",
+    "ko": "흡연여부"
+   }
+  ]
+ },
+ "CHG_CHNL": {
+  "en": "Change Channel",
+  "ko": "변경채널",
+  "codes": [
+   {
+    "code": "PH",
+    "en": "Phone",
+    "ko": "전화"
+   },
+   {
+    "code": "PT",
+    "en": "Customer portal",
+    "ko": "고객포털"
+   },
+   {
+    "code": "AP",
+    "en": "Mobile app",
+    "ko": "모바일앱"
+   },
+   {
+    "code": "AV",
+    "en": "Adviser",
+    "ko": "판매인"
+   },
+   {
+    "code": "LT",
+    "en": "Letter",
+    "ko": "서신"
+   },
+   {
+    "code": "BT",
+    "en": "Batch",
+    "ko": "배치"
+   }
+  ]
+ },
+ "PROD_FAMILY": {
+  "en": "Product Family",
+  "ko": "상품군",
+  "codes": [
+   {
+    "code": "TA",
+    "en": "Term assurance",
+    "ko": "정기보험"
+   },
+   {
+    "code": "MP",
+    "en": "Mortgage protection",
+    "ko": "주택담보대출 보장보험"
+   },
+   {
+    "code": "WL",
+    "en": "Whole of life",
+    "ko": "종신보험"
+   },
+   {
+    "code": "SI",
+    "en": "Specified illness",
+    "ko": "중대질병보험"
+   },
+   {
+    "code": "IP",
+    "en": "Income protection",
+    "ko": "소득보장보험"
+   },
+   {
+    "code": "HC",
+    "en": "Hospital cash",
+    "ko": "입원일당보험"
+   },
+   {
+    "code": "SP",
+    "en": "Savings plan (unit-linked)",
+    "ko": "적립형 저축(변액)"
+   },
+   {
+    "code": "EN",
+    "en": "Endowment (with-profits)",
+    "ko": "양로보험(유배당)"
+   },
+   {
+    "code": "PN",
+    "en": "Pension",
+    "ko": "연금저축"
+   },
+   {
+    "code": "AN",
+    "en": "Annuity",
+    "ko": "즉시연금"
+   },
+   {
+    "code": "GL",
+    "en": "Group life",
+    "ko": "단체 사망보험"
+   },
+   {
+    "code": "GI",
+    "en": "Group income protection",
+    "ko": "단체 소득보장보험"
+   }
+  ]
+ },
+ "PROD_BASIS": {
+  "en": "Product Basis",
+  "ko": "상품유형",
+  "codes": [
+   {
+    "code": "PR",
+    "en": "Protection",
+    "ko": "보장성"
+   },
+   {
+    "code": "SV",
+    "en": "Savings and investment",
+    "ko": "저축성"
+   },
+   {
+    "code": "PN",
+    "en": "Pension",
+    "ko": "연금"
+   },
+   {
+    "code": "AN",
+    "en": "Annuity",
+    "ko": "연금지급"
+   }
+  ]
+ },
+ "PROFIT": {
+  "en": "Profit Participation",
+  "ko": "배당구분",
+  "codes": [
+   {
+    "code": "NP",
+    "en": "Non-profit",
+    "ko": "무배당"
+   },
+   {
+    "code": "WP",
+    "en": "With-profits",
+    "ko": "유배당"
+   },
+   {
+    "code": "UL",
+    "en": "Unit-linked",
+    "ko": "변액"
+   }
+  ]
+ },
+ "SII_LOB": {
+  "en": "Solvency II Line of Business (life)",
+  "ko": "Solvency II 생명 사업라인",
+  "codes": [
+   {
+    "code": "29",
+    "en": "Health insurance (similar to life)",
+    "ko": "건강보험(생명유사)"
+   },
+   {
+    "code": "30",
+    "en": "Insurance with profit participation",
+    "ko": "유배당보험"
+   },
+   {
+    "code": "31",
+    "en": "Index-linked and unit-linked insurance",
+    "ko": "지수연계·변액보험"
+   },
+   {
+    "code": "32",
+    "en": "Other life insurance",
+    "ko": "기타 생명보험"
+   }
+  ]
+ },
+ "IFRS17_MODEL": {
+  "en": "IFRS 17 Measurement Model",
+  "ko": "IFRS17 측정모형",
+  "codes": [
+   {
+    "code": "GMM",
+    "en": "General measurement model",
+    "ko": "일반모형"
+   },
+   {
+    "code": "VFA",
+    "en": "Variable fee approach",
+    "ko": "변동수수료접근법"
+   },
+   {
+    "code": "PAA",
+    "en": "Premium allocation approach",
+    "ko": "보험료배분접근법"
+   }
+  ]
+ },
+ "PROD_STAT": {
+  "en": "Product Status",
+  "ko": "상품상태",
+  "codes": [
+   {
+    "code": "SL",
+    "en": "On sale",
+    "ko": "판매중"
+   },
+   {
+    "code": "CL",
+    "en": "Closed to new business",
+    "ko": "판매중지"
+   },
+   {
+    "code": "DV",
+    "en": "In development",
+    "ko": "개발중"
+   }
+  ]
+ },
+ "VER_STAT": {
+  "en": "Version Status",
+  "ko": "버전상태",
+  "codes": [
+   {
+    "code": "AC",
+    "en": "In force",
+    "ko": "적용중"
+   },
+   {
+    "code": "CL",
+    "en": "Closed",
+    "ko": "종료"
+   }
+  ]
+ },
+ "BEN_ROLE": {
+  "en": "Benefit Role",
+  "ko": "담보구분",
+  "codes": [
+   {
+    "code": "BS",
+    "en": "Basic benefit",
+    "ko": "주계약"
+   },
+   {
+    "code": "RD",
+    "en": "Rider",
+    "ko": "특약"
+   }
+  ]
+ },
+ "BEN_TYP": {
+  "en": "Benefit Type",
+  "ko": "급부유형",
+  "codes": [
+   {
+    "code": "DT",
+    "en": "Death",
+    "ko": "사망"
+   },
+   {
+    "code": "TI",
+    "en": "Terminal illness",
+    "ko": "말기질환"
+   },
+   {
+    "code": "SI",
+    "en": "Specified illness",
+    "ko": "중대질병"
+   },
+   {
+    "code": "PS",
+    "en": "Partial specified illness",
+    "ko": "부분 중대질병"
+   },
+   {
+    "code": "CB",
+    "en": "Children's benefit",
+    "ko": "자녀 보장"
+   },
+   {
+    "code": "IP",
+    "en": "Income replacement",
+    "ko": "소득보장"
+   },
+   {
+    "code": "HC",
+    "en": "Hospital cash",
+    "ko": "입원일당"
+   },
+   {
+    "code": "WP",
+    "en": "Waiver of premium",
+    "ko": "납입면제"
+   },
+   {
+    "code": "AD",
+    "en": "Accidental death",
+    "ko": "재해사망"
+   },
+   {
+    "code": "MT",
+    "en": "Maturity",
+    "ko": "만기"
+   },
+   {
+    "code": "AN",
+    "en": "Annuity",
+    "ko": "연금"
+   },
+   {
+    "code": "UV",
+    "en": "Value on death (unit-linked)",
+    "ko": "사망 시 적립금"
+   }
+  ]
+ },
+ "BEN_BASIS": {
+  "en": "Benefit Basis",
+  "ko": "급부산정기준",
+  "codes": [
+   {
+    "code": "LS",
+    "en": "Lump sum",
+    "ko": "일시금"
+   },
+   {
+    "code": "IN",
+    "en": "Monthly income",
+    "ko": "월지급"
+   },
+   {
+    "code": "DY",
+    "en": "Daily amount",
+    "ko": "일당"
+   },
+   {
+    "code": "UV",
+    "en": "Unit value",
+    "ko": "적립금"
+   }
+  ]
+ },
+ "RISK_TYP": {
+  "en": "Risk Type",
+  "ko": "위험유형",
+  "codes": [
+   {
+    "code": "MT",
+    "en": "Mortality",
+    "ko": "사망률"
+   },
+   {
+    "code": "SI",
+    "en": "Specified illness incidence",
+    "ko": "중대질병 발생률"
+   },
+   {
+    "code": "IP",
+    "en": "Disability inception",
+    "ko": "장해 발생률"
+   },
+   {
+    "code": "IR",
+    "en": "Disability recovery",
+    "ko": "장해 회복률"
+   },
+   {
+    "code": "LG",
+    "en": "Annuitant mortality",
+    "ko": "연금 생존자 사망률"
+   }
+  ]
+ },
+ "RULE_TYP": {
+  "en": "Underwriting Rule Type",
+  "ko": "인수규칙유형",
+  "codes": [
+   {
+    "code": "AG",
+    "en": "Age",
+    "ko": "연령"
+   },
+   {
+    "code": "SA",
+    "en": "Sum assured limit",
+    "ko": "가입금액 한도"
+   },
+   {
+    "code": "BM",
+    "en": "Body mass index",
+    "ko": "BMI"
+   },
+   {
+    "code": "OC",
+    "en": "Occupation",
+    "ko": "직업"
+   },
+   {
+    "code": "DQ",
+    "en": "Disclosure answer",
+    "ko": "고지 답변"
+   },
+   {
+    "code": "SM",
+    "en": "Smoker status",
+    "ko": "흡연"
+   },
+   {
+    "code": "AC",
+    "en": "Aggregate cover (non-medical limit)",
+    "ko": "누적가입액(무진단 한도)"
+   },
+   {
+    "code": "RI",
+    "en": "Reinsurer's automatic binding limit",
+    "ko": "재보험 자동인수한도"
+   },
+   {
+    "code": "FN",
+    "en": "Financial underwriting",
+    "ko": "재정심사"
+   }
+  ]
+ },
+ "RULE_OUTCOME": {
+  "en": "Rule Outcome",
+  "ko": "규칙결과",
+  "codes": [
+   {
+    "code": "AC",
+    "en": "Accept",
+    "ko": "승낙"
+   },
+   {
+    "code": "RF",
+    "en": "Refer to an underwriter",
+    "ko": "심사자 이관"
+   },
+   {
+    "code": "EV",
+    "en": "Call for evidence",
+    "ko": "추가서류 요청"
+   },
+   {
+    "code": "DC",
+    "en": "Decline",
+    "ko": "거절"
+   }
+  ]
+ },
+ "FUND_TYP": {
+  "en": "Fund Type",
+  "ko": "펀드유형",
+  "codes": [
+   {
+    "code": "CS",
+    "en": "Cash",
+    "ko": "현금성"
+   },
+   {
+    "code": "BD",
+    "en": "Bond",
+    "ko": "채권형"
+   },
+   {
+    "code": "MX",
+    "en": "Managed (mixed)",
+    "ko": "혼합형"
+   },
+   {
+    "code": "EQ",
+    "en": "Equity",
+    "ko": "주식형"
+   },
+   {
+    "code": "PR",
+    "en": "Property",
+    "ko": "부동산형"
+   },
+   {
+    "code": "AB",
+    "en": "Absolute return",
+    "ko": "절대수익형"
+   },
+   {
+    "code": "WP",
+    "en": "With-profits",
+    "ko": "유배당"
+   }
+  ]
+ },
+ "PRICE_STAT": {
+  "en": "Price Status",
+  "ko": "기준가상태",
+  "codes": [
+   {
+    "code": "PU",
+    "en": "Published",
+    "ko": "공시"
+   },
+   {
+    "code": "PR",
+    "en": "Provisional",
+    "ko": "잠정"
+   },
+   {
+    "code": "SU",
+    "en": "Dealing suspended",
+    "ko": "거래정지"
+   }
+  ]
+ },
+ "PROD_DOC_TYP": {
+  "en": "Product Document Type",
+  "ko": "상품문서유형",
+  "codes": [
+   {
+    "code": "PC",
+    "en": "Policy conditions",
+    "ko": "약관"
+   },
+   {
+    "code": "KF",
+    "en": "Key features",
+    "ko": "상품요약서"
+   },
+   {
+    "code": "KD",
+    "en": "Key information document (PRIIPs)",
+    "ko": "핵심정보문서(PRIIPs)"
+   },
+   {
+    "code": "RP",
+    "en": "Statement of reasonable projection",
+    "ko": "예상수익 설명서"
+   },
+   {
+    "code": "TS",
+    "en": "Terms summary",
+    "ko": "주요내용 요약"
+   }
+  ]
+ },
+ "ORG_LVL": {
+  "en": "Organisation Level",
+  "ko": "조직레벨",
+  "codes": [
+   {
+    "code": "HO",
+    "en": "Head office",
+    "ko": "본사"
+   },
+   {
+    "code": "DV",
+    "en": "Division",
+    "ko": "사업부"
+   },
+   {
+    "code": "RG",
+    "en": "Region",
+    "ko": "지역본부"
+   },
+   {
+    "code": "AR",
+    "en": "Area",
+    "ko": "지역단"
+   },
+   {
+    "code": "BR",
+    "en": "Branch or team",
+    "ko": "지점·팀"
+   }
+  ]
+ },
+ "OPEN_STAT": {
+  "en": "Open Status",
+  "ko": "운영상태",
+  "codes": [
+   {
+    "code": "OP",
+    "en": "Open",
+    "ko": "운영"
+   },
+   {
+    "code": "CL",
+    "en": "Closed",
+    "ko": "폐쇄"
+   }
+  ]
+ },
+ "INTMED_TYP": {
+  "en": "Intermediary Type",
+  "ko": "중개기관유형",
+  "codes": [
+   {
+    "code": "BF",
+    "en": "Broker firm",
+    "ko": "중개법인"
+   },
+   {
+    "code": "BK",
+    "en": "Bank partner",
+    "ko": "제휴은행"
+   },
+   {
+    "code": "TA",
+    "en": "Tied agency",
+    "ko": "전속대리점"
+   }
+  ]
+ },
+ "COMM_BASIS": {
+  "en": "Commission Basis",
+  "ko": "수수료지급방식",
+  "codes": [
+   {
+    "code": "IN",
+    "en": "Indemnity (advanced, clawed back)",
+    "ko": "선지급(환수조건)"
+   },
+   {
+    "code": "NI",
+    "en": "Non-indemnity (earned as received)",
+    "ko": "수납시 지급"
+   },
+   {
+    "code": "LV",
+    "en": "Level",
+    "ko": "균등"
+   }
+  ]
+ },
+ "PARTNER_STAT": {
+  "en": "Partner Status",
+  "ko": "제휴상태",
+  "codes": [
+   {
+    "code": "AC",
+    "en": "Active",
+    "ko": "정상"
+   },
+   {
+    "code": "SU",
+    "en": "Suspended",
+    "ko": "정지"
+   },
+   {
+    "code": "TM",
+    "en": "Terminated",
+    "ko": "해촉"
+   }
+  ]
+ },
+ "AGT_TYP": {
+  "en": "Seller Type",
+  "ko": "판매인유형",
+  "codes": [
+   {
+    "code": "EA",
+    "en": "Employed adviser",
+    "ko": "전속 재무설계 직원"
+   },
+   {
+    "code": "TA",
+    "en": "Tied agent",
+    "ko": "전속대리점 판매인"
+   },
+   {
+    "code": "BS",
+    "en": "Bank staff",
+    "ko": "은행 판매직원"
+   },
+   {
+    "code": "BA",
+    "en": "Broker adviser",
+    "ko": "중개사 판매인"
+   },
+   {
+    "code": "TS",
+    "en": "Telesales",
+    "ko": "전화판매"
+   }
+  ]
+ },
+ "QUAL": {
+  "en": "Qualification",
+  "ko": "자격",
+  "codes": [
+   {
+    "code": "QFA",
+    "en": "Qualified Financial Adviser",
+    "ko": "QFA"
+   },
+   {
+    "code": "CFP",
+    "en": "Certified Financial Planner",
+    "ko": "CFP"
+   },
+   {
+    "code": "APA",
+    "en": "Accredited Product Adviser",
+    "ko": "APA"
+   },
+   {
+    "code": "SUP",
+    "en": "Supervised (not yet qualified)",
+    "ko": "감독하 판매(자격취득 전)"
+   }
+  ]
+ },
+ "MOVE_RSN": {
+  "en": "Move Reason",
+  "ko": "소속변경사유",
+  "codes": [
+   {
+    "code": "JN",
+    "en": "Joined",
+    "ko": "위촉"
+   },
+   {
+    "code": "PR",
+    "en": "Promotion",
+    "ko": "승진"
+   },
+   {
+    "code": "TR",
+    "en": "Transfer",
+    "ko": "이동"
+   },
+   {
+    "code": "RO",
+    "en": "Reorganisation",
+    "ko": "조직개편"
+   },
+   {
+    "code": "RJ",
+    "en": "Rejoined",
+    "ko": "재위촉"
+   }
+  ]
+ },
+ "COMM_TYP": {
+  "en": "Commission Type",
+  "ko": "수수료유형",
+  "codes": [
+   {
+    "code": "IN",
+    "en": "Initial",
+    "ko": "초년도"
+   },
+   {
+    "code": "RN",
+    "en": "Renewal",
+    "ko": "계속"
+   },
+   {
+    "code": "TR",
+    "en": "Trail (fund-based)",
+    "ko": "적립금 기준 계속"
+   },
+   {
+    "code": "PB",
+    "en": "Persistency bonus",
+    "ko": "유지보너스"
+   },
+   {
+    "code": "SP",
+    "en": "Single premium",
+    "ko": "일시납"
+   }
+  ]
+ },
+ "COMM_ENTRY": {
+  "en": "Commission Entry Type",
+  "ko": "수수료원장구분",
+  "codes": [
+   {
+    "code": "CA",
+    "en": "Calculated",
+    "ko": "계산"
+   },
+   {
+    "code": "CF",
+    "en": "Confirmed",
+    "ko": "확정"
+   },
+   {
+    "code": "PD",
+    "en": "Paid",
+    "ko": "지급"
+   },
+   {
+    "code": "CB",
+    "en": "Clawed back",
+    "ko": "환수"
+   }
+  ]
+ },
+ "STMT_STAT": {
+  "en": "Statement Status",
+  "ko": "명세서상태",
+  "codes": [
+   {
+    "code": "DR",
+    "en": "Draft",
+    "ko": "작성"
+   },
+   {
+    "code": "IS",
+    "en": "Issued",
+    "ko": "발행"
+   },
+   {
+    "code": "PD",
+    "en": "Paid",
+    "ko": "지급완료"
+   }
+  ]
+ },
+ "COVER_BASIS": {
+  "en": "Cover Basis",
+  "ko": "피보험자구성",
+  "codes": [
+   {
+    "code": "SL",
+    "en": "Single life",
+    "ko": "단생"
+   },
+   {
+    "code": "JF",
+    "en": "Joint life, first death",
+    "ko": "연생(선사망)"
+   },
+   {
+    "code": "DL",
+    "en": "Dual life",
+    "ko": "개별 2인"
+   }
+  ]
+ },
+ "PAY_FREQ": {
+  "en": "Payment Frequency",
+  "ko": "납입주기",
+  "codes": [
+   {
+    "code": "MO",
+    "en": "Monthly",
+    "ko": "월납"
+   },
+   {
+    "code": "QT",
+    "en": "Quarterly",
+    "ko": "3개월납"
+   },
+   {
+    "code": "HY",
+    "en": "Half-yearly",
+    "ko": "6개월납"
+   },
+   {
+    "code": "AN",
+    "en": "Annually",
+    "ko": "연납"
+   },
+   {
+    "code": "SP",
+    "en": "Single premium",
+    "ko": "일시납"
+   }
+  ]
+ },
+ "PAY_MTHD": {
+  "en": "Payment Method",
+  "ko": "납입방법",
+  "codes": [
+   {
+    "code": "DD",
+    "en": "SEPA direct debit",
+    "ko": "SEPA 자동이체"
+   },
+   {
+    "code": "CC",
+    "en": "Card",
+    "ko": "카드"
+   },
+   {
+    "code": "BT",
+    "en": "Bank transfer",
+    "ko": "계좌송금"
+   },
+   {
+    "code": "PR",
+    "en": "Payroll deduction",
+    "ko": "급여공제"
+   },
+   {
+    "code": "CQ",
+    "en": "Cheque",
+    "ko": "수표"
+   }
+  ]
+ },
+ "APP_STAT": {
+  "en": "Application Status",
+  "ko": "청약상태",
+  "codes": [
+   {
+    "code": "RC",
+    "en": "Received",
+    "ko": "접수"
+   },
+   {
+    "code": "UW",
+    "en": "In underwriting",
+    "ko": "심사중"
+   },
+   {
+    "code": "PE",
+    "en": "Pending evidence",
+    "ko": "서류대기"
+   },
+   {
+    "code": "AC",
+    "en": "Accepted",
+    "ko": "승낙"
+   },
+   {
+    "code": "CO",
+    "en": "Counter-offer made",
+    "ko": "조건부 승낙 제시"
+   },
+   {
+    "code": "DC",
+    "en": "Declined",
+    "ko": "거절"
+   },
+   {
+    "code": "PP",
+    "en": "Postponed",
+    "ko": "연기"
+   },
+   {
+    "code": "WD",
+    "en": "Withdrawn",
+    "ko": "철회"
+   },
+   {
+    "code": "NT",
+    "en": "Not taken up",
+    "ko": "미성립"
+   },
+   {
+    "code": "IS",
+    "en": "Issued",
+    "ko": "계약성립"
+   }
+  ]
+ },
+ "APP_BEN_STAT": {
+  "en": "Applied Benefit Status",
+  "ko": "청약담보상태",
+  "codes": [
+   {
+    "code": "AC",
+    "en": "Accepted as applied",
+    "ko": "청약대로 승낙"
+   },
+   {
+    "code": "MD",
+    "en": "Accepted with terms",
+    "ko": "조건부 승낙"
+   },
+   {
+    "code": "DC",
+    "en": "Declined",
+    "ko": "거절"
+   },
+   {
+    "code": "WD",
+    "en": "Withdrawn",
+    "ko": "철회"
+   }
+  ]
+ },
+ "APP_ROLE": {
+  "en": "Application Party Role",
+  "ko": "청약관계자역할",
+  "codes": [
+   {
+    "code": "BN",
+    "en": "Beneficiary",
+    "ko": "수익자"
+   },
+   {
+    "code": "AS",
+    "en": "Assignee (lender)",
+    "ko": "질권자(대출기관)"
+   },
+   {
+    "code": "TR",
+    "en": "Trustee",
+    "ko": "수탁자"
+   },
+   {
+    "code": "PY",
+    "en": "Premium payer",
+    "ko": "납입자"
+   }
+  ]
+ },
+ "DISCL_SECTION": {
+  "en": "Disclosure Section",
+  "ko": "고지영역",
+  "codes": [
+   {
+    "code": "HL",
+    "en": "Health",
+    "ko": "건강"
+   },
+   {
+    "code": "LS",
+    "en": "Lifestyle",
+    "ko": "생활습관"
+   },
+   {
+    "code": "FH",
+    "en": "Family history",
+    "ko": "가족력"
+   },
+   {
+    "code": "OC",
+    "en": "Occupation",
+    "ko": "직업"
+   },
+   {
+    "code": "TR",
+    "en": "Travel and residence",
+    "ko": "여행·거주"
+   },
+   {
+    "code": "FN",
+    "en": "Financial",
+    "ko": "재정"
+   }
+  ]
+ },
+ "EVID_TYP": {
+  "en": "Medical Evidence Type",
+  "ko": "심사자료유형",
+  "codes": [
+   {
+    "code": "GP",
+    "en": "GP report",
+    "ko": "주치의 소견서"
+   },
+   {
+    "code": "PM",
+    "en": "Nurse screening",
+    "ko": "간호사 방문검진"
+   },
+   {
+    "code": "BL",
+    "en": "Blood profile",
+    "ko": "혈액검사"
+   },
+   {
+    "code": "EC",
+    "en": "ECG",
+    "ko": "심전도"
+   },
+   {
+    "code": "MD",
+    "en": "Medical examination",
+    "ko": "의사 진단"
+   },
+   {
+    "code": "TU",
+    "en": "Tele-underwriting interview",
+    "ko": "전화심사"
+   },
+   {
+    "code": "FQ",
+    "en": "Financial questionnaire",
+    "ko": "재정질문서"
+   }
+  ]
+ },
+ "EVID_RESULT": {
+  "en": "Evidence Result",
+  "ko": "심사자료결과",
+  "codes": [
+   {
+    "code": "NR",
+    "en": "Normal",
+    "ko": "정상"
+   },
+   {
+    "code": "AB",
+    "en": "Abnormal",
+    "ko": "이상"
+   },
+   {
+    "code": "IC",
+    "en": "Inconclusive",
+    "ko": "판정불가"
+   },
+   {
+    "code": "OS",
+    "en": "Outstanding",
+    "ko": "미회신"
+   }
+  ]
+ },
+ "DECISION_LVL": {
+  "en": "Decision Level",
+  "ko": "결정단계",
+  "codes": [
+   {
+    "code": "AU",
+    "en": "Automatic",
+    "ko": "자동심사"
+   },
+   {
+    "code": "UW",
+    "en": "Underwriter",
+    "ko": "심사자"
+   },
+   {
+    "code": "SU",
+    "en": "Senior underwriter",
+    "ko": "선임심사자"
+   },
+   {
+    "code": "CM",
+    "en": "Chief Medical Officer",
+    "ko": "의적심사"
+   },
+   {
+    "code": "RI",
+    "en": "Reinsurer (facultative)",
+    "ko": "재보험사(임의)"
+   }
+  ]
+ },
+ "UW_DECISION": {
+  "en": "Underwriting Decision",
+  "ko": "인수결정",
+  "codes": [
+   {
+    "code": "ST",
+    "en": "Standard",
+    "ko": "표준체"
+   },
+   {
+    "code": "RT",
+    "en": "Rated",
+    "ko": "할증"
+   },
+   {
+    "code": "EX",
+    "en": "Exclusion",
+    "ko": "부담보"
+   },
+   {
+    "code": "PP",
+    "en": "Postponed",
+    "ko": "연기"
+   },
+   {
+    "code": "DC",
+    "en": "Declined",
+    "ko": "거절"
+   }
+  ]
+ },
+ "UW_RSN": {
+  "en": "Underwriting Reason",
+  "ko": "인수사유",
+  "codes": [
+   {
+    "code": "MD",
+    "en": "Medical history",
+    "ko": "병력"
+   },
+   {
+    "code": "BM",
+    "en": "Body mass index",
+    "ko": "BMI"
+   },
+   {
+    "code": "OC",
+    "en": "Occupation",
+    "ko": "직업"
+   },
+   {
+    "code": "PU",
+    "en": "Hazardous pursuits",
+    "ko": "위험취미"
+   },
+   {
+    "code": "TR",
+    "en": "Travel or residence",
+    "ko": "여행·거주"
+   },
+   {
+    "code": "FN",
+    "en": "Financial",
+    "ko": "재정"
+   },
+   {
+    "code": "FH",
+    "en": "Family history",
+    "ko": "가족력"
+   },
+   {
+    "code": "SM",
+    "en": "Smoking",
+    "ko": "흡연"
+   },
+   {
+    "code": "AG",
+    "en": "Age or limits",
+    "ko": "연령·한도"
+   }
+  ]
+ },
+ "POL_STAT": {
+  "en": "Policy Status",
+  "ko": "계약상태",
+  "codes": [
+   {
+    "code": "IF",
+    "en": "In force",
+    "ko": "정상"
+   },
+   {
+    "code": "PH",
+    "en": "Premium holiday",
+    "ko": "납입유예"
+   },
+   {
+    "code": "PU",
+    "en": "Paid-up",
+    "ko": "납입중지(감액완납)"
+   },
+   {
+    "code": "LP",
+    "en": "Lapsed",
+    "ko": "실효"
+   },
+   {
+    "code": "SR",
+    "en": "Surrendered",
+    "ko": "해지"
+   },
+   {
+    "code": "CO",
+    "en": "Cancelled in cooling-off",
+    "ko": "청약철회"
+   },
+   {
+    "code": "MT",
+    "en": "Matured",
+    "ko": "만기"
+   },
+   {
+    "code": "DC",
+    "en": "Ended by death claim",
+    "ko": "사망소멸"
+   },
+   {
+    "code": "EX",
+    "en": "Expired",
+    "ko": "기간만료"
+   },
+   {
+    "code": "CV",
+    "en": "Converted",
+    "ko": "전환"
+   }
+  ]
+ },
+ "STAT_RSN": {
+  "en": "Status Reason",
+  "ko": "상태변경사유",
+  "codes": [
+   {
+    "code": "NB",
+    "en": "New business",
+    "ko": "신계약"
+   },
+   {
+    "code": "NP",
+    "en": "Non-payment",
+    "ko": "미납"
+   },
+   {
+    "code": "RQ",
+    "en": "Customer request",
+    "ko": "고객요청"
+   },
+   {
+    "code": "CL",
+    "en": "Claim",
+    "ko": "보험금"
+   },
+   {
+    "code": "MT",
+    "en": "Maturity",
+    "ko": "만기"
+   },
+   {
+    "code": "EX",
+    "en": "End of term",
+    "ko": "기간만료"
+   },
+   {
+    "code": "CO",
+    "en": "Cooling-off",
+    "ko": "청약철회"
+   },
+   {
+    "code": "CV",
+    "en": "Conversion option",
+    "ko": "전환특약"
+   },
+   {
+    "code": "RI",
+    "en": "Reinstated",
+    "ko": "부활"
+   },
+   {
+    "code": "PU",
+    "en": "Made paid-up",
+    "ko": "감액완납"
+   }
+  ]
+ },
+ "POL_ROLE": {
+  "en": "Policy Party Role",
+  "ko": "계약관계자역할",
+  "codes": [
+   {
+    "code": "OW",
+    "en": "Policyholder",
+    "ko": "계약자"
+   },
+   {
+    "code": "L1",
+    "en": "Life assured",
+    "ko": "주피보험자"
+   },
+   {
+    "code": "L2",
+    "en": "Second life assured",
+    "ko": "종피보험자"
+   },
+   {
+    "code": "PY",
+    "en": "Premium payer",
+    "ko": "납입자"
+   },
+   {
+    "code": "BN",
+    "en": "Beneficiary",
+    "ko": "수익자"
+   },
+   {
+    "code": "TR",
+    "en": "Trustee",
+    "ko": "수탁자"
+   },
+   {
+    "code": "AS",
+    "en": "Assignee",
+    "ko": "질권자"
+   },
+   {
+    "code": "AT",
+    "en": "Attorney",
+    "ko": "대리인"
+   }
+  ]
+ },
+ "BEN_STAT": {
+  "en": "Benefit Status",
+  "ko": "담보상태",
+  "codes": [
+   {
+    "code": "IF",
+    "en": "In force",
+    "ko": "유지"
+   },
+   {
+    "code": "TM",
+    "en": "Terminated",
+    "ko": "소멸"
+   },
+   {
+    "code": "CL",
+    "en": "Claimed",
+    "ko": "지급완료"
+   },
+   {
+    "code": "EX",
+    "en": "Expired",
+    "ko": "만료"
+   }
+  ]
+ },
+ "UNIT_TXN_TYP": {
+  "en": "Unit Transaction Type",
+  "ko": "적립금거래유형",
+  "codes": [
+   {
+    "code": "AL",
+    "en": "Premium allocation",
+    "ko": "보험료 투입"
+   },
+   {
+    "code": "SI",
+    "en": "Switch in",
+    "ko": "펀드변경 입"
+   },
+   {
+    "code": "SO",
+    "en": "Switch out",
+    "ko": "펀드변경 출"
+   },
+   {
+    "code": "PF",
+    "en": "Policy fee",
+    "ko": "계약관리비용"
+   },
+   {
+    "code": "RC",
+    "en": "Risk benefit charge",
+    "ko": "위험보험료"
+   },
+   {
+    "code": "MC",
+    "en": "Fund management charge",
+    "ko": "펀드운용보수"
+   },
+   {
+    "code": "WD",
+    "en": "Partial withdrawal",
+    "ko": "중도인출"
+   },
+   {
+    "code": "SR",
+    "en": "Full surrender",
+    "ko": "해지"
+   },
+   {
+    "code": "DT",
+    "en": "Death",
+    "ko": "사망"
+   },
+   {
+    "code": "MT",
+    "en": "Maturity",
+    "ko": "만기"
+   },
+   {
+    "code": "LB",
+    "en": "Loyalty bonus",
+    "ko": "장기유지보너스"
+   }
+  ]
+ },
+ "BONUS_TYP": {
+  "en": "Bonus Type",
+  "ko": "배당유형",
+  "codes": [
+   {
+    "code": "RV",
+    "en": "Reversionary (annual)",
+    "ko": "연례 배당"
+   },
+   {
+    "code": "TB",
+    "en": "Terminal",
+    "ko": "종료 배당"
+   }
+  ]
+ },
+ "ALT_TYP": {
+  "en": "Alteration Type",
+  "ko": "계약변경유형",
+  "codes": [
+   {
+    "code": "CB",
+    "en": "Change of bank mandate",
+    "ko": "납입계좌 변경"
+   },
+   {
+    "code": "CF",
+    "en": "Change of frequency",
+    "ko": "납입주기 변경"
+   },
+   {
+    "code": "CD",
+    "en": "Change of collection day",
+    "ko": "이체일 변경"
+   },
+   {
+    "code": "IA",
+    "en": "Indexation accepted",
+    "ko": "물가연동 증액 수락"
+   },
+   {
+    "code": "ID",
+    "en": "Indexation declined",
+    "ko": "물가연동 증액 거절"
+   },
+   {
+    "code": "RS",
+    "en": "Sum assured reduced",
+    "ko": "감액"
+   },
+   {
+    "code": "IS",
+    "en": "Sum assured increased",
+    "ko": "증액"
+   },
+   {
+    "code": "RR",
+    "en": "Rider removed",
+    "ko": "특약 해지"
+   },
+   {
+    "code": "RA",
+    "en": "Rider added",
+    "ko": "특약 부가"
+   },
+   {
+    "code": "CO",
+    "en": "Change of ownership",
+    "ko": "계약자 변경"
+   },
+   {
+    "code": "AS",
+    "en": "Assignment",
+    "ko": "질권설정"
+   },
+   {
+    "code": "AR",
+    "en": "Assignment released",
+    "ko": "질권해지"
+   },
+   {
+    "code": "BN",
+    "en": "Beneficiary or trust change",
+    "ko": "수익자·신탁 변경"
+   },
+   {
+    "code": "FS",
+    "en": "Fund switch",
+    "ko": "펀드변경"
+   },
+   {
+    "code": "PU",
+    "en": "Made paid-up",
+    "ko": "감액완납"
+   },
+   {
+    "code": "PH",
+    "en": "Premium holiday",
+    "ko": "납입유예"
+   },
+   {
+    "code": "CV",
+    "en": "Conversion option exercised",
+    "ko": "전환특약 행사"
+   },
+   {
+    "code": "RD",
+    "en": "Redirection of future premiums",
+    "ko": "향후 보험료 배분 변경"
+   }
+  ]
+ },
+ "ALT_STAT": {
+  "en": "Alteration Status",
+  "ko": "변경처리상태",
+  "codes": [
+   {
+    "code": "RQ",
+    "en": "Requested",
+    "ko": "접수"
+   },
+   {
+    "code": "AP",
+    "en": "Applied",
+    "ko": "처리완료"
+   },
+   {
+    "code": "RJ",
+    "en": "Rejected",
+    "ko": "반려"
+   },
+   {
+    "code": "WD",
+    "en": "Withdrawn",
+    "ko": "취소"
+   }
+  ]
+ },
+ "LOAN_STAT": {
+  "en": "Policy Loan Status",
+  "ko": "약관대출상태",
+  "codes": [
+   {
+    "code": "OP",
+    "en": "Open",
+    "ko": "대출중"
+   },
+   {
+    "code": "RP",
+    "en": "Repaid",
+    "ko": "상환완료"
+   },
+   {
+    "code": "OS",
+    "en": "Offset at claim or surrender",
+    "ko": "지급액 상계"
+   }
+  ]
+ },
+ "LOAN_TXN_TYP": {
+  "en": "Loan Transaction Type",
+  "ko": "대출거래유형",
+  "codes": [
+   {
+    "code": "AD",
+    "en": "Advance",
+    "ko": "대출실행"
+   },
+   {
+    "code": "RP",
+    "en": "Repayment",
+    "ko": "원금상환"
+   },
+   {
+    "code": "IC",
+    "en": "Interest charged",
+    "ko": "이자발생"
+   },
+   {
+    "code": "IP",
+    "en": "Interest paid",
+    "ko": "이자납입"
+   },
+   {
+    "code": "OF",
+    "en": "Offset",
+    "ko": "상계"
+   }
+  ]
+ },
+ "SURR_TYP": {
+  "en": "Payout Type",
+  "ko": "해지·인출유형",
+  "codes": [
+   {
+    "code": "FS",
+    "en": "Full surrender",
+    "ko": "해지"
+   },
+   {
+    "code": "PW",
+    "en": "Partial withdrawal",
+    "ko": "중도인출"
+   },
+   {
+    "code": "CO",
+    "en": "Cooling-off cancellation",
+    "ko": "청약철회"
+   },
+   {
+    "code": "TF",
+    "en": "Transfer out (pension)",
+    "ko": "타사 이전(연금)"
+   },
+   {
+    "code": "LV",
+    "en": "Lapse with a value",
+    "ko": "실효 환급"
+   }
+  ]
+ },
+ "SURR_STAT": {
+  "en": "Payout Status",
+  "ko": "지급처리상태",
+  "codes": [
+   {
+    "code": "RQ",
+    "en": "Requested",
+    "ko": "접수"
+   },
+   {
+    "code": "PD",
+    "en": "Paid",
+    "ko": "지급"
+   },
+   {
+    "code": "CN",
+    "en": "Cancelled",
+    "ko": "취소"
+   }
+  ]
+ },
+ "REINST_DECISION": {
+  "en": "Reinstatement Decision",
+  "ko": "부활결정",
+  "codes": [
+   {
+    "code": "AC",
+    "en": "Accepted",
+    "ko": "승낙"
+   },
+   {
+    "code": "RT",
+    "en": "Accepted with rating",
+    "ko": "할증 승낙"
+   },
+   {
+    "code": "DC",
+    "en": "Declined",
+    "ko": "거절"
+   }
+  ]
+ },
+ "DOC_ISSUE_TYP": {
+  "en": "Issued Document Type",
+  "ko": "발급문서유형",
+  "codes": [
+   {
+    "code": "SC",
+    "en": "Policy schedule",
+    "ko": "보험증권"
+   },
+   {
+    "code": "BS",
+    "en": "Annual benefit statement",
+    "ko": "연간 보장내역서"
+   },
+   {
+    "code": "TC",
+    "en": "Tax relief certificate",
+    "ko": "세금공제 증명서"
+   },
+   {
+    "code": "PC",
+    "en": "Premium payment certificate",
+    "ko": "납입증명서"
+   },
+   {
+    "code": "SV",
+    "en": "Surrender value quotation",
+    "ko": "해약환급금 안내서"
+   },
+   {
+    "code": "AS",
+    "en": "Assignment acknowledgement",
+    "ko": "질권설정 확인서"
+   },
+   {
+    "code": "PE",
+    "en": "Pension statement",
+    "ko": "연금 적립 명세서"
+   }
+  ]
+ },
+ "DELIVERY_CHNL": {
+  "en": "Delivery Channel",
+  "ko": "발송채널",
+  "codes": [
+   {
+    "code": "PO",
+    "en": "Post",
+    "ko": "우편"
+   },
+   {
+    "code": "EM",
+    "en": "Email",
+    "ko": "이메일"
+   },
+   {
+    "code": "PT",
+    "en": "Customer portal",
+    "ko": "고객포털"
+   },
+   {
+    "code": "SM",
+    "en": "SMS",
+    "ko": "문자"
+   },
+   {
+    "code": "AP",
+    "en": "App notification",
+    "ko": "앱 알림"
+   }
+  ]
+ },
+ "ANNUITY_TYP": {
+  "en": "Annuity Type",
+  "ko": "연금형태",
+  "codes": [
+   {
+    "code": "SL",
+    "en": "Single life",
+    "ko": "단생"
+   },
+   {
+    "code": "JL",
+    "en": "Joint life",
+    "ko": "부부형"
+   },
+   {
+    "code": "GT",
+    "en": "Guaranteed period",
+    "ko": "보증기간부"
+   }
+  ]
+ },
+ "SCHEME_TYP": {
+  "en": "Pension Arrangement",
+  "ko": "연금유형",
+  "codes": [
+   {
+    "code": "PP",
+    "en": "Personal pension",
+    "ko": "개인연금"
+   },
+   {
+    "code": "PR",
+    "en": "PRSA",
+    "ko": "PRSA"
+   },
+   {
+    "code": "PB",
+    "en": "Personal retirement bond",
+    "ko": "퇴직연금 이전계좌"
+   },
+   {
+    "code": "EX",
+    "en": "Executive pension",
+    "ko": "임원연금"
+   },
+   {
+    "code": "AR",
+    "en": "Approved retirement fund",
+    "ko": "승인 은퇴펀드(ARF)"
+   }
+  ]
+ },
+ "METHOD_TYP": {
+  "en": "Payment Method Type",
+  "ko": "결제수단유형",
+  "codes": [
+   {
+    "code": "DD",
+    "en": "SEPA direct debit mandate",
+    "ko": "SEPA 자동이체 위임"
+   },
+   {
+    "code": "CC",
+    "en": "Card token",
+    "ko": "카드 토큰"
+   }
+  ]
+ },
+ "SEQ_TYP": {
+  "en": "SEPA Sequence Type (pain.008)",
+  "ko": "SEPA 순서유형",
+  "codes": [
+   {
+    "code": "FRST",
+    "en": "First",
+    "ko": "최초"
+   },
+   {
+    "code": "RCUR",
+    "en": "Recurrent",
+    "ko": "반복"
+   },
+   {
+    "code": "FNAL",
+    "en": "Final",
+    "ko": "최종"
+   },
+   {
+    "code": "OOFF",
+    "en": "One-off",
+    "ko": "1회"
+   }
+  ]
+ },
+ "METHOD_STAT": {
+  "en": "Payment Method Status",
+  "ko": "결제수단상태",
+  "codes": [
+   {
+    "code": "AC",
+    "en": "Active",
+    "ko": "사용"
+   },
+   {
+    "code": "CN",
+    "en": "Cancelled",
+    "ko": "해지"
+   },
+   {
+    "code": "EX",
+    "en": "Expired (36 months unused)",
+    "ko": "만료(36개월 미사용)"
+   },
+   {
+    "code": "SU",
+    "en": "Suspended",
+    "ko": "정지"
+   }
+  ]
+ },
+ "INST_STAT": {
+  "en": "Instalment Status",
+  "ko": "회차상태",
+  "codes": [
+   {
+    "code": "DU",
+    "en": "Due",
+    "ko": "청구"
+   },
+   {
+    "code": "PD",
+    "en": "Paid",
+    "ko": "수납"
+   },
+   {
+    "code": "UP",
+    "en": "Unpaid",
+    "ko": "미납"
+   },
+   {
+    "code": "RT",
+    "en": "Returned",
+    "ko": "반환"
+   },
+   {
+    "code": "WV",
+    "en": "Waived (waiver of premium)",
+    "ko": "납입면제"
+   },
+   {
+    "code": "HL",
+    "en": "Premium holiday",
+    "ko": "납입유예"
+   },
+   {
+    "code": "CN",
+    "en": "Cancelled",
+    "ko": "취소"
+   }
+  ]
+ },
+ "RETURN_RSN": {
+  "en": "Return Reason (ISO 20022)",
+  "ko": "반환사유(ISO 20022)",
+  "codes": [
+   {
+    "code": "AC01",
+    "en": "Incorrect account number",
+    "ko": "계좌번호 오류"
+   },
+   {
+    "code": "AC04",
+    "en": "Closed account",
+    "ko": "해지계좌"
+   },
+   {
+    "code": "AC06",
+    "en": "Blocked account",
+    "ko": "거래정지 계좌"
+   },
+   {
+    "code": "AM04",
+    "en": "Insufficient funds",
+    "ko": "잔액부족"
+   },
+   {
+    "code": "MD01",
+    "en": "No mandate",
+    "ko": "위임 없음"
+   },
+   {
+    "code": "MD06",
+    "en": "Refund requested by the payer",
+    "ko": "납입자 환불요청"
+   },
+   {
+    "code": "MS02",
+    "en": "Refused by the payer",
+    "ko": "납입자 거부"
+   },
+   {
+    "code": "MS03",
+    "en": "Reason not specified",
+    "ko": "사유 미기재"
+   },
+   {
+    "code": "SL01",
+    "en": "Service of the payer's bank",
+    "ko": "납입자 은행 서비스"
+   }
+  ]
+ },
+ "COLL_RUN_STAT": {
+  "en": "Collection Run Status",
+  "ko": "출금파일상태",
+  "codes": [
+   {
+    "code": "SB",
+    "en": "Submitted",
+    "ko": "전송"
+   },
+   {
+    "code": "ST",
+    "en": "Settled",
+    "ko": "정산"
+   },
+   {
+    "code": "RJ",
+    "en": "Rejected",
+    "ko": "거부"
+   }
+  ]
+ },
+ "PMT_PURPOSE": {
+  "en": "Payment Purpose",
+  "ko": "결제목적",
+  "codes": [
+   {
+    "code": "FP",
+    "en": "First premium",
+    "ko": "초회보험료"
+   },
+   {
+    "code": "AR",
+    "en": "Arrears",
+    "ko": "미납보험료"
+   },
+   {
+    "code": "LR",
+    "en": "Loan repayment",
+    "ko": "대출상환"
+   },
+   {
+    "code": "RN",
+    "en": "Reinstatement",
+    "ko": "부활"
+   },
+   {
+    "code": "TP",
+    "en": "Top-up",
+    "ko": "추가납입"
+   }
+  ]
+ },
+ "PMT_RESULT": {
+  "en": "Payment Result",
+  "ko": "결제결과",
+  "codes": [
+   {
+    "code": "OK",
+    "en": "Approved",
+    "ko": "승인"
+   },
+   {
+    "code": "DN",
+    "en": "Declined",
+    "ko": "거절"
+   },
+   {
+    "code": "ER",
+    "en": "Error",
+    "ko": "오류"
+   },
+   {
+    "code": "CN",
+    "en": "Abandoned",
+    "ko": "중단"
+   }
+  ]
+ },
+ "REFUND_TYP": {
+  "en": "Refund Type",
+  "ko": "환급유형",
+  "codes": [
+   {
+    "code": "CO",
+    "en": "Cooling-off",
+    "ko": "청약철회"
+   },
+   {
+    "code": "OV",
+    "en": "Overpayment",
+    "ko": "과납"
+   },
+   {
+    "code": "DC",
+    "en": "Premiums after death",
+    "ko": "사망 후 납입분"
+   },
+   {
+    "code": "DP",
+    "en": "Duplicate payment",
+    "ko": "이중납입"
+   }
+  ]
+ },
+ "REFUND_STAT": {
+  "en": "Refund Status",
+  "ko": "환급상태",
+  "codes": [
+   {
+    "code": "RQ",
+    "en": "Requested",
+    "ko": "접수"
+   },
+   {
+    "code": "PD",
+    "en": "Paid",
+    "ko": "지급"
+   },
+   {
+    "code": "CN",
+    "en": "Cancelled",
+    "ko": "취소"
+   }
+  ]
+ },
+ "NOTICE_TYP": {
+  "en": "Arrears Notice Type",
+  "ko": "미납안내유형",
+  "codes": [
+   {
+    "code": "MP",
+    "en": "Missed payment",
+    "ko": "미납 안내"
+   },
+   {
+    "code": "R1",
+    "en": "Reminder",
+    "ko": "납입 독촉"
+   },
+   {
+    "code": "LW",
+    "en": "Lapse warning",
+    "ko": "실효 예고"
+   },
+   {
+    "code": "LC",
+    "en": "Lapse confirmation",
+    "ko": "실효 통지"
+   },
+   {
+    "code": "RO",
+    "en": "Reinstatement offer",
+    "ko": "부활 안내"
+   }
+  ]
+ },
+ "NOTICE_RESULT": {
+  "en": "Notice Result",
+  "ko": "안내결과",
+  "codes": [
+   {
+    "code": "PD",
+    "en": "Paid after notice",
+    "ko": "납입"
+   },
+   {
+    "code": "LP",
+    "en": "Lapsed",
+    "ko": "실효"
+   },
+   {
+    "code": "OP",
+    "en": "Open",
+    "ko": "진행중"
+   }
+  ]
+ },
+ "CLM_TYP": {
+  "en": "Claim Type",
+  "ko": "청구유형",
+  "codes": [
+   {
+    "code": "DT",
+    "en": "Death",
+    "ko": "사망"
+   },
+   {
+    "code": "TI",
+    "en": "Terminal illness",
+    "ko": "말기질환"
+   },
+   {
+    "code": "SI",
+    "en": "Specified illness",
+    "ko": "중대질병"
+   },
+   {
+    "code": "PS",
+    "en": "Partial specified illness",
+    "ko": "부분 중대질병"
+   },
+   {
+    "code": "CB",
+    "en": "Children's benefit",
+    "ko": "자녀 보장"
+   },
+   {
+    "code": "IP",
+    "en": "Income protection",
+    "ko": "소득보장"
+   },
+   {
+    "code": "HC",
+    "en": "Hospital cash",
+    "ko": "입원일당"
+   },
+   {
+    "code": "WP",
+    "en": "Waiver of premium",
+    "ko": "납입면제"
+   },
+   {
+    "code": "AD",
+    "en": "Accidental death",
+    "ko": "재해사망"
+   },
+   {
+    "code": "MT",
+    "en": "Maturity",
+    "ko": "만기"
+   }
+  ]
+ },
+ "CLM_STAT": {
+  "en": "Claim Status",
+  "ko": "청구상태",
+  "codes": [
+   {
+    "code": "RG",
+    "en": "Registered",
+    "ko": "접수"
+   },
+   {
+    "code": "AS",
+    "en": "Assessing",
+    "ko": "심사중"
+   },
+   {
+    "code": "PI",
+    "en": "Pending information",
+    "ko": "서류보완"
+   },
+   {
+    "code": "AP",
+    "en": "Admitted",
+    "ko": "지급결정"
+   },
+   {
+    "code": "DC",
+    "en": "Declined",
+    "ko": "부지급"
+   },
+   {
+    "code": "PD",
+    "en": "Paid",
+    "ko": "지급완료"
+   },
+   {
+    "code": "CL",
+    "en": "Closed",
+    "ko": "종결"
+   },
+   {
+    "code": "RO",
+    "en": "Reopened",
+    "ko": "재개"
+   },
+   {
+    "code": "WD",
+    "en": "Withdrawn",
+    "ko": "취하"
+   }
+  ]
+ },
+ "CAUSE": {
+  "en": "Cause Group (ICD-10 chapter)",
+  "ko": "원인군(ICD-10 대분류)",
+  "codes": [
+   {
+    "code": "NE",
+    "en": "Neoplasms (C00-D48)",
+    "ko": "신생물"
+   },
+   {
+    "code": "CV",
+    "en": "Circulatory (I00-I99)",
+    "ko": "순환계"
+   },
+   {
+    "code": "RS",
+    "en": "Respiratory (J00-J99)",
+    "ko": "호흡계"
+   },
+   {
+    "code": "NV",
+    "en": "Nervous system (G00-G99)",
+    "ko": "신경계"
+   },
+   {
+    "code": "MH",
+    "en": "Mental and behavioural (F00-F99)",
+    "ko": "정신·행동"
+   },
+   {
+    "code": "MS",
+    "en": "Musculoskeletal (M00-M99)",
+    "ko": "근골격계"
+   },
+   {
+    "code": "AC",
+    "en": "External causes and injury (S00-Y98)",
+    "ko": "외인·손상"
+   },
+   {
+    "code": "OT",
+    "en": "Other",
+    "ko": "기타"
+   }
+  ]
+ },
+ "LIABILITY": {
+  "en": "Liability",
+  "ko": "면부책",
+  "codes": [
+   {
+    "code": "AD",
+    "en": "Admitted",
+    "ko": "지급"
+   },
+   {
+    "code": "PA",
+    "en": "Partly admitted",
+    "ko": "일부지급"
+   },
+   {
+    "code": "DC",
+    "en": "Declined",
+    "ko": "부지급"
+   },
+   {
+    "code": "EX",
+    "en": "Excluded",
+    "ko": "면책"
+   }
+  ]
+ },
+ "DECLINE_RSN": {
+  "en": "Decline Reason",
+  "ko": "부지급사유",
+  "codes": [
+   {
+    "code": "NP",
+    "en": "Non-disclosure or misrepresentation",
+    "ko": "고지의무 위반"
+   },
+   {
+    "code": "EX",
+    "en": "Exclusion applies",
+    "ko": "면책사항"
+   },
+   {
+    "code": "SP",
+    "en": "Survival period not met",
+    "ko": "생존기간 미충족"
+   },
+   {
+    "code": "DF",
+    "en": "Definition not met",
+    "ko": "지급기준 미충족"
+   },
+   {
+    "code": "DP",
+    "en": "Deferred period not served",
+    "ko": "대기기간 미경과"
+   },
+   {
+    "code": "LP",
+    "en": "Policy not in force",
+    "ko": "계약 효력 없음"
+   },
+   {
+    "code": "FR",
+    "en": "Fraud",
+    "ko": "사기"
+   }
+  ]
+ },
+ "REMEDY": {
+  "en": "Remedy (Consumer Insurance Contracts Act 2019)",
+  "ko": "구제조치(소비자보험계약법 2019)",
+  "codes": [
+   {
+    "code": "FP",
+    "en": "Paid in full",
+    "ko": "전액지급"
+   },
+   {
+    "code": "PR",
+    "en": "Proportionate reduction",
+    "ko": "비례감액"
+   },
+   {
+    "code": "AV",
+    "en": "Avoided (fraudulent)",
+    "ko": "계약해제(사기)"
+   },
+   {
+    "code": "NA",
+    "en": "Not applicable",
+    "ko": "해당없음"
+   }
+  ]
+ },
+ "CLM_DOC_TYP": {
+  "en": "Claim Document Type",
+  "ko": "청구서류유형",
+  "codes": [
+   {
+    "code": "CF",
+    "en": "Claim form",
+    "ko": "청구서"
+   },
+   {
+    "code": "DC",
+    "en": "Death certificate",
+    "ko": "사망진단서"
+   },
+   {
+    "code": "MR",
+    "en": "Medical report",
+    "ko": "의무기록"
+   },
+   {
+    "code": "AP",
+    "en": "Attending physician's statement",
+    "ko": "주치의 소견서"
+   },
+   {
+    "code": "ID",
+    "en": "Proof of identity",
+    "ko": "신분증명"
+   },
+   {
+    "code": "GP",
+    "en": "Grant of probate or administration",
+    "ko": "유언검인·상속관리 증서"
+   },
+   {
+    "code": "CR",
+    "en": "Coroner's report",
+    "ko": "검시관 보고서"
+   },
+   {
+    "code": "PS",
+    "en": "Payslips and earnings",
+    "ko": "급여명세"
+   },
+   {
+    "code": "HD",
+    "en": "Hospital discharge",
+    "ko": "퇴원확인서"
+   },
+   {
+    "code": "BK",
+    "en": "Bank details",
+    "ko": "계좌정보"
+   }
+  ]
+ },
+ "VERIFY_STAT": {
+  "en": "Verification Status",
+  "ko": "확인상태",
+  "codes": [
+   {
+    "code": "RC",
+    "en": "Received",
+    "ko": "접수"
+   },
+   {
+    "code": "OK",
+    "en": "Verified",
+    "ko": "확인"
+   },
+   {
+    "code": "RJ",
+    "en": "Rejected",
+    "ko": "반려"
+   },
+   {
+    "code": "MS",
+    "en": "Missing",
+    "ko": "미제출"
+   }
+  ]
+ },
+ "ASMT_LVL": {
+  "en": "Assessment Level",
+  "ko": "심사단계",
+  "codes": [
+   {
+    "code": "AU",
+    "en": "Automated",
+    "ko": "자동심사"
+   },
+   {
+    "code": "CA",
+    "en": "Claims assessor",
+    "ko": "심사자"
+   },
+   {
+    "code": "SA",
+    "en": "Senior assessor",
+    "ko": "선임심사자"
+   },
+   {
+    "code": "CM",
+    "en": "Chief Medical Officer",
+    "ko": "의적심사"
+   },
+   {
+    "code": "RI",
+    "en": "Reinsurer referral",
+    "ko": "재보험사 협의"
+   }
+  ]
+ },
+ "ASMT_RESULT": {
+  "en": "Assessment Result",
+  "ko": "심사결과",
+  "codes": [
+   {
+    "code": "AD",
+    "en": "Admit",
+    "ko": "지급"
+   },
+   {
+    "code": "PI",
+    "en": "Information needed",
+    "ko": "서류보완"
+   },
+   {
+    "code": "DC",
+    "en": "Decline",
+    "ko": "부지급"
+   },
+   {
+    "code": "RF",
+    "en": "Refer",
+    "ko": "상위이관"
+   }
+  ]
+ },
+ "INV_TYP": {
+  "en": "Investigation Type",
+  "ko": "조사유형",
+  "codes": [
+   {
+    "code": "MR",
+    "en": "Medical records review",
+    "ko": "의무기록 조사"
+   },
+   {
+    "code": "FI",
+    "en": "Field investigation",
+    "ko": "현장조사"
+   },
+   {
+    "code": "SI",
+    "en": "Special investigation",
+    "ko": "특별조사"
+   },
+   {
+    "code": "IM",
+    "en": "Independent medical examination",
+    "ko": "독립 의료심사"
+   }
+  ]
+ },
+ "INV_FINDING": {
+  "en": "Investigation Finding",
+  "ko": "조사결과",
+  "codes": [
+   {
+    "code": "NF",
+    "en": "Nothing found",
+    "ko": "이상없음"
+   },
+   {
+    "code": "ND",
+    "en": "Non-disclosure found",
+    "ko": "고지위반 확인"
+   },
+   {
+    "code": "FR",
+    "en": "Fraud suspected",
+    "ko": "사기의심"
+   },
+   {
+    "code": "IC",
+    "en": "Inconclusive",
+    "ko": "판단불가"
+   }
+  ]
+ },
+ "CLM_PMT_TYP": {
+  "en": "Claim Payment Type",
+  "ko": "보험금지급유형",
+  "codes": [
+   {
+    "code": "LS",
+    "en": "Lump sum",
+    "ko": "일시금"
+   },
+   {
+    "code": "IB",
+    "en": "Income benefit instalment",
+    "ko": "소득보장 정기지급"
+   },
+   {
+    "code": "IN",
+    "en": "Interest on late settlement",
+    "ko": "지연이자"
+   },
+   {
+    "code": "RV",
+    "en": "Reversal",
+    "ko": "환수"
+   }
+  ]
+ },
+ "PMT_MTHD": {
+  "en": "Payout Method",
+  "ko": "지급방법",
+  "codes": [
+   {
+    "code": "CT",
+    "en": "SEPA credit transfer",
+    "ko": "SEPA 송금"
+   },
+   {
+    "code": "CQ",
+    "en": "Cheque",
+    "ko": "수표"
+   },
+   {
+    "code": "OF",
+    "en": "Offset",
+    "ko": "상계"
+   }
+  ]
+ },
+ "PMT_STAT": {
+  "en": "Payout Status",
+  "ko": "송금상태",
+  "codes": [
+   {
+    "code": "IS",
+    "en": "Issued",
+    "ko": "지급지시"
+   },
+   {
+    "code": "ST",
+    "en": "Settled",
+    "ko": "지급완료"
+   },
+   {
+    "code": "RT",
+    "en": "Returned",
+    "ko": "반송"
+   },
+   {
+    "code": "CN",
+    "en": "Cancelled",
+    "ko": "취소"
+   }
+  ]
+ },
+ "TREATY_TYP": {
+  "en": "Treaty Type",
+  "ko": "특약유형",
+  "codes": [
+   {
+    "code": "QS",
+    "en": "Quota share",
+    "ko": "비례(QS)"
+   },
+   {
+    "code": "SP",
+    "en": "Surplus",
+    "ko": "초과액"
+   },
+   {
+    "code": "CA",
+    "en": "Catastrophe excess of loss",
+    "ko": "거대재해 초과손해"
+   }
+  ]
+ },
+ "REIN_BASIS": {
+  "en": "Reinsurance Basis",
+  "ko": "출재방식",
+  "codes": [
+   {
+    "code": "RP",
+    "en": "Risk premium",
+    "ko": "위험보험료"
+   },
+   {
+    "code": "OT",
+    "en": "Original terms",
+    "ko": "원보험조건"
+   }
+  ]
+ },
+ "CESS_STAT": {
+  "en": "Cession Status",
+  "ko": "출재상태",
+  "codes": [
+   {
+    "code": "AC",
+    "en": "Active",
+    "ko": "유지"
+   },
+   {
+    "code": "TM",
+    "en": "Terminated",
+    "ko": "종료"
+   },
+   {
+    "code": "CL",
+    "en": "Claimed",
+    "ko": "회수"
+   }
+  ]
+ },
+ "ACCT_CLASS": {
+  "en": "Account Class",
+  "ko": "계정분류",
+  "codes": [
+   {
+    "code": "AS",
+    "en": "Asset",
+    "ko": "자산"
+   },
+   {
+    "code": "LB",
+    "en": "Liability",
+    "ko": "부채"
+   },
+   {
+    "code": "EQ",
+    "en": "Equity",
+    "ko": "자본"
+   },
+   {
+    "code": "IN",
+    "en": "Income",
+    "ko": "수익"
+   },
+   {
+    "code": "EX",
+    "en": "Expense",
+    "ko": "비용"
+   }
+  ]
+ },
+ "IFRS17_LINE": {
+  "en": "IFRS 17 Line",
+  "ko": "IFRS17 표시항목",
+  "codes": [
+   {
+    "code": "IR",
+    "en": "Insurance revenue",
+    "ko": "보험수익"
+   },
+   {
+    "code": "IS",
+    "en": "Insurance service expenses",
+    "ko": "보험서비스비용"
+   },
+   {
+    "code": "RI",
+    "en": "Reinsurance contracts held",
+    "ko": "보유재보험"
+   },
+   {
+    "code": "IF",
+    "en": "Insurance finance income or expenses",
+    "ko": "보험금융손익"
+   },
+   {
+    "code": "NA",
+    "en": "Not an IFRS 17 line",
+    "ko": "해당없음"
+   }
+  ]
+ },
+ "DR_CR": {
+  "en": "Debit or Credit",
+  "ko": "차대구분",
+  "codes": [
+   {
+    "code": "DR",
+    "en": "Debit",
+    "ko": "차변"
+   },
+   {
+    "code": "CR",
+    "en": "Credit",
+    "ko": "대변"
+   }
+  ]
+ },
+ "PROFIT_GRP": {
+  "en": "Profitability Group (IFRS 17, paragraph 16)",
+  "ko": "수익성 집합(IFRS17 문단16)",
+  "codes": [
+   {
+    "code": "ON",
+    "en": "Onerous at initial recognition",
+    "ko": "손실부담"
+   },
+   {
+    "code": "NS",
+    "en": "No significant possibility of becoming onerous",
+    "ko": "손실부담 가능성 유의적이지 않음"
+   },
+   {
+    "code": "RM",
+    "en": "Remaining",
+    "ko": "기타"
+   }
+  ]
+ },
+ "JRNL_SRC": {
+  "en": "Journal Source",
+  "ko": "분개원천",
+  "codes": [
+   {
+    "code": "BI",
+    "en": "Billing",
+    "ko": "수납"
+   },
+   {
+    "code": "CL",
+    "en": "Claims",
+    "ko": "보험금"
+   },
+   {
+    "code": "CM",
+    "en": "Commission",
+    "ko": "수수료"
+   },
+   {
+    "code": "RI",
+    "en": "Reinsurance",
+    "ko": "재보험"
+   },
+   {
+    "code": "SV",
+    "en": "Surrenders and payouts",
+    "ko": "해지·인출"
+   },
+   {
+    "code": "LN",
+    "en": "Policy loans",
+    "ko": "약관대출"
+   },
+   {
+    "code": "UL",
+    "en": "Unit funds",
+    "ko": "적립금"
+   },
+   {
+    "code": "AN",
+    "en": "Annuities",
+    "ko": "연금지급"
+   },
+   {
+    "code": "AC",
+    "en": "Actuarial valuation",
+    "ko": "계리평가"
+   }
+  ]
+ },
+ "CONTACT_CHNL": {
+  "en": "Contact Channel",
+  "ko": "상담채널",
+  "codes": [
+   {
+    "code": "PH",
+    "en": "Phone",
+    "ko": "전화"
+   },
+   {
+    "code": "EM",
+    "en": "Email",
+    "ko": "이메일"
+   },
+   {
+    "code": "WC",
+    "en": "Web chat",
+    "ko": "채팅"
+   },
+   {
+    "code": "PT",
+    "en": "Customer portal",
+    "ko": "고객포털"
+   },
+   {
+    "code": "AV",
+    "en": "Adviser",
+    "ko": "판매인"
+   },
+   {
+    "code": "LT",
+    "en": "Letter",
+    "ko": "서신"
+   },
+   {
+    "code": "AP",
+    "en": "Mobile app",
+    "ko": "모바일앱"
+   }
+  ]
+ },
+ "DIRECTION": {
+  "en": "Direction",
+  "ko": "방향",
+  "codes": [
+   {
+    "code": "IN",
+    "en": "Inbound",
+    "ko": "인바운드"
+   },
+   {
+    "code": "OU",
+    "en": "Outbound",
+    "ko": "아웃바운드"
+   }
+  ]
+ },
+ "TOPIC": {
+  "en": "Contact Topic",
+  "ko": "상담주제",
+  "codes": [
+   {
+    "code": "BL",
+    "en": "Billing",
+    "ko": "수납"
+   },
+   {
+    "code": "CL",
+    "en": "Claims",
+    "ko": "보험금"
+   },
+   {
+    "code": "AL",
+    "en": "Alterations",
+    "ko": "계약변경"
+   },
+   {
+    "code": "SV",
+    "en": "Values and surrender",
+    "ko": "환급금·해지"
+   },
+   {
+    "code": "TX",
+    "en": "Tax certificates",
+    "ko": "세금 증명"
+   },
+   {
+    "code": "PN",
+    "en": "Pensions",
+    "ko": "연금"
+   },
+   {
+    "code": "BR",
+    "en": "Bereavement",
+    "ko": "사망 안내"
+   },
+   {
+    "code": "CM",
+    "en": "Complaint",
+    "ko": "민원"
+   },
+   {
+    "code": "GN",
+    "en": "General",
+    "ko": "일반"
+   }
+  ]
+ },
+ "CONTACT_RESULT": {
+  "en": "Contact Result",
+  "ko": "상담결과",
+  "codes": [
+   {
+    "code": "RS",
+    "en": "Resolved",
+    "ko": "해결"
+   },
+   {
+    "code": "FU",
+    "en": "Follow-up",
+    "ko": "후속처리"
+   },
+   {
+    "code": "TR",
+    "en": "Transferred",
+    "ko": "이관"
+   },
+   {
+    "code": "CB",
+    "en": "Callback",
+    "ko": "콜백"
+   }
+  ]
+ },
+ "CMPL_CAT": {
+  "en": "Complaint Category",
+  "ko": "민원유형",
+  "codes": [
+   {
+    "code": "SL",
+    "en": "Sales and advice",
+    "ko": "판매·권유"
+   },
+   {
+    "code": "CL",
+    "en": "Claim decision",
+    "ko": "보험금 결정"
+   },
+   {
+    "code": "SV",
+    "en": "Service and delay",
+    "ko": "서비스·지연"
+   },
+   {
+    "code": "BL",
+    "en": "Billing",
+    "ko": "수납"
+   },
+   {
+    "code": "CH",
+    "en": "Charges",
+    "ko": "비용"
+   },
+   {
+    "code": "IN",
+    "en": "Investment performance",
+    "ko": "투자성과"
+   },
+   {
+    "code": "DP",
+    "en": "Data protection",
+    "ko": "개인정보"
+   }
+  ]
+ },
+ "CMPL_OUTCOME": {
+  "en": "Complaint Outcome",
+  "ko": "민원결과",
+  "codes": [
+   {
+    "code": "UP",
+    "en": "Upheld",
+    "ko": "수용"
+   },
+   {
+    "code": "PU",
+    "en": "Partly upheld",
+    "ko": "일부수용"
+   },
+   {
+    "code": "NU",
+    "en": "Not upheld",
+    "ko": "불수용"
+   },
+   {
+    "code": "WD",
+    "en": "Withdrawn",
+    "ko": "취하"
+   }
+  ]
+ },
+ "CMPL_STAT": {
+  "en": "Complaint Status",
+  "ko": "민원상태",
+  "codes": [
+   {
+    "code": "OP",
+    "en": "Open",
+    "ko": "처리중"
+   },
+   {
+    "code": "CL",
+    "en": "Closed",
+    "ko": "종결"
+   },
+   {
+    "code": "OM",
+    "en": "With the Ombudsman",
+    "ko": "옴부즈만 진행"
+   }
+  ]
+ },
+ "AUDIT_ACTION": {
+  "en": "Audit Action",
+  "ko": "감사행위",
+  "codes": [
+   {
+    "code": "C",
+    "en": "Create",
+    "ko": "생성"
+   },
+   {
+    "code": "R",
+    "en": "Read",
+    "ko": "조회"
+   },
+   {
+    "code": "U",
+    "en": "Update",
+    "ko": "수정"
+   },
+   {
+    "code": "D",
+    "en": "Delete",
+    "ko": "삭제"
+   },
+   {
+    "code": "X",
+    "en": "Export",
+    "ko": "반출"
+   }
+  ]
+ },
+ "ACCESS_TYP": {
+  "en": "Access Type",
+  "ko": "접근유형",
+  "codes": [
+   {
+    "code": "VW",
+    "en": "View",
+    "ko": "조회"
+   },
+   {
+    "code": "SR",
+    "en": "Search",
+    "ko": "검색"
+   },
+   {
+    "code": "EX",
+    "en": "Export",
+    "ko": "다운로드"
+   },
+   {
+    "code": "PR",
+    "en": "Print",
+    "ko": "출력"
+   }
+  ]
+ },
+ "ACCESS_PURPOSE": {
+  "en": "Access Purpose",
+  "ko": "접근목적",
+  "codes": [
+   {
+    "code": "CS",
+    "en": "Customer service",
+    "ko": "고객상담"
+   },
+   {
+    "code": "UW",
+    "en": "Underwriting",
+    "ko": "인수심사"
+   },
+   {
+    "code": "CL",
+    "en": "Claims",
+    "ko": "보험금"
+   },
+   {
+    "code": "AU",
+    "en": "Audit",
+    "ko": "감사"
+   },
+   {
+    "code": "DS",
+    "en": "Data subject request",
+    "ko": "정보주체 요청"
+   },
+   {
+    "code": "FR",
+    "en": "Fraud prevention",
+    "ko": "사기방지"
+   },
+   {
+    "code": "AC",
+    "en": "Actuarial",
+    "ko": "계리"
+   }
+  ]
+ },
+ "DSR_TYP": {
+  "en": "Data Subject Request Type (GDPR)",
+  "ko": "정보주체 요청유형(GDPR)",
+  "codes": [
+   {
+    "code": "AC",
+    "en": "Access (Article 15)",
+    "ko": "열람(제15조)"
+   },
+   {
+    "code": "RE",
+    "en": "Rectification (Article 16)",
+    "ko": "정정(제16조)"
+   },
+   {
+    "code": "ER",
+    "en": "Erasure (Article 17)",
+    "ko": "삭제(제17조)"
+   },
+   {
+    "code": "RS",
+    "en": "Restriction (Article 18)",
+    "ko": "처리제한(제18조)"
+   },
+   {
+    "code": "PO",
+    "en": "Portability (Article 20)",
+    "ko": "이동(제20조)"
+   },
+   {
+    "code": "OB",
+    "en": "Objection (Article 21)",
+    "ko": "반대(제21조)"
+   }
+  ]
+ },
+ "DSR_OUTCOME": {
+  "en": "Request Outcome",
+  "ko": "요청처리결과",
+  "codes": [
+   {
+    "code": "FU",
+    "en": "Fulfilled",
+    "ko": "이행"
+   },
+   {
+    "code": "PF",
+    "en": "Partly fulfilled",
+    "ko": "일부이행"
+   },
+   {
+    "code": "RF",
+    "en": "Refused under an exemption",
+    "ko": "예외사유 거부"
+   },
+   {
+    "code": "WD",
+    "en": "Withdrawn",
+    "ko": "취하"
+   }
+  ]
+ },
+ "ACCOUNT_STAT": {
+  "en": "Online Account Status",
+  "ko": "온라인회원상태",
+  "codes": [
+   {
+    "code": "AC",
+    "en": "Active",
+    "ko": "정상"
+   },
+   {
+    "code": "PE",
+    "en": "Pending verification",
+    "ko": "인증대기"
+   },
+   {
+    "code": "LK",
+    "en": "Locked",
+    "ko": "잠김"
+   },
+   {
+    "code": "CL",
+    "en": "Closed",
+    "ko": "탈퇴"
+   }
+  ]
+ },
+ "LOGIN_RESULT": {
+  "en": "Login Result",
+  "ko": "로그인결과",
+  "codes": [
+   {
+    "code": "OK",
+    "en": "Signed in",
+    "ko": "성공"
+   },
+   {
+    "code": "PW",
+    "en": "Wrong password",
+    "ko": "비밀번호 오류"
+   },
+   {
+    "code": "MF",
+    "en": "Second factor failed",
+    "ko": "2차인증 실패"
+   },
+   {
+    "code": "LK",
+    "en": "Account locked",
+    "ko": "계정잠김"
+   }
+  ]
+ },
+ "IDV_METHOD": {
+  "en": "Identity Check Method",
+  "ko": "본인확인방법",
+  "codes": [
+   {
+    "code": "DL",
+    "en": "Document and liveness",
+    "ko": "신분증·얼굴인증"
+   },
+   {
+    "code": "BV",
+    "en": "Bank account verification",
+    "ko": "계좌인증"
+   },
+   {
+    "code": "OT",
+    "en": "One-time passcode",
+    "ko": "일회용 비밀번호"
+   }
+  ]
+ },
+ "IDV_PURPOSE": {
+  "en": "Identity Check Purpose",
+  "ko": "본인확인목적",
+  "codes": [
+   {
+    "code": "RG",
+    "en": "Registration",
+    "ko": "회원가입"
+   },
+   {
+    "code": "AP",
+    "en": "Application",
+    "ko": "청약"
+   },
+   {
+    "code": "CL",
+    "en": "Claim",
+    "ko": "청구"
+   },
+   {
+    "code": "AL",
+    "en": "Alteration",
+    "ko": "계약변경"
+   },
+   {
+    "code": "PW",
+    "en": "Password reset",
+    "ko": "비밀번호 재설정"
+   }
+  ]
+ },
+ "IDV_RESULT": {
+  "en": "Identity Check Result",
+  "ko": "본인확인결과",
+  "codes": [
+   {
+    "code": "PS",
+    "en": "Passed",
+    "ko": "통과"
+   },
+   {
+    "code": "FL",
+    "en": "Failed",
+    "ko": "실패"
+   },
+   {
+    "code": "RF",
+    "en": "Referred",
+    "ko": "수동확인"
+   }
+  ]
+ },
+ "QUOTE_STAT": {
+  "en": "Quote Status",
+  "ko": "설계상태",
+  "codes": [
+   {
+    "code": "CA",
+    "en": "Calculated",
+    "ko": "계산"
+   },
+   {
+    "code": "SV",
+    "en": "Saved",
+    "ko": "저장"
+   },
+   {
+    "code": "AP",
+    "en": "Applied for",
+    "ko": "청약연결"
+   },
+   {
+    "code": "EX",
+    "en": "Expired",
+    "ko": "만료"
+   }
+  ]
+ },
+ "DRAFT_STEP": {
+  "en": "Application Draft Step",
+  "ko": "온라인청약단계",
+  "codes": [
+   {
+    "code": "AP",
+    "en": "Applicant",
+    "ko": "가입자정보"
+   },
+   {
+    "code": "HL",
+    "en": "Health questions",
+    "ko": "건강고지"
+   },
+   {
+    "code": "CV",
+    "en": "Cover and beneficiaries",
+    "ko": "보장·수익자"
+   },
+   {
+    "code": "PY",
+    "en": "Payment mandate",
+    "ko": "자동이체 위임"
+   },
+   {
+    "code": "SG",
+    "en": "Signature",
+    "ko": "서명"
+   },
+   {
+    "code": "SB",
+    "en": "Submitted",
+    "ko": "제출"
+   },
+   {
+    "code": "EX",
+    "en": "Expired",
+    "ko": "만료"
+   }
+  ]
+ },
+ "SIGN_PURPOSE": {
+  "en": "Signature Purpose",
+  "ko": "서명목적",
+  "codes": [
+   {
+    "code": "AP",
+    "en": "Application",
+    "ko": "청약"
+   },
+   {
+    "code": "MN",
+    "en": "Direct debit mandate",
+    "ko": "자동이체 위임"
+   },
+   {
+    "code": "AL",
+    "en": "Alteration",
+    "ko": "계약변경"
+   },
+   {
+    "code": "CL",
+    "en": "Claim",
+    "ko": "청구"
+   },
+   {
+    "code": "DC",
+    "en": "Declaration",
+    "ko": "확인서"
+   }
+  ]
+ },
+ "SIGN_LEVEL": {
+  "en": "Electronic Signature Level (eIDAS)",
+  "ko": "전자서명 수준(eIDAS)",
+  "codes": [
+   {
+    "code": "SES",
+    "en": "Simple",
+    "ko": "단순"
+   },
+   {
+    "code": "AES",
+    "en": "Advanced",
+    "ko": "고급"
+   },
+   {
+    "code": "QES",
+    "en": "Qualified",
+    "ko": "적격"
+   }
+  ]
+ },
+ "INQ_CAT": {
+  "en": "Inquiry Category",
+  "ko": "문의유형",
+  "codes": [
+   {
+    "code": "BL",
+    "en": "Billing",
+    "ko": "수납"
+   },
+   {
+    "code": "CL",
+    "en": "Claims",
+    "ko": "보험금"
+   },
+   {
+    "code": "AL",
+    "en": "Alterations",
+    "ko": "계약변경"
+   },
+   {
+    "code": "SV",
+    "en": "Values",
+    "ko": "환급금"
+   },
+   {
+    "code": "TX",
+    "en": "Tax",
+    "ko": "세금"
+   },
+   {
+    "code": "PT",
+    "en": "Portal",
+    "ko": "포털 이용"
+   },
+   {
+    "code": "OT",
+    "en": "Other",
+    "ko": "기타"
+   }
+  ]
+ },
+ "INQ_STAT": {
+  "en": "Inquiry Status",
+  "ko": "문의상태",
+  "codes": [
+   {
+    "code": "OP",
+    "en": "Open",
+    "ko": "접수"
+   },
+   {
+    "code": "AN",
+    "en": "Answered",
+    "ko": "답변완료"
+   },
+   {
+    "code": "CL",
+    "en": "Closed",
+    "ko": "종결"
+   }
+  ]
+ },
+ "NOTIF_TYP": {
+  "en": "Notification Type",
+  "ko": "알림유형",
+  "codes": [
+   {
+    "code": "PD",
+    "en": "Payment due",
+    "ko": "납입예정"
+   },
+   {
+    "code": "PF",
+    "en": "Payment failed",
+    "ko": "출금실패"
+   },
+   {
+    "code": "CL",
+    "en": "Claim update",
+    "ko": "청구진행"
+   },
+   {
+    "code": "DC",
+    "en": "Document available",
+    "ko": "문서도착"
+   },
+   {
+    "code": "AL",
+    "en": "Alteration done",
+    "ko": "변경완료"
+   },
+   {
+    "code": "SC",
+    "en": "Security",
+    "ko": "보안"
+   }
+  ]
+ }
+}

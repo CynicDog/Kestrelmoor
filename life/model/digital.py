@@ -1,0 +1,172 @@
+"""KMLDG01, Kestrelmoor Life DAC's customer portal and app (PostgreSQL), schema `lfdig`.
+
+Built in 2018 by another team than the administration system, and it shows: lower-case names in whole words,
+`timestamptz`, `boolean`, `jsonb`, `inet`. It knows a customer by the administration system's party number
+(`party_no`) and a policy by its policy number, never by KMLIF01's keys: those links are logical (`lref`) and cross
+databases, as a real portal's do. Flags and the table form are those of `admin.py`.
+"""
+
+from table import T
+
+TABLES = [
+    T("LFDIG", "online_account", "Online Account", "온라인회원", "Portal and app sign-in accounts, one per customer",
+      "master", 240_000, [
+          ("account_id", "bigint", "Account Identifier", "회원ID", "pk"),
+          ("party_no", "char(10)", "Party Number", "고객번호", "nn uq lref=LFPTY.PARTY.PTY_NO"),
+          ("login_name", "varchar(120)", "Login Name", "로그인ID", "nn uq pii=personal", "an email address on .example"),
+          ("pwd_hash", "varchar(200)", "Password Hash", "비밀번호해시", "nn pii=secret", "Argon2id PHC string"),
+          ("mfa_enrolled", "boolean", "Second Factor Enrolled", "2차인증 등록여부", "nn def=false"),
+          ("account_status", "char(2)", "Account Status", "회원상태", "nn code=ACCOUNT_STAT"),
+          ("registered_at", "timestamptz", "Registered At", "가입일시", "nn"),
+          ("last_login_at", "timestamptz", "Last Login At", "최종로그인일시", ""),
+          ("failed_count", "smallint", "Failed Sign-in Count", "연속실패횟수", "nn def=0"),
+          ("locked_until", "timestamptz", "Locked Until", "잠금해제일시", ""),
+          ("closed_at", "timestamptz", "Closed At", "탈퇴일시", ""),
+      ]),
+    T("LFDIG", "login_event", "Login Event", "로그인이력", "Each sign-in attempt and its result", "log", 2_400_000, [
+        ("event_id", "bigint", "Event Identifier", "이력ID", "pk"),
+        ("occurred_at", "timestamptz", "Occurred At", "발생일시", "pk"),
+        ("account_id", "bigint", "Account Identifier", "회원ID", "lref=LFDIG.online_account.account_id"),
+        ("login_result", "char(2)", "Login Result", "로그인결과", "nn code=LOGIN_RESULT"),
+        ("client_ip", "inet", "Client Address", "접속IP", "", "documentation ranges only"),
+        ("user_agent", "varchar(300)", "User Agent", "브라우저정보", ""),
+        ("device_hash", "char(64)", "Device Hash", "기기해시", ""),
+    ], part=("occurred_at", "2024-01", "2026-12")),
+    T("LFDIG", "web_session", "Web Session", "웹세션", "Live sessions of customers and staff; the cookie's token is "
+      "never stored, only its hash", "transaction", 3_000, [
+          ("token_hash", "char(64)", "Token Hash", "토큰해시", "pk pii=secret"),
+          ("account_id", "bigint", "Account Identifier", "회원ID", "ref=LFDIG.online_account.account_id"),
+          ("staff_user_id", "varchar(10)", "Staff User Identifier", "직원ID", "lref=LFREF.STAFF_USER.USER_ID"),
+          ("created_at", "timestamptz", "Created At", "생성일시", "nn"),
+          ("expires_at", "timestamptz", "Expires At", "만료일시", "nn"),
+          ("last_seen_at", "timestamptz", "Last Seen At", "최종활동일시", "nn"),
+          ("client_ip", "inet", "Client Address", "접속IP", ""),
+      ], scale="fixed"),
+    T("LFDIG", "id_check", "Identity Check", "본인확인이력", "Identity checks at registration, application, claim, "
+      "alteration and password reset", "log", 360_000, [
+          ("check_id", "bigint", "Check Identifier", "확인ID", "pk"),
+          ("account_id", "bigint", "Account Identifier", "회원ID", "ref=LFDIG.online_account.account_id"),
+          ("party_no", "char(10)", "Party Number", "고객번호", "lref=LFPTY.PARTY.PTY_NO"),
+          ("purpose", "char(2)", "Purpose", "목적", "nn code=IDV_PURPOSE"),
+          ("method", "char(2)", "Method", "방법", "nn code=IDV_METHOD"),
+          ("provider_ref", "varchar(40)", "Provider Reference", "인증기관 참조번호", ""),
+          ("result", "char(2)", "Result", "결과", "nn code=IDV_RESULT"),
+          ("score", "numeric(5,2)", "Match Score", "일치점수", ""),
+          ("checked_at", "timestamptz", "Checked At", "확인일시", "nn"),
+      ]),
+    T("LFDIG", "quote", "Quote", "보험료설계", "Each quote calculated online, saved or applied for; kept for twelve "
+      "months", "transaction", 620_000, [
+          ("quote_id", "bigint", "Quote Identifier", "설계ID", "pk"),
+          ("quote_ref", "char(10)", "Quote Reference", "설계번호", "nn uq"),
+          ("account_id", "bigint", "Account Identifier", "회원ID", "ref=LFDIG.online_account.account_id",
+           "empty for a visitor not signed in"),
+          ("product_code", "char(6)", "Product Code", "상품코드", "nn lref=LFPRD.PRODUCT.PROD_CD"),
+          ("birth_date", "date", "Birth Date", "생년월일", "nn pii=personal"),
+          ("smoker", "boolean", "Smoker", "흡연여부", "nn pii=special"),
+          ("joint_life", "boolean", "Joint Life", "연생여부", "nn def=false"),
+          ("term_years", "smallint", "Term Years", "보험기간(년)", ""),
+          ("pay_frequency", "char(2)", "Payment Frequency", "납입주기", "nn code=PAY_FREQ"),
+          ("monthly_premium", "numeric(11,2)", "Monthly Premium", "월보험료", "nn"),
+          ("quote_status", "char(2)", "Quote Status", "설계상태", "nn code=QUOTE_STAT"),
+          ("utm_source", "varchar(40)", "Campaign Source", "유입경로", ""),
+          ("app_no", "char(12)", "Application Number", "청약번호", "lref=LFNB.APPLICATION.APP_NO"),
+          ("created_at", "timestamptz", "Created At", "설계일시", "nn"),
+          ("expires_at", "timestamptz", "Expires At", "만료일시", "nn"),
+      ]),
+    T("LFDIG", "quote_benefit", "Quote Benefit", "보험료설계담보", "Each benefit in a quote, its cover and premium",
+      "transaction", 1_300_000, [
+          ("quote_id", "bigint", "Quote Identifier", "설계ID", "pk ref=LFDIG.quote.quote_id"),
+          ("benefit_code", "varchar(12)", "Benefit Code", "담보코드", "pk lref=LFPRD.BENEFIT.BEN_CD"),
+          ("sum_assured", "numeric(13,2)", "Sum Assured", "가입금액", "nn"),
+          ("monthly_premium", "numeric(11,2)", "Monthly Premium", "월보험료", "nn"),
+      ]),
+    T("LFDIG", "app_draft", "Application Draft", "온라인청약진행", "An online application as it is filled in; its "
+      "answers are wiped when it is submitted or after seven days", "transaction", 170_000, [
+          ("draft_id", "bigint", "Draft Identifier", "진행ID", "pk"),
+          ("account_id", "bigint", "Account Identifier", "회원ID", "nn ref=LFDIG.online_account.account_id"),
+          ("quote_id", "bigint", "Quote Identifier", "설계ID", "ref=LFDIG.quote.quote_id"),
+          ("product_code", "char(6)", "Product Code", "상품코드", "nn lref=LFPRD.PRODUCT.PROD_CD"),
+          ("step", "char(2)", "Step", "단계", "nn code=DRAFT_STEP"),
+          ("answers", "jsonb", "Answers", "입력값", "pii=special"),
+          ("started_at", "timestamptz", "Started At", "시작일시", "nn"),
+          ("updated_at", "timestamptz", "Updated At", "수정일시", "nn"),
+          ("submitted_at", "timestamptz", "Submitted At", "제출일시", ""),
+          ("expires_at", "timestamptz", "Expires At", "만료일시", "nn"),
+          ("app_no", "char(12)", "Application Number", "청약번호", "lref=LFNB.APPLICATION.APP_NO"),
+      ]),
+    T("LFDIG", "e_signature", "Electronic Signature", "전자서명", "Signatures on applications, mandates, "
+      "alterations, claims and declarations: the document's hash and the eIDAS level", "log", 690_000, [
+          ("signature_id", "bigint", "Signature Identifier", "서명ID", "pk"),
+          ("account_id", "bigint", "Account Identifier", "회원ID", "nn ref=LFDIG.online_account.account_id"),
+          ("purpose", "char(2)", "Purpose", "목적", "nn code=SIGN_PURPOSE"),
+          ("document_ref", "varchar(40)", "Document Reference", "문서참조", "nn"),
+          ("document_hash", "char(64)", "Document Hash", "문서해시", "nn", "SHA-256 of the signed PDF"),
+          ("signature_level", "char(3)", "Signature Level", "서명수준", "nn code=SIGN_LEVEL"),
+          ("otp_verified", "boolean", "One-time Passcode Verified", "OTP 확인여부", "nn"),
+          ("client_ip", "inet", "Client Address", "접속IP", ""),
+          ("signed_at", "timestamptz", "Signed At", "서명일시", "nn"),
+      ]),
+    T("LFDIG", "inquiry", "Inquiry", "1:1문의", "Questions customers sent through the portal, and the answers",
+      "transaction", 52_000, [
+          ("inquiry_id", "bigint", "Inquiry Identifier", "문의ID", "pk"),
+          ("account_id", "bigint", "Account Identifier", "회원ID", "nn ref=LFDIG.online_account.account_id"),
+          ("category", "char(2)", "Category", "문의유형", "nn code=INQ_CAT"),
+          ("subject", "varchar(200)", "Subject", "제목", "nn"),
+          ("body", "varchar(4000)", "Body", "내용", "nn pii=personal"),
+          ("status", "char(2)", "Status", "상태", "nn code=INQ_STAT"),
+          ("created_at", "timestamptz", "Created At", "접수일시", "nn"),
+          ("answered_at", "timestamptz", "Answered At", "답변일시", ""),
+          ("answered_by", "varchar(10)", "Answered By", "답변자", "lref=LFREF.STAFF_USER.USER_ID"),
+          ("answer", "varchar(4000)", "Answer", "답변", "pii=personal"),
+      ]),
+    T("LFDIG", "notification", "Notification", "알림", "What was sent to each customer: payments due and failed, "
+      "claim updates, documents, alterations, security; kept for 90 days", "log", 900_000, [
+          ("notification_id", "bigint", "Notification Identifier", "알림ID", "pk"),
+          ("account_id", "bigint", "Account Identifier", "회원ID", "nn ref=LFDIG.online_account.account_id"),
+          ("notif_type", "char(2)", "Notification Type", "알림유형", "nn code=NOTIF_TYP"),
+          ("channel", "char(2)", "Channel", "발송채널", "nn code=DELIVERY_CHNL"),
+          ("policy_no", "char(12)", "Policy Number", "증권번호", "lref=LFPOL.POLICY.POL_NO"),
+          ("title", "varchar(200)", "Title", "제목", "nn"),
+          ("sent_at", "timestamptz", "Sent At", "발송일시", "nn"),
+          ("read_at", "timestamptz", "Read At", "확인일시", ""),
+      ]),
+    T("LFDIG", "notice", "Notice", "공지사항", "Notices on the portal", "reference", 40, [
+        ("notice_id", "integer", "Notice Identifier", "공지ID", "pk"),
+        ("title", "varchar(200)", "Title", "제목", "nn"),
+        ("body", "varchar(4000)", "Body", "내용", "nn"),
+        ("pinned", "boolean", "Pinned", "상단고정", "nn def=false"),
+        ("published_at", "timestamptz", "Published At", "게시일시", "nn"),
+        ("retired_at", "timestamptz", "Retired At", "게시종료일시", ""),
+    ], scale="fixed"),
+    T("LFDIG", "faq", "Frequently Asked Question", "자주묻는질문", "The help centre's questions and answers",
+      "reference", 60, [
+          ("faq_id", "integer", "Question Identifier", "FAQ ID", "pk"),
+          ("category", "char(2)", "Category", "분류", "nn code=INQ_CAT"),
+          ("question", "varchar(500)", "Question", "질문", "nn"),
+          ("answer", "varchar(4000)", "Answer", "답변", "nn"),
+          ("sort_order", "smallint", "Sort Order", "정렬순서", "nn"),
+          ("active", "boolean", "Active", "사용여부", "nn def=true"),
+      ], scale="fixed"),
+    T("LFDIG", "product_listing", "Product Listing", "온라인상품전시", "The products sold online and what the site "
+      "says of them", "reference", 14, [
+          ("listing_id", "integer", "Listing Identifier", "전시ID", "pk"),
+          ("product_code", "char(6)", "Product Code", "상품코드", "nn uq lref=LFPRD.PRODUCT.PROD_CD"),
+          ("headline", "varchar(200)", "Headline", "제목", "nn"),
+          ("summary", "varchar(1000)", "Summary", "요약", "nn"),
+          ("min_age", "smallint", "Minimum Age", "최소가입연령", "nn"),
+          ("max_age", "smallint", "Maximum Age", "최대가입연령", "nn"),
+          ("from_premium", "numeric(9,2)", "Premium From", "최저보험료", ""),
+          ("sort_order", "smallint", "Sort Order", "정렬순서", "nn"),
+          ("listed_from", "date", "Listed From", "전시시작일", "nn"),
+          ("listed_to", "date", "Listed To", "전시종료일", ""),
+      ], scale="fixed"),
+    T("LFDIG", "cookie_consent", "Cookie Consent", "쿠키동의", "Visitors' choices on analytics and marketing cookies "
+      "(ePrivacy Regulations 2011, S.I. No. 336 of 2011)", "log", 1_100_000, [
+          ("consent_id", "bigint", "Consent Identifier", "동의ID", "pk"),
+          ("visitor_hash", "char(64)", "Visitor Hash", "방문자해시", "nn"),
+          ("analytics", "boolean", "Analytics Cookies", "분석 쿠키", "nn"),
+          ("marketing", "boolean", "Marketing Cookies", "마케팅 쿠키", "nn"),
+          ("policy_version", "varchar(10)", "Cookie Policy Version", "쿠키정책 버전", "nn"),
+          ("consented_at", "timestamptz", "Consented At", "동의일시", "nn"),
+      ]),
+]
